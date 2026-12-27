@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gandhidham Metro — GTA 6 Style 2D Game Map</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: rgba(13, 18, 28, 0.86);
+      --border: rgba(255, 255, 255, 0.12);
+      --pink: #ff4fd8;
+      --cyan: #32e6ff;
+      --gold: #ffb84d;
+      --text: #f3f6fc;
+      --muted: #9aa7bd;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      user-select: none;
+    }
+
+    /* Top GTA 6 Pause Bar */
+    .topbar {
+      position: fixed;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .brand-bar {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--pink);
+      padding: 10px 16px;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .brand-title {
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 14px;
+      background: linear-gradient(90deg, var(--pink), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .toolbar {
+      pointer-events: auto;
+      display: flex;
+      gap: 8px;
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      padding: 6px;
+      border-radius: 10px;
+    }
+    .btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: rgba(50, 230, 255, 0.16); border-color: var(--cyan); }
+    .btn.active { background: rgba(255, 79, 216, 0.22); border-color: var(--pink); color: #fff; }
+
+    /* Left Layer Controls */
+    .left-panel {
+      position: fixed;
+      top: 78px;
+      left: 16px;
+      width: 230px;
+      z-index: 20;
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .panel-heading {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .layer-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: 12.5px;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .layer-item input { accent-color: var(--pink); cursor: pointer; }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 10px 0;
+    }
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 3px 0;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Right Inspector Panel */
+    .inspector {
+      position: fixed;
+      top: 78px;
+      right: 16px;
+      width: 280px;
+      z-index: 20;
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--cyan);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .inspector h2 { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+    .inspector .tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(50, 230, 255, 0.14);
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+    .inspector p { font-size: 12.5px; line-height: 1.5; color: #d4dce8; margin-bottom: 10px; }
+    .inspector ul { padding-left: 16px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+    /* Bottom Coords Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 16px;
+      right: 16px;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .coord-pill {
+      pointer-events: auto;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--cyan);
+    }
+
+    /* Map Viewport */
+    #viewport {
+      width: 100vw;
+      height: 100vh;
+      cursor: grab;
+      overflow: hidden;
+      background: radial-gradient(circle at 75% 80%, #103242 0%, #0b111b 65%);
+    }
+    #viewport:active { cursor: grabbing; }
+    svg { width: 100%; height: 100%; display: block; }
+
+    .district-label {
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      fill: #ffffff;
+      text-anchor: middle;
+      paint-order: stroke;
+      stroke: rgba(8, 12, 20, 0.85);
+      stroke-width: 5px;
+      stroke-linejoin: round;
+      pointer-events: none;
+    }
+    .water-label {
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: 0.2em;
+      fill: rgba(114, 228, 255, 0.72);
+      text-anchor: middle;
+      pointer-events: none;
+    }
+    .poi-marker { cursor: pointer; transition: transform 0.15s ease; }
+    .poi-marker:hover { filter: brightness(1.25); }
+    .zone-box { cursor: pointer; transition: fill-opacity 0.15s ease; }
+    .zone-box:hover { fill-opacity: 0.24; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand-bar">
+      <div>
+        <div class="brand-title">GANDHIDHAM METRO // 2D MAP</div>
+        <div class="brand-sub">Anjar • Adipur • Gandhidham • Shinay • Kandla Port</div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button class="btn" id="zoomInBtn">+ Zoom</button>
+      <button class="btn" id="zoomOutBtn">− Zoom</button>
+      <button class="btn" id="resetBtn">Reset View</button>
+      <button class="btn active" id="exportBtn">Export JSON</button>
+    </div>
+  </div>
+
+  <div class="left-panel">
+    <div class="panel-heading">Map Layers</div>
+    <label class="layer-item"><span>District Zones</span><input type="checkbox" id="lyrZones" checked /></label>
+    <label class="layer-item"><span>City Street Grids</span><input type="checkbox" id="lyrGrids" checked /></label>
+    <label class="layer-item"><span>Highways &amp; Trails</span><input type="checkbox" id="lyrRoads" checked /></label>
+    <label class="layer-item"><span>Railway Network</span><input type="checkbox" id="lyrRail" checked /></label>
+    <label class="layer-item"><span>POIs &amp; Missions</span><input type="checkbox" id="lyrPois" checked /></label>
+
+    <div class="divider"></div>
+    <div class="panel-heading">Legend</div>
+    <div class="legend-row"><span class="dot" style="background:#5ce67e"></span> Safehouse</div>
+    <div class="legend-row"><span class="dot" style="background:#ff5c7a"></span> Ammu-Nation</div>
+    <div class="legend-row"><span class="dot" style="background:#32e6ff"></span> Mod Garage</div>
+    <div class="legend-row"><span class="dot" style="background:#ffb84d"></span> Heist / Raid</div>
+    <div class="legend-row"><span class="dot" style="background:#ff4fd8"></span> Street / Off-Road Race</div>
+  </div>
+
+  <div class="inspector" id="inspector">
+    <span class="tag" id="inspTag">REGION OVERVIEW</span>
+    <h2 id="inspTitle">East Kutch Game World</h2>
+    <p id="inspDesc">Click any district (Gandhidham, Adipur, Anjar, Shinay, Kandla Port, Kandla Airport) or POI marker to inspect its gameplay role and world coordinates.</p>
+    <ul id="inspList">
+      <li>World Size: 1600 × 1000 units (~16 × 10 km)</li>
+      <li>Drag to pan, scroll to zoom</li>
+      <li>Use "Export JSON" for Unity / Godot / Unreal</li>
+    </ul>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="coord-pill" id="coordsReadout">WORLD X: 800 | Y: 500 | ZOOM: 1.00x</div>
+    <div class="coord-pill">N ↑ &nbsp;|&nbsp; Accurate Gandhidham–Adipur–Anjar–Shinay Layout</div>
+  </div>
+
+  <div id="viewport">
+    <svg id="mapSvg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+        </pattern>
+        <linearGradient id="landGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#2b2620"/>
+          <stop offset="55%" stop-color="#23201b"/>
+          <stop offset="100%" stop-color="#1b1c1f"/>
+        </linearGradient>
+        <linearGradient id="waterGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#0d3d52"/>
+          <stop offset="100%" stop-color="#082433"/>
+        </linearGradient>
+      </defs>
+
+      <g id="worldGroup">
+        <!-- Base Landmass -->
+        <rect x="0" y="0" width="1600" height="1000" fill="url(#landGrad)" />
+        <rect x="0" y="0" width="1600" height="1000" fill="url(#gridPattern)" />
+
+        <!-- Gulf of Kutch & Kandla Creek (South-East) -->
+        <path d="M 980 1000 L 1030 920 L 1110 860 L 1140 770 L 1220 710 L 1270 620 L 1360 560 L 1440 500 L 1600 470 L 1600 1000 Z"
+              fill="url(#waterGrad)" stroke="#2ec4e6" stroke-width="2" stroke-opacity="0.45"/>
+        <!-- Creek Branches -->
+        <path d="M 1220 710 Q 1160 660 1110 610 Q 1180 615 1270 620 Z" fill="#0c3648" />
+        <path d="M 1400 690 Q 1470 630 1550 610 L 1600 650 L 1440 740 Z" fill="#0c3648" />
+
+        <!-- Kandla Port Piers & Berths -->
+        <g id="kandlaPiers" fill="#3a424d" stroke="#64748b" stroke-width="1.5">
+          <rect x="1250" y="690" width="95" height="22" rx="2"/>
+          <rect x="1275" y="725" width="105" height="24" rx="2"/>
+          <rect x="1295" y="765" width="110" height="24" rx="2"/>
+          <rect x="1315" y="805" width="95" height="22" rx="2"/>
+        </g>
+
+        <!-- Shinay Lake (Southwest) -->
+        <path d="M 355 690 Q 390 665 440 680 Q 475 710 455 750 Q 415 775 365 755 Q 335 725 355 690 Z"
+              fill="#136a8a" stroke="#32e6ff" stroke-width="2" stroke-opacity="0.65"/>
+        <text x="405" y="725" font-size="11" font-weight="700" fill="#9aefff" text-anchor="middle">SHINAY LAKE</text>
+
+        <!-- Kandla Airport Runway (North of Gandhidham) -->
+        <g id="airportRunway" transform="translate(960, 145) rotate(-14)">
+          <rect x="0" y="0" width="175" height="24" rx="3" fill="#2d333d" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="10" y1="12" x2="165" y2="12" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="10 8"/>
+        </g>
+
+        <!-- Dynamic Layers -->
+        <g id="layerZones"></g>
+        <g id="layerGrids"></g>
+        <g id="layerRail"></g>
+        <g id="layerRoads"></g>
+        <g id="layerLabels"></g>
+        <g id="layerPois"></g>
+
+        <text x="1450" y="920" font-size="22" class="water-label">GULF OF KUTCH</text>
+        <text x="1250" y="655" font-size="12" class="water-label">KANDLA CREEK</text>
+      </g>
+    </svg>
+  </div>
+
+  <script src="./map-data.js"></script>
+  <script>
+    const data = window.GANDHIDHAM_MAP_DATA;
+    const svg = document.getElementById("mapSvg");
+    const worldGroup = document.getElementById("worldGroup");
+
+    const lyrZones = document.getElementById("layerZones");
+    const lyrGrids = document.getElementById("layerGrids");
+    const lyrRail = document.getElementById("layerRail");
+    const lyrRoads = document.getElementById("layerRoads");
+    const lyrLabels = document.getElementById("layerLabels");
+    const lyrPois = document.getElementById("layerPois");
+
+    const inspTag = document.getElementById("inspTag");
+    const inspTitle = document.getElementById("inspTitle");
+    const inspDesc = document.getElementById("inspDesc");
+    const inspList = document.getElementById("inspList");
+
+    function setInspector(tag, title, desc, bullets) {
+      inspTag.textContent = tag;
+      inspTitle.textContent = title;
+      inspDesc.textContent = desc;
+      inspList.innerHTML = bullets.map(b => `<li>${b}</li>`).join("");
+    }
+
+    function createEl(tag, attrs = {}) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      return el;
+    }
+
+    // 1. Render Districts
+    data.districts.forEach(d => {
+      const rect = createEl("rect", {
+        x: d.bounds.x, y: d.bounds.y, width: d.bounds.w, height: d.bounds.h,
+        rx: 18, fill: d.color, "fill-opacity": 0.11,
+        stroke: d.color, "stroke-width": 1.8, "stroke-dasharray": "8 6",
+        class: "zone-box"
+      });
+      rect.addEventListener("click", () => {
+        setInspector(
+          `DISTRICT • DANGER: ${d.dangerLevel}`,
+          d.name,
+          d.gameplay,
+          d.landmarks.map(l => `Landmark: ${l}`)
+        );
+      });
+      lyrZones.appendChild(rect);
+
+      const lbl = createEl("text", {
+        x: d.center.x, y: d.center.y - 12,
+        "font-size": d.id === "gandhidham" ? 24 : 18,
+        class: "district-label"
+      });
+      lbl.textContent = d.name;
+      lyrLabels.appendChild(lbl);
+    });
+
+    // 2. Render City Street Grids (Gandhidham, Adipur, Anjar)
+    function drawGridBlocks(x0, y0, cols, rows, cw, ch, gap) {
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const rect = createEl("rect", {
+            x: x0 + c * (cw + gap),
+            y: y0 + r * (ch + gap),
+            width: cw, height: ch, rx: 2,
+            fill: "rgba(255,255,255,0.06)",
+            stroke: "rgba(255,255,255,0.14)",
+            "stroke-width": 0.8
+          });
+          lyrGrids.appendChild(rect);
+        }
+      }
+    }
+    // Gandhidham Sectors
+    drawGridBlocks(805, 320, 9, 6, 32, 24, 7);
+    // Adipur Sectors
+    drawGridBlocks(495, 385, 6, 5, 36, 24, 7);
+    // Anjar Old Town + GIDC
+    drawGridBlocks(210, 195, 5, 4, 28, 22, 6);
+
+    // 3. Render Railways
+    data.railways.forEach(r => {
+      const pts = r.points.map(p => p.join(",")).join(" ");
+      lyrRail.appendChild(createEl("polyline", {
+        points: pts, fill: "none", stroke: "#94a3b8", "stroke-width": 3, "stroke-dasharray": "6 6"
+      }));
+    });
+
+    // 4. Render Highways & Trails
+    data.highways.forEach(h => {
+      const pts = h.points.map(p => p.join(",")).join(" ");
+      if (h.type === "highway") {
+        lyrRoads.appendChild(createEl("polyline", {
+          points: pts, fill: "none", stroke: "#ffb84d", "stroke-width": 6, "stroke-linecap": "round", "stroke-linejoin": "round", opacity: 0.9
+        }));
+      } else if (h.type === "arterial") {
+        lyrRoads.appendChild(createEl("polyline", {
+          points: pts, fill: "none", stroke: "#ff4fd8", "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round", opacity: 0.9
+        }));
+      } else {
+        lyrRoads.appendChild(createEl("polyline", {
+          points: pts, fill: "none", stroke: "#b89b72", "stroke-width": 3, "stroke-dasharray": "7 5", "stroke-linecap": "round"
+        }));
+      }
+    });
+
+    // 5. Render POIs
+    const poiColors = {
+      safehouse: "#5ce67e",
+      weapon: "#ff5c7a",
+      garage: "#32e6ff",
+      heist: "#ffb84d",
+      race: "#ff4fd8"
+    };
+    const poiIcons = {
+      safehouse: "H",
+      weapon: "W",
+      garage: "G",
+      heist: "$",
+      race: "R"
+    };
+
+    data.pois.forEach(p => {
+      const g = createEl("g", { class: "poi-marker", transform: `translate(${p.x}, ${p.y})` });
+      g.appendChild(createEl("circle", { r: 12, fill: "#0b0f17", stroke: poiColors[p.type], "stroke-width": 2.5 }));
+      const t = createEl("text", { y: 4, "text-anchor": "middle", "font-size": 11, "font-weight": 800, fill: poiColors[p.type] });
+      t.textContent = poiIcons[p.type];
+      g.appendChild(t);
+
+      g.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setInspector(
+          `POI • ${p.type.toUpperCase()}`,
+          p.name,
+          p.desc,
+          [`District: ${p.district.toUpperCase()}`, `World Coords: (${p.x}, ${p.y})`]
+        );
+      });
+      lyrPois.appendChild(g);
+    });
+
+    // Pan & Zoom Controls
+    let scale = 1, tx = 0, ty = 0, isPanning = false, startX = 0, startY = 0;
+    function applyTransform() {
+      worldGroup.setAttribute("transform", `translate(${tx}, ${ty}) scale(${scale})`);
+    }
+
+    const viewport = document.getElementById("viewport");
+    viewport.addEventListener("mousedown", e => {
+      isPanning = true;
+      startX = e.clientX - tx;
+      startY = e.clientY - ty;
+    });
+    window.addEventListener("mouseup", () => isPanning = false);
+    window.addEventListener("mousemove", e => {
+      if (isPanning) {
+        tx = e.clientX - startX;
+        ty = e.clientY - startY;
+        applyTransform();
+      }
+      const rect = svg.getBoundingClientRect();
+      const wx = Math.round(((e.clientX - rect.left) / rect.width * 1600 - tx) / scale);
+      const wy = Math.round(((e.clientY - rect.top) / rect.height * 1000 - ty) / scale);
+      document.getElementById("coordsReadout").textContent = `WORLD X: ${wx} | Y: ${wy} | ZOOM: ${scale.toFixed(2)}x`;
+    });
+
+    viewport.addEventListener("wheel", e => {
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.12 : 0.89;
+      scale = Math.min(4, Math.max(0.6, scale * factor));
+      applyTransform();
+    }, { passive: false });
+
+    document.getElementById("zoomInBtn").onclick = () => { scale = Math.min(4, scale * 1.2); applyTransform(); };
+    document.getElementById("zoomOutBtn").onclick = () => { scale = Math.max(0.6, scale * 0.83); applyTransform(); };
+    document.getElementById("resetBtn").onclick = () => { scale = 1; tx = 0; ty = 0; applyTransform(); };
+
+    // Layer Toggles
+    const bindToggle = (id, el) => document.getElementById(id).onchange = e => el.style.display = e.target.checked ? "inline" : "none";
+    bindToggle("lyrZones", lyrZones);
+    bindToggle("lyrGrids", lyrGrids);
+    bindToggle("lyrRoads", lyrRoads);
+    bindToggle("lyrRail", lyrRail);
+    bindToggle("lyrPois", lyrPois);
+
+    // Export JSON
+    document.getElementById("exportBtn").onclick = () => {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "gandhidham_map_2d.json";
+      a.click();
+    };
+  </script>
+</body>
+</html>
