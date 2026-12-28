@@ -35,7 +35,12 @@ node game-3d/tools/build-bundle.mjs
 
 - `THE ELYSIAN` is a real GLB landmark (`Assets/Models/Structures/the_elysian_building.glb`, `style: "glb_elysian"`), placed near Oslo Circle/Overbridge.
 - Its current placement is **approximate** (`verification: "approximate_near_oslo_bridge"`), not a verified exact real-world coordinate. Keep that marker until field/GIS verification is completed.
-- GLB instantiation in Unity requires a glTF importer package (e.g. `com.unity.cloud.gltfast`). Without one, the builder uses the grounded plinth + fallback silhouette so the landmark remains visible and correctly placed.
+- GLB import: `com.unity.cloud.gltfast@6.6.0` is declared in `Packages/manifest.json` so `.glb` files (`the_elysian_building.glb`, `TharRoxx.glb`) import as real 3D models instead of opaque `DefaultImporter` files. On first Unity launch the package resolves from the Unity registry.
+- For guaranteed offline import, `tools/glb-to-obj.mjs` converts a `.glb` to Unity-native `.obj` + `.mtl` (+ embedded textures):
+  ```powershell
+  node tools/glb-to-obj.mjs unity-project/Assets/Models/Structures/the_elysian_building.glb
+  ```
+  The builder loads `the_elysian_building.obj` (small, zero-dependency) and fits it to the landmark footprint; if it is missing, a grounded plinth + fallback silhouette keeps the placement visible.
 - `Shree Swaminarayan Nutan Mandir` uses `Assets/Models/SwaminarayanTemple/Swaminarayan_Nutan_Mandir_Anjar_Prototype.obj` (native OBJ import).
 
 ## Updating the project (local + GitHub)

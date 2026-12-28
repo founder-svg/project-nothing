@@ -235,8 +235,10 @@ public static class GandhidhamWorldBuilder
         var swaminarayanObj = AssetDatabase.LoadAssetAtPath<GameObject>(
             "Assets/Models/SwaminarayanTemple/Swaminarayan_Nutan_Mandir_Anjar_Prototype.obj"
         );
+        // Unity has no glTF importer package in this project, so GLB assets are converted to
+        // native OBJ + MTL by tools/glb-to-obj.mjs (run once when the GLB changes).
         var elysianObj = AssetDatabase.LoadAssetAtPath<GameObject>(
-            "Assets/Models/Structures/the_elysian_building.glb"
+            "Assets/Models/Structures/the_elysian_building.obj"
         );
 
         int idx = 0;
@@ -269,10 +271,8 @@ public static class GandhidhamWorldBuilder
                 if (elysianObj != null)
                 {
                     var inst = (GameObject)PrefabUtility.InstantiatePrefab(elysianObj);
+                    FitModelToFootprint(inst, w, d, Mathf.Max(22f, h * 1.3f), 0.7f);
                     inst.transform.SetParent(go.transform, false);
-                    inst.transform.localPosition = new Vector3(0f, 0.7f, 0f);
-                    inst.transform.localRotation = Quaternion.identity;
-                    inst.transform.localScale = Vector3.one * 12f; // GLB units -> approx building scale in this 12m/tile world
                 }
                 else
                 {
@@ -372,6 +372,36 @@ public static class GandhidhamWorldBuilder
         EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(scenePath, true) };
         AssetDatabase.SaveAssets();
         Debug.Log("Gandhidham Metro 3D v2 rebuilt cleanly with " + world.buildings.Length + " landmarks!");
+    }
+
+    // Fits an imported model (OBJ/glTF) into a building footprint while preserving proportions.
+    // Call before parenting so localToWorldMatrix is relative to the model root.
+    private static void FitModelToFootprint(GameObject model, float maxWidth, float maxDepth, float targetHeight, float baseY)
+    {
+        var b = new Bounds(Vector3.zero, Vector3.zero);
+        bool hasBounds = false;
+        foreach (var mf in model.GetComponentsInChildren<MeshFilter>())
+        {
+            if (mf.sharedMesh == null) continue;
+            var mb = mf.sharedMesh.bounds;
+            var m = mf.transform.localToWorldMatrix;
+            foreach (float x in new[] { mb.min.x, mb.max.x })
+                foreach (float y in new[] { mb.min.y, mb.max.y })
+                    foreach (float z in new[] { mb.min.z, mb.max.z })
+                    {
+                        var p = m.MultiplyPoint3x4(new Vector3(x, y, z));
+                        if (!hasBounds) { b = new Bounds(p, Vector3.zero); hasBounds = true; }
+                        else b.Encapsulate(p);
+                    }
+        }
+        if (!hasBounds) return;
+        float s = Mathf.Min(
+            maxWidth / Mathf.Max(0.001f, b.size.x),
+            maxDepth / Mathf.Max(0.001f, b.size.z),
+            targetHeight / Mathf.Max(0.001f, b.size.y)
+        );
+        model.transform.localScale = Vector3.one * s;
+        model.transform.localPosition = new Vector3(-b.center.x * s, baseY - b.min.y * s, -b.center.z * s);
     }
 
     private static void AddRooftopDetails(Transform parent, float w, float h, float d, Material conc, Material tankBlk, Material tankBlu)
