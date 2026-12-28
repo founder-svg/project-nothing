@@ -7757,18 +7757,12 @@ function createShopModal({ state, economy, combat, interiors, onClose }) {
 __exp.createShopModal = createShopModal;
   },
   "./src/ui/minimap.js": function (__exp, __req) {
-// Dynamic Vector Minimap & Fullscreen World Map renderer synced to worldData + roadGraph + POIs.
-// Supports Vector (default, 100% accurate to 3D world) vs Artwork overlay, plus click-to-set GPS waypoint.
-const MINI_COLORS = {
-  0: "#c9a679", 1: "#4d7c4f", 2: "#16698a", 3: "#9e7b52",
-  4: "#475569", 5: "#ffb84d", 6: "#94a3b8", 7: "#334155", 8: "#e6cfa3"
-};
-
+// Minimap & Fullscreen World Map renderer using the designed Gandhidham island_map.jpg.
 function createMinimapRenderer({ world, roadGraph, trafficLights = null, miniCanvas, fullCanvas, mapImageUrl = "./island_map.jpg" }) {
   const miniCtx = miniCanvas ? miniCanvas.getContext("2d") : null;
   const fullCtx = fullCanvas ? fullCanvas.getContext("2d") : null;
 
-  let mode = "vector"; // "vector" | "artwork"
+  let mode = "artwork";
   let waypoint = null; // { x, z } user-clicked waypoint
   let objective = null; // { x, z, label } active mission objective
 
@@ -7777,86 +7771,12 @@ function createMinimapRenderer({ world, roadGraph, trafficLights = null, miniCan
   islandMapImg.onload = () => { islandMapReady = true; };
   islandMapImg.src = mapImageUrl;
 
-  // Bake high-contrast static vector base map once (drawn directly from live tiles, roads, buildings, POIs)
   const baseCanvas = document.createElement("canvas");
   baseCanvas.width = 1280;
   baseCanvas.height = 720;
   const bctx = baseCanvas.getContext("2d");
-  const bxScale = baseCanvas.width / world.WORLD_W;
-  const bzScale = baseCanvas.height / world.WORLD_D;
-  const tileW = baseCanvas.width / world.COLS;
-  const tileH = baseCanvas.height / world.ROWS;
-
-  for (let r = 0; r < world.ROWS; r++) {
-    for (let c = 0; c < world.COLS; c++) {
-      bctx.fillStyle = MINI_COLORS[world.tiles[r][c]] || "#c9a679";
-      bctx.fillRect(c * tileW, r * tileH, tileW + 0.6, tileH + 0.6);
-    }
-  }
-
-  // Vector railways
-  if (roadGraph) {
-    bctx.strokeStyle = "#cbd5e1";
-    bctx.lineWidth = 2;
-    bctx.setLineDash([6, 5]);
-    for (const rl of roadGraph.railways) {
-      bctx.beginPath();
-      rl.points.forEach((p, i) => {
-        if (i === 0) bctx.moveTo(p.x * bxScale, p.z * bzScale);
-        else bctx.lineTo(p.x * bxScale, p.z * bzScale);
-      });
-      bctx.stroke();
-    }
-    bctx.setLineDash([]);
-
-    // Vector highways
-    for (const road of roadGraph.roads) {
-      bctx.strokeStyle = road.kind === "arterial" ? "#ff4fd8" : "#ffb84d";
-      bctx.lineWidth = road.kind === "arterial" ? 4.5 : 3.5;
-      bctx.lineCap = "round";
-      bctx.lineJoin = "round";
-      bctx.beginPath();
-      road.points.forEach((p, i) => {
-        if (i === 0) bctx.moveTo(p.x * bxScale, p.z * bzScale);
-        else bctx.lineTo(p.x * bxScale, p.z * bzScale);
-      });
-      bctx.stroke();
-    }
-  }
-
-  // Building footprints
-  bctx.fillStyle = "rgba(15, 23, 42, 0.72)";
-  bctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
-  bctx.lineWidth = 0.7;
-  for (const b of world.buildings) {
-    if (b.passable) continue;
-    bctx.save();
-    bctx.translate(b.cx * bxScale, b.cz * bzScale);
-    bctx.rotate(-b.rotY);
-    const rw = b.w * bxScale;
-    const rd = b.d * bzScale;
-    bctx.fillRect(-rw * 0.5, -rd * 0.5, rw, rd);
-    bctx.strokeRect(-rw * 0.5, -rd * 0.5, rw, rd);
-    bctx.restore();
-  }
-
-  // District labels baked cleanly
-  const districtLabels = [
-    ["GANDHIDHAM", 145, 60], ["ADIPUR", 92, 61], ["ANJAR", 44, 34],
-    ["GIDC", 78, 25], ["SHINAY LAKE", 62, 97], ["KANDLA AIRPORT", 142, 29],
-    ["KANDLA PORT", 168, 95]
-  ];
-  bctx.font = "800 16px Inter, sans-serif";
-  bctx.textAlign = "center";
-  bctx.lineWidth = 4;
-  bctx.strokeStyle = "rgba(8, 12, 20, 0.85)";
-  bctx.fillStyle = "#ffffff";
-  for (const [name, c, r] of districtLabels) {
-    const lx = (c / world.COLS) * baseCanvas.width;
-    const ly = (r / world.ROWS) * baseCanvas.height;
-    bctx.strokeText(name, lx, ly);
-    bctx.fillText(name, lx, ly);
-  }
+  bctx.fillStyle = "#0e3b56";
+  bctx.fillRect(0, 0, baseCanvas.width, baseCanvas.height);
 
   // Click-to-set / right-click-to-clear GPS waypoint on fullscreen map
   if (fullCanvas) {
@@ -7925,7 +7845,7 @@ function createMinimapRenderer({ world, roadGraph, trafficLights = null, miniCan
     const pzNorm = refEntity.z / world.WORLD_D;
     const pAngle = refEntity.angle;
 
-    const useArtwork = mode === "artwork" && islandMapReady;
+    const useArtwork = islandMapReady;
     const srcCanvas = useArtwork ? islandMapImg : baseCanvas;
     const sw = useArtwork ? islandMapImg.naturalWidth : baseCanvas.width;
     const sh = useArtwork ? islandMapImg.naturalHeight : baseCanvas.height;
