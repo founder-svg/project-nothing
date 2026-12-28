@@ -91,7 +91,7 @@ export const QUALITY_LEVELS = {
 export const INITIAL_PLAYER_TILE = { c: 136, r: 68, angle: 0 };
 
 export const PLAYER_CAR_CONFIGS = [
-  { c: 136, r: 68, angle: 0, color: 0xff4fd8, type: "thar" },
+  { c: 136, r: 68, angle: 0, color: 0xc8102e, type: "thar" },
   { c: 92, r: 68, angle: 0, color: 0x32e6ff, type: "harrier" },
   { c: 49, r: 39, angle: 0.4, color: 0xffb84d, type: "baleno" },
   { c: 70, r: 102, angle: -0.7, color: 0x5ce67e, type: "dzire" },

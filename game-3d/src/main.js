@@ -316,9 +316,12 @@ function bootstrap() {
   });
 
   state.activeCar = state.vehicles[0];
+  state.activeCar.driver = "player";
+  state.player.inCar = true;
   state.player.x = state.activeCar.x;
   state.player.z = state.activeCar.z;
   state.player.y = state.activeCar.y;
+  state.player.angle = state.activeCar.angle;
 
   // --- Dynamic Vector Minimap & Full World Map ---
   const minimap = createMinimapRenderer({

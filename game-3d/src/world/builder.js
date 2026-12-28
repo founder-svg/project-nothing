@@ -121,17 +121,63 @@ function buildTerrain(scene, world, matLib) {
   for (let r = 0; r < world.ROWS; r++) {
     for (let c = 0; c < world.COLS; c++) {
       const t = world.tiles[r][c];
-      if (t === 0 || t === 1 || t === 3 || t === 8) {
+      if (t === 0) {
+        // Erosion-modulated arid Kutch soil, rocky ridge & dry riverbed tint
         const f = sampleTerrainField(c + 0.5, r + 0.5);
-        if (t === 0) {
-          // Erosion-modulated arid Kutch soil, rocky ridge & dry riverbed tint
-          const rv = Math.round(201 - f.erosionMask * 34 - f.riverbedMask * 24 + f.ridge * 14);
-          const gv = Math.round(166 - f.erosionMask * 30 - f.riverbedMask * 18 + f.ridge * 10);
-          const bv = Math.round(121 - f.erosionMask * 24 - f.riverbedMask * 10 + f.ridge * 8);
-          tctx.fillStyle = `rgb(${rv},${gv},${bv})`;
-          tctx.fillRect(c * sx - 1, r * sy - 1, sx + 2, sy + 2);
-          continue;
-        }
+        const rv = Math.round(201 - f.erosionMask * 34 - f.riverbedMask * 24 + f.ridge * 14);
+        const gv = Math.round(166 - f.erosionMask * 30 - f.riverbedMask * 18 + f.ridge * 10);
+        const bv = Math.round(121 - f.erosionMask * 24 - f.riverbedMask * 10 + f.ridge * 8);
+        tctx.fillStyle = `rgb(${rv},${gv},${bv})`;
+        tctx.fillRect(c * sx - 1, r * sy - 1, sx + 2, sy + 2);
+        continue;
+      }
+      if (t === 1) {
+        // Grass/Park: subtle elevation-based grass color variation
+        const f = sampleTerrainField(c + 0.5, r + 0.5);
+        const grassVar = f.ridge * 0.3 - f.riverbedMask * 0.1;
+        const g = Math.round(76 + grassVar * 50);
+        const b = Math.round(52 + grassVar * 30);
+        tctx.fillStyle = `rgb(38,${g},${b})`;
+        tctx.fillRect(c * sx - 1, r * sy - 1, sx + 2, sy + 2);
+        continue;
+      }
+      if (t === 3) {
+        // Dirt Trail: worn path colors with erosion accents
+        const f = sampleTerrainField(c + 0.5, r + 0.5);
+        const d = Math.round(108 - f.erosionMask * 20 + f.ridge * 15);
+        tctx.fillStyle = `rgb(${d},${Math.round(86 - f.erosionMask * 15)},${Math.round(52 - f.erosionMask * 10)})`;
+        tctx.fillRect(c * sx - 1, r * sy - 1, sx + 2, sy + 2);
+        continue;
+      }
+      if (t === 4) {
+        // City Road: road surface with subtle wear patterns
+        const f = sampleTerrainField(c + 0.5, r + 0.5);
+        const roadWear = f.erosionMask * 0.2 - f.riverbedMask * 0.1;
+        const rVal = Math.round(138 + roadWear * 20);
+        const gVal = Math.round(145 + roadWear * 15);
+        const bVal = Math.round(158 + roadWear * 10);
+        tctx.fillStyle = `rgb(${rVal},${gVal},${bVal})`;
+        tctx.fillRect(c * sx - 1, r * sy - 1, sx + 2, sy + 2);
+        continue;
+      }
+      if (t === 5) {
+        // Highway: higher-speed road with stronger wear
+        const f = sampleTerrainField(c + 0.5, r + 0.5);
+        const hWear = f.erosionMask * 0.4 - f.riverbedMask * 0.1;
+        const rVal = Math.round(130 + hWear * 30);
+        const gVal = Math.round(130 + hWear * 20);
+        const bVal = Math.round(140 + hWear * 25);
+        tctx.fillStyle = `rgb(${rVal},${gVal},${bVal})`;
+        tctx.fillRect(c * sx - 1, r * sy - 1, sx + 2, sy + 2);
+        continue;
+      }
+      if (t === 8) {
+        // Coastal Beach Sand: subtle variation along tideline
+        const f = sampleTerrainField(c + 0.5, r + 0.5);
+        const bVar = f.ridge * 0.25;
+        tctx.fillStyle = `rgb(${Math.round(234 + bVar * 20)},${Math.round(224 + bVar * 15)},${Math.round(194 + bVar * 10)})`;
+        tctx.fillRect(c * sx - 1, r * sy - 1, sx + 2, sy + 2);
+        continue;
       }
       if (t === 0 || t === 4 || t === 5 || t === 7) continue;
       tctx.fillStyle = TILE_HEX[t];

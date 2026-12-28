@@ -122,6 +122,24 @@ window.GAME_3D_VEHICLES = (function () {
     parent.add(m);
   }
 
+  let _tharRoxxGlbPromise = null;
+  function loadTharRoxxGlb(onLoaded) {
+    if (typeof window === "undefined" || !THREE.GLTFLoader || window.location.protocol === "file:") return;
+    if (!_tharRoxxGlbPromise) {
+      _tharRoxxGlbPromise = new Promise((resolve) => {
+        new THREE.GLTFLoader().load(
+          "./assets/vehicles/thar_roxx.glb",
+          (gltf) => resolve(gltf.scene),
+          undefined,
+          () => resolve(null)
+        );
+      });
+    }
+    _tharRoxxGlbPromise.then((proto) => {
+      if (proto) onLoaded(proto.clone(true));
+    });
+  }
+
   function buildVehicle3D(type = "thar", colorOverride = null, plateIdx = 0) {
     const root = new THREE.Group();
     const body = new THREE.Group();
@@ -129,46 +147,103 @@ window.GAME_3D_VEHICLES = (function () {
     const wheels = [];
 
     if (type === "thar") {
-      // Mahindra Thar / Black Boxy 4x4 SUV (exact match to hero SUV in reference image!)
-      const col = colorOverride || 0x181c24;
-      const bodyM = paintMat(col, 0.55, 0.24);
-      const trimM = stdMat(0x111827, { roughness: 0.78 });
-      addContactShadow(root, 4.8, 2.5);
+      // Mahindra Thar ROXX 5-Door — Tango Red Metallic Clearcoat + High-Detail Procedural + Optional GLB Upgrade
+      const col = colorOverride || 0xc8102e;
+      const bodyM = paintMat(col, 0.78, 0.14);
+      const trimM = stdMat(0x141820, { roughness: 0.76, metalness: 0.12 });
+      const skidM = stdMat(0x94a3b8, { roughness: 0.35, metalness: 0.75 });
+      const drlMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
+      const amberMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b });
+      addContactShadow(root, 5.0, 2.55);
 
-      // Lower chassis, flared wheel fenders & front/rear bumpers
-      addBox(body, 4.3, 0.95, 2.05, 0, 0.95, 0, bodyM);
-      addBox(body, 4.5, 0.28, 2.15, 0, 0.52, 0, trimM);
-      // Hardtop cabin
-      addBox(body, 2.55, 0.92, 1.92, -0.45, 1.85, 0, trimM);
-      addBox(body, 2.2, 0.72, 1.96, -0.42, 1.82, 0, GLASS_MAT, false);
-      // Flat hood & 7-slot vertical front grille + round LED headlamps
-      addBox(body, 1.35, 0.14, 1.88, 1.48, 1.45, 0, bodyM);
-      addBox(body, 0.15, 0.58, 1.2, 2.16, 1.08, 0, trimM);
-      for (let s = -0.45; s <= 0.45; s += 0.18) {
-        addBox(body, 0.18, 0.42, 0.08, 2.18, 1.08, s, CHROME_MAT, false);
+      const procShell = new THREE.Group();
+      body.add(procShell);
+
+      // 5-Door Extended Lower Body & Clamshell Hood
+      addBox(procShell, 4.42, 0.92, 1.92, 0, 0.98, 0, bodyM);
+      addBox(procShell, 4.58, 0.24, 2.02, 0, 0.48, 0, trimM); // Rugged chassis sill & bumpers
+      addBox(procShell, 0.26, 0.18, 1.18, 2.22, 0.36, 0, skidM); // Front metallic bash/skid plate
+
+      // Flared matte-black wheel arches & side-step running boards
+      for (const sz of [-1.01, 1.01]) {
+        addBox(procShell, 2.15, 0.08, 0.22, 0, 0.42, sz * 1.02, trimM); // Side step
+        for (const wx of [1.42, -1.42]) {
+          addBox(procShell, 1.05, 0.18, 0.24, wx, 0.92, sz, trimM);
+        }
+        // ORVM side mirrors
+        addBox(procShell, 0.18, 0.16, 0.24, 0.65, 1.48, sz * 1.05, trimM);
       }
-      for (const sz of [-0.75, 0.75]) {
-        const hl = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.12, 14), HEAD_MAT);
+
+      // 5-Door Contrast Black Hardtop Cabin & Window Glazing
+      addBox(procShell, 2.86, 0.88, 1.84, -0.48, 1.84, 0, trimM);
+      addBox(procShell, 2.55, 0.68, 1.88, -0.44, 1.8, 0, GLASS_MAT, false);
+      // C-pillar body-color accent (signature Thar ROXX triangular rear quarter)
+      for (const sz of [-0.93, 0.93]) {
+        addBox(procShell, 0.36, 0.72, 0.06, -1.45, 1.8, sz, bodyM);
+      }
+
+      // Sculpted Hood & 6-Slot Thar ROXX Grille + Circular LED Halo Headlamps
+      addBox(procShell, 1.38, 0.14, 1.84, 1.48, 1.48, 0, bodyM);
+      addBox(procShell, 0.16, 0.56, 1.24, 2.22, 1.12, 0, bodyM);
+      for (let s = -0.44; s <= 0.44; s += 0.175) {
+        addBox(procShell, 0.18, 0.42, 0.09, 2.24, 1.12, s, trimM, false);
+      }
+      for (const sz of [-0.74, 0.74]) {
+        const hl = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.12, 16), HEAD_MAT);
         hl.rotation.z = Math.PI / 2;
-        hl.position.set(2.18, 1.08, sz);
-        body.add(hl);
-        addBox(body, 0.14, 0.34, 0.22, -2.18, 1.05, sz, TAIL_MAT, false);
+        hl.position.set(2.24, 1.12, sz);
+        procShell.add(hl);
+        const halo = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.025, 8, 20), drlMat);
+        halo.rotation.y = Math.PI / 2;
+        halo.position.set(2.31, 1.12, sz);
+        procShell.add(halo);
+        // Fender DRL/indicator strip
+        addBox(procShell, 0.12, 0.07, 0.24, 1.98, 1.0, sz * 1.34, amberMat, false);
+        // Rear LED tail lamp
+        addBox(procShell, 0.14, 0.36, 0.22, -2.23, 1.08, sz, TAIL_MAT, false);
       }
-      // Tailgate-mounted Spare Wheel!
-      const spare = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.48, 0.28, 16), TIRE_MAT);
+
+      // Tailgate-Mounted Full-Size Spare Alloy Wheel
+      const spare = new THREE.Mesh(new THREE.CylinderGeometry(0.49, 0.49, 0.28, 18), TIRE_MAT);
       spare.rotation.z = Math.PI / 2;
-      spare.position.set(-2.32, 1.25, 0);
-      body.add(spare);
-      const spareRim = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.3, 10), ALLOY_MAT);
+      spare.position.set(-2.36, 1.24, 0);
+      procShell.add(spare);
+      const spareRim = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.3, 12), ALLOY_MAT);
       spareRim.rotation.z = Math.PI / 2;
-      spareRim.position.set(-2.32, 1.25, 0);
-      body.add(spareRim);
+      spareRim.position.set(-2.36, 1.24, 0);
+      procShell.add(spareRim);
 
-      addPlate(body, 2.28, 0.55, 0, Math.PI / 2, plateIdx);
-      addPlate(body, -2.28, 0.62, 0, -Math.PI / 2, plateIdx);
+      addPlate(procShell, 2.34, 0.56, 0, Math.PI / 2, plateIdx);
+      addPlate(procShell, -2.34, 0.62, 0, -Math.PI / 2, plateIdx);
 
-      for (const [wx, wz] of [[1.38, 1.08], [1.38, -1.08], [-1.38, 1.08], [-1.38, -1.08]]) {
-        wheels.push(addWheel(root, wx, 0.48, wz, 0.48, 0.36));
+      for (const [wx, wz] of [[1.42, 1.06], [1.42, -1.06], [-1.42, 1.06], [-1.42, -1.06]]) {
+        wheels.push(addWheel(root, wx, 0.49, wz, 0.49, 0.36));
+      }
+
+      // Upgrade with the real Thar ROXX GLB model asynchronously when served over HTTP/HTTPS
+      if (colorOverride === 0xc8102e || colorOverride === null) {
+        loadTharRoxxGlb((glb) => {
+          const box = new THREE.Box3().setFromObject(glb);
+          const sz = box.getSize(new THREE.Vector3());
+          const maxHoriz = Math.max(sz.x, sz.z) || 2;
+          const sc = 4.45 / maxHoriz;
+          glb.scale.setScalar(sc);
+          // Align GLB forward (+Z) to vehicle forward (+X) and rest wheels on ground
+          if (sz.z >= sz.x) glb.rotation.y = Math.PI / 2;
+          glb.updateMatrixWorld(true);
+          const box2 = new THREE.Box3().setFromObject(glb);
+          const ctr = box2.getCenter(new THREE.Vector3());
+          glb.position.set(-ctr.x, -box2.min.y + 0.04, -ctr.z);
+          glb.traverse((ch) => {
+            if (ch.isMesh) {
+              ch.castShadow = true;
+              ch.receiveShadow = true;
+            }
+          });
+          procShell.visible = false;
+          for (const w of wheels) w.visible = false;
+          body.add(glb);
+        });
       }
     } else if (type === "harrier") {
       // Tata Harrier / Creta–style Mid-Size SUV (connected DRLs, sculpted silhouette)

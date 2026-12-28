@@ -9,7 +9,7 @@ const LANE_OFFSET_M = -5.8;
 
 const DEFAULT_FLEET = [
   // Player starter & parked Gandhidham fleet (diverse authentic Indian vehicles!)
-  { c: 136, r: 68, zOff: LANE_OFFSET_M, angle: 0, color: 0xff4fd8, type: "thar", ownership: "player" },
+  { c: 136, r: 68, zOff: LANE_OFFSET_M, angle: 0, color: 0xc8102e, type: "thar", ownership: "player" },
   { c: 92, r: 68, zOff: LANE_OFFSET_M, angle: 0, color: 0x32e6ff, type: "harrier", ownership: "parked" },
   { c: 49, r: 39, zOff: 0, angle: 0.4, color: 0xffb84d, type: "baleno", ownership: "parked" },
   { c: 70, r: 102, zOff: 0, angle: -0.7, color: 0x5ce67e, type: "dzire", ownership: "parked" },

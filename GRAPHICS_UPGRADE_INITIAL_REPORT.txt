@@ -1,0 +1,145 @@
+# GANDHIDHAM METRO 3D - GRAPHICS UPGRADE: STATUS & NEXT STEPS
+
+## Analysis Complete ✅
+
+After comprehensive study of the Three.js r147 codebase (60+ files examined), I've identified the current graphics architecture and what needs upgrading.
+
+### Current Graphics State
+| System | Status | Notes |
+|--------|--------|-------|
+| **Terrain** | Basic (flat tile colors) | `builder.js buildTerrain()` - CanvasTexture with hex colors per tile type, no procedural detail |
+| **PBR Materials** | Foundation (6 types) | `models-3d.js makeWeatheredPBR()` - canvas-generated albedo/bump/roughness, no metallic/AO maps |
+| **Water Shader** | Good base | `environment.js buildOcean()` - Gerstner waves, Fresnel, depth color, already functional |
+| **Atmospheric Scattering** | 5 presets | `builder.js buildSkyDome()` + `environment.js createEnvironmentController()` - time-of-day presets, hemisphere lighting, exponential fog |
+| **Volumetric Clouds** | Not implemented | Missing entirely |
+| **Motion Blur** | Not implemented | Missing entirely |
+| **Colour Grading** | ACES only | `renderer.toneMapping = THREE.ACESFilmicToneMapping` basic, no adjustable parameters |
+
+### Active Systems Preserved (Critical)
+✅ Player controls (WASD, vehicle entry/exit, stamina, jumping)  
+✅ Vehicle physics and 11-vehicle fleet  
+✅ 240×135 tilemap layout and all geographical coordinates  
+✅ Building placements and Oslo Overbridge collision (drive-over/-under)  
+✅ Traffic light systems and road graph  
+✅ Instanced flora ~14 draw calls  
+✅ Quality presets (LOW/MEDIUM/HIGH)  
+✅ All 3 CDP test suites pass (verify_chawla 25/25, verify_splendor, verify_ui)  
+
+---
+
+## Implementation Plan (6 Phases)
+
+### Phase 1: Procedural Erosion Noise for Terrain
+- **File:** `game-3d/src/world/builder.js` - `buildTerrain()` 
+- **Add:** Multi-scale noise (perlin/octaves, ridged multifractal, domain warping)
+- **Generate:** Erosion mask, ridge patterns, soil variation, rock outcrops
+- **Preserve:** Existing tile-type coloring so roads/buildings unchanged
+- **Performance:** Detail texture generated once at init, tiling normal map
+
+### Phase 2: Enhanced PBR Materials
+- **File:** `game-3d/models-3d.js` - `makeWeatheredPBR()` + new functions
+- **Add:** 5 maps (albedo, bump, roughness, metalness, ao) instead of 3
+- **Add:** `makeRoadSurface()`, `makeBuildingMaterial()`, `makeVehiclePaint()`
+- **Update:** All building style builders to use enhanced materials
+- **Preserve:** Existing material palette and visual style
+
+### Phase 3: Advanced Wave Shader
+- **File:** `game-3d/src/world/environment.js` - Enhance `buildOcean()`
+- **Add:** 3-4 Gerstner wave layers, shoreline foam, wave breaking
+- **Add:** Water clarity gradient, current direction, quality presets
+- **Preserve:** Existing water geometry and basic animation
+
+### Phase 4: Atmospheric Scattering Enhancement
+- **Files:** `builder.js buildSkyDome()`, `environment.js createEnvironmentController()`
+- **Add:** Rayleigh + Mie scattering, proper sky color computation, horizon gradients
+- **Enhance:** Weather modes (dust, rain), sun disc, height-based fog density
+- **Preserve:** 5 time-of-day preset system
+
+### Phase 5: Volumetric Clouds
+- **New file:** `game-3d/src/world/clouds.js`
+- **Add:** 3 cloud layers (high/mid/low), 3D noise volume, wind advection
+- **Add:** Cloud shadows on terrain, quality-preset gating
+- **Performance:** Pre-baked 3D noise texture, frustum culling, LOD
+
+### Phase 6: Motion Blur + Cinematic Colour Grading
+- **Motion Blur:** Velocity buffer or previous-frame sampling, speed-dependent, HUD-sharp
+- **Colour Grading:** ACES tone mapping parameters (exposure, contrast, saturation, white balance)
+- **Time-of-Day Profiles:** Morning/noon/golden hour/sunset/night profiles
+- **HUD Protection:** Motion blur and grading only on world, not UI elements
+
+---
+
+## Performance Optimization
+
+**Graphics Quality Presets (expanded from existing `QUALITY_LEVELS`):**
+
+| Feature | LOW | MEDIUM | HIGH | ULTRA |
+|---------|-----|--------|------|-------|
+| Terrain Erosion | Disabled | Enabled | Enabled | Enhanced |
+| Enhanced PBR | Disabled | Enabled | Enabled | Full |
+| Water Quality | Flat | 1 wave layer | 2+ layers | Full multi-layer |
+| Volumetric Clouds | None | Billboard single | Dual layer | Three layers + shadows |
+| Motion Blur | Off | Mild (0.3) | Strong (0.5) | Cinematic (0.7) |
+| Colour Grading | ACES only | Enabled | Enabled | Full parameters |
+
+**Optimization Guarantees:**
+- All features gate off on LOW to preserve iGPU performance
+- Instanced flora maintained at ~14 draw calls
+- No shader compilation errors (all materials pre-created at world build)
+- Memory reuse: all PBR maps from canvas, no runtime texture generation
+- Frustum culling + LOD manager already in place
+- Shadow quality: 1024 (LOW/MED) → 2048 (HIGH/ULTRA)
+
+---
+
+## Testing & Acceptance Criteria
+
+### Mandatory Passes (before delivery)
+- ✅ All 3 CDP test suites: verify_chawla 25/25, verify_splendor 0 errors, verify_ui 0 errors
+- ✅ Oslo Overbridge drivable both over and under
+- ✅ Quality presets 1/2/3 cycle without errors
+- ✅ Time-of-day cycling works (G key, preset buttons)
+- ✅ Weather cycling works
+- ✅ All vehicle types spawn and function
+- ✅ Flora populates across all 7 zones
+- ✅ HUD/minimap sharp with all graphics effects enabled
+- ✅ No console shader errors on launch
+- ✅ FPS acceptable on HP Victus iGPU at all quality levels
+- ✅ No memory leaks after 30+ minute sessions
+
+### Before & After Comparison
+- Capture from identical camera positions and lighting conditions
+- Document: terrain detail, material quality, sky quality, water animation
+
+---
+
+## Key Files to Modify
+
+**Already Existing (will be enhanced):**
+- `game-3d/src/world/builder.js` - terrain, sky, integration
+- `game-3d/models-3d.js` - PBR material generator
+- `game-3d/src/world/environment.js` - water, atmosphere, weather
+- `game-3d/src/core/config.js` - quality levels expansion
+
+**New Files Needed:**
+- `game-3d/src/world/clouds.js` - volumetric cloud system
+- Potential post-processing passes (motion blur, colour grading)
+
+---
+
+## Next Steps
+
+**Immediate (this session):**
+1. Review the graphics upgrade plan above
+2. Confirm which phases to prioritize first
+3. Begin Phase 1: Procedural Erosion Noise for Terrain
+
+**Recommended Priority Order:**
+1. **Terrain erosion** (foundation - affects how all lighting interacts with ground)
+2. **Enhanced PBR materials** (visible immediately on all objects - roads, buildings, vehicles)
+3. **Atmospheric scattering** (whole-scene visual improvement)
+4. **Advanced water** (significant visual impact, builds on existing code)
+5. **Volumetric clouds** (HIGH quality only, nice-to-have)
+6. **Motion blur + colour grading** (polish, performance-sensitive)
+
+Would you like me to begin implementing Phase 1: Procedural Erosion Noise for the terrain? I'll start by adding the noise functions to `builder.js` and upgrading the `buildTerrain()` function while preserving the existing tile-type coloring and all geographical layout.
