@@ -205,6 +205,19 @@ public static class GandhidhamWorldBuilder
         for (int s = 0; s < 4; s++)
             MakePart(floraRoot.transform, PrimitiveType.Cube, "TimberPile_" + s, timPos + new Vector3((s % 2) * 10f, 1.2f, (s / 2) * 6f), new Vector3(7.5f, 2.4f, 3.2f), matTimber);
 
+        // Commercial sandstone shop/restaurant near Oslo Overbridge west approach (mirrors web build)
+        var bridgeShop = new GameObject("OsloBridge_Sandstone_Shop");
+        bridgeShop.transform.SetParent(roadsRoot.transform, false);
+        bridgeShop.transform.position = GridToWorld(140f, 68f, world) + Vector3.up * 1.2f;
+        bridgeShop.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
+        MakePart(bridgeShop.transform, PrimitiveType.Cube, "MainWalls", new Vector3(0f, 2.75f, 0f), new Vector3(6f, 5.5f, 4f), matSandstone);
+        MakePart(bridgeShop.transform, PrimitiveType.Cube, "Roof", new Vector3(0f, 6.1f, 0f), new Vector3(5.4f, 1.2f, 3.6f), matSandstone);
+        MakePart(bridgeShop.transform, PrimitiveType.Cylinder, "VentChimney", new Vector3(-2.2f, 6.4f, 0f), new Vector3(0.6f, 1.8f, 0.6f), matConcrete);
+        MakePart(bridgeShop.transform, PrimitiveType.Cube, "ShopSign", new Vector3(0f, 6.1f, -2.06f), new Vector3(3.2f, 1.2f, 0.08f), matGold);
+        MakePart(bridgeShop.transform, PrimitiveType.Cube, "FrontSteps", new Vector3(0f, 0.15f, -3f), new Vector3(8f, 0.3f, 2f), matSandstone);
+        foreach (float side in new[] { -2.5f, 2.5f })
+            MakePart(bridgeShop.transform, PrimitiveType.Cylinder, "PottedPlant_" + side, new Vector3(side, 0.75f, -2.3f), new Vector3(0.8f, 1.5f, 0.8f), matGreen);
+
         for (int a = 0; a < 6; a++)
         {
             float ang = a * Mathf.PI / 3f;
@@ -265,7 +278,7 @@ public static class GandhidhamWorldBuilder
                 {
                     // Fallback silhouette if glTF importer/package is unavailable in Unity project.
                     MakePart(go.transform, PrimitiveType.Cube, "ElysianTowerA", new Vector3(-w * 0.15f, 10f, 0f), new Vector3(w * 0.55f, 20f, d * 0.75f), matTankBlue);
-                    MakePart(go.transform, PrimitiveType.Cube, "ElysianTowerB", new Vector3(w * 0.18f, 7.5f, 0.05f), new Vector3(w * 0.45f, 15f, d * 0.6f), matHospitalBlue);
+                    MakePart(go.transform, PrimitiveType.Cube, "ElysianTowerB", new Vector3(w * 0.18f, 7.5f, 0.05f), new Vector3(w * 0.45f, 15f, d * 0.6f), matHosp);
                     MakePart(go.transform, PrimitiveType.Cube, "ElysianAccent", new Vector3(0f, 14.5f, d * 0.28f), new Vector3(w * 0.7f, 1.2f, 0.8f), matGold);
                 }
                 continue;
