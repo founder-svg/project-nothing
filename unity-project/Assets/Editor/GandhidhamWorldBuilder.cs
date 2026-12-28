@@ -1,7 +1,9 @@
+using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using GandhidhamMetro;
 
 [System.Serializable]
 public class WorldBuildingData
@@ -35,7 +37,7 @@ public class WorldDataJson
 public static class GandhidhamWorldBuilder
 {
     private const float TILE_SCALE = 12f; // 240x135 => 2880 x 1620m Unity world
-    private const string BUILD_VERSION = "v4_gandhidham_terrain_sectors";
+    private const string BUILD_VERSION = "v5_realworld_reconstruction";
 
     static GandhidhamWorldBuilder()
     {
@@ -351,19 +353,40 @@ public static class GandhidhamWorldBuilder
             AddRooftopDetails(go.transform, w, h, d, matConcrete, matTankBlack, matTankBlue);
         }
 
-        // 5. Build Detailed Multi-Part Hero Splendor+ Prefab & Spawn on Tagore Road facing Oslo Circle
+        // 5. Real Unity Terrain (Erosion-modulated Kutch fields, flat urban/road corridors)
+        BuildKutchTerrain(world);
+
+        // 6. THE ELYSIAN Landmark (Sector 8, Plot 115 — 23.06583749 N, 70.13266904 E)
+        PlaceTheElysianLandmark();
+
+        // 7. Spawn Player in Red Mahindra Thar ROXX + Park Hero Splendor+ + Wire GPS HUD & Chunk Streamer
         var splendorPrefab = BuildSplendorPrefab();
-        var playerBike = (GameObject)PrefabUtility.InstantiatePrefab(splendorPrefab);
-        playerBike.name = "Hero_SplendorPlus_Player";
-        playerBike.transform.position = GridToWorld(132f, 68f, world) + Vector3.up * 0.16f;
-        playerBike.transform.rotation = Quaternion.Euler(0f, 90f, 0f);
-        playerBike.AddComponent<SimpleDriveController>();
+        var parkedBike = (GameObject)PrefabUtility.InstantiatePrefab(splendorPrefab);
+        parkedBike.name = "Hero_SplendorPlus_Parked";
+        parkedBike.transform.position = GridToWorld(132f, 68f, world) + Vector3.up * 0.16f;
+        parkedBike.transform.rotation = Quaternion.Euler(0f, 90f, 0f);
+
+        var playerThar = SpawnRedTharRoxx(GridToWorld(136f, 68f, world) + Vector3.up * 0.15f);
+        var driveCtrl = playerThar.AddComponent<TharRoxxVehicleController>();
+
+        var footAvatar = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+        footAvatar.name = "Player_FootAvatar";
+        footAvatar.transform.position = playerThar.transform.position - playerThar.transform.right * 2.6f + Vector3.up * 1.0f;
+        footAvatar.SetActive(false);
+        driveCtrl.driverFootAvatar = footAvatar.transform;
+
+        var navHud = playerThar.AddComponent<CityNavigationHUD>();
+        navHud.playerController = driveCtrl;
+
+        var streamer = playerThar.AddComponent<WorldChunkStreamer>();
+        streamer.player = playerThar.transform;
+        BuildSpatialChunksForBuildings(streamer);
 
         var cam = Camera.main;
         if (cam != null)
         {
-            cam.transform.position = playerBike.transform.position + new Vector3(-9.5f, 2.8f, 0f);
-            cam.transform.LookAt(playerBike.transform.position + new Vector3(14f, 2.4f, 0f));
+            cam.transform.position = playerThar.transform.position + new Vector3(-10.5f, 3.2f, 0f);
+            cam.transform.LookAt(playerThar.transform.position + new Vector3(10f, 2.0f, 0f));
             cam.farClipPlane = 4500f;
         }
 
@@ -371,7 +394,124 @@ public static class GandhidhamWorldBuilder
         EditorSceneManager.SaveScene(scene, scenePath);
         EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(scenePath, true) };
         AssetDatabase.SaveAssets();
-        Debug.Log("Gandhidham Metro 3D v2 rebuilt cleanly with " + world.buildings.Length + " landmarks!");
+        Debug.Log("Gandhidham Metro 3D v5 (Real-World Reconstruction + Terrain + THE ELYSIAN + Red Thar ROXX) built with " + world.buildings.Length + " landmarks!");
+    }
+
+    private static void BuildKutchTerrain(WorldDataJson world)
+    {
+        float w = world.COLS * TILE_SCALE;
+        float d = world.ROWS * TILE_SCALE;
+        int res = 129;
+        var td = new TerrainData
+        {
+            heightmapResolution = res,
+            size = new Vector3(w, 28f, d)
+        };
+        float[,] heights = new float[res, res];
+        for (int z = 0; z < res; z++)
+        {
+            for (int x = 0; x < res; x++)
+            {
+                float nx = (x / (float)(res - 1)) * 6.5f;
+                float nz = (z / (float)(res - 1)) * 4.2f;
+                // Keep central Gandhidham / Tagore Road / Adipur corridor flat for clean driving
+                float distToTagore = Mathf.Abs((z / (float)(res - 1)) - 0.50f);
+                if (distToTagore < 0.16f)
+                {
+                    heights[z, x] = 0.0f;
+                    continue;
+                }
+                float warpX = Mathf.PerlinNoise(nx + 3.1f, nz + 1.7f) * 1.4f;
+                float warpZ = Mathf.PerlinNoise(nx + 7.4f, nz + 5.2f) * 1.4f;
+                float ridge = 1f - Mathf.Abs(Mathf.PerlinNoise(nx + warpX, nz + warpZ) * 2f - 1f);
+                float blend = Mathf.Clamp01((distToTagore - 0.16f) * 4f);
+                heights[z, x] = (ridge * ridge * 0.22f) * blend;
+            }
+        }
+        td.SetHeights(0, 0, heights);
+        AssetDatabase.CreateAsset(td, "Assets/Maps/GandhidhamTerrain.asset");
+        var tGo = Terrain.CreateTerrainGameObject(td);
+        tGo.name = "Gandhidham_Kutch_Terrain";
+        tGo.transform.position = new Vector3(-w * 0.5f, -0.05f, -d * 0.5f);
+    }
+
+    private static void PlaceTheElysianLandmark()
+    {
+        var elysianAsset = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Structures/the_elysian_building.glb")
+                           ?? AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Structures/the_elysian_building.obj");
+        // Map Sector 8 / Plot 115 near Oslo Circle using GeoProjection centered to GridToWorld origin
+        Vector3 worldPos = GeoProjection.LatLonToUnity(23.06583749, 70.13266904, 0f) - new Vector3(120f * TILE_SCALE, 0f, 67.5f * TILE_SCALE);
+
+        var root = new GameObject("Landmark_THE_ELYSIAN_Sector8");
+        root.transform.position = worldPos;
+        if (elysianAsset != null)
+        {
+            var inst = (GameObject)PrefabUtility.InstantiatePrefab(elysianAsset);
+            inst.transform.SetParent(root.transform, false);
+            inst.transform.localRotation = Quaternion.Euler(-90f, 0f, 0f);
+            FitModelToFootprint(inst, 40f, 28f, 20f, 0.2f);
+        }
+        else
+        {
+            var glass = MakeMat("ElysianBlueGlass", new Color(0.24f, 0.52f, 0.78f), 0.12f, 0.75f);
+            var band = MakeMat("ElysianBeigeBand", new Color(0.85f, 0.78f, 0.62f), 0.65f, 0.05f);
+            MakePart(root.transform, PrimitiveType.Cube, "MainMass", new Vector3(0f, 9f, 0f), new Vector3(38f, 18f, 22f), glass);
+            MakePart(root.transform, PrimitiveType.Cube, "RoofBand", new Vector3(0f, 18.2f, 0f), new Vector3(38.6f, 0.8f, 22.6f), band);
+        }
+        var col = root.AddComponent<BoxCollider>();
+        col.center = new Vector3(0f, 9f, 0f);
+        col.size = new Vector3(38f, 18f, 22f);
+    }
+
+    private static GameObject SpawnRedTharRoxx(Vector3 pos)
+    {
+        var thar = new GameObject("Red_Thar_ROXX_Player");
+        thar.transform.position = pos;
+        thar.transform.rotation = Quaternion.Euler(0f, 90f, 0f);
+
+        var glb = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Vehicles/TharRoxx.glb");
+        if (glb != null)
+        {
+            var model = (GameObject)PrefabUtility.InstantiatePrefab(glb);
+            model.transform.SetParent(thar.transform, false);
+            FitModelToFootprint(model, 2.1f, 4.5f, 2.0f, 0.05f);
+        }
+        else
+        {
+            var red = MakeMat("TharRoxxTangoRed", new Color(0.78f, 0.06f, 0.18f), 0.16f, 0.75f);
+            var trim = MakeMat("TharRoxxBlackTrim", new Color(0.08f, 0.09f, 0.11f), 0.72f, 0.15f);
+            MakePart(thar.transform, PrimitiveType.Cube, "Body", new Vector3(0f, 0.95f, 0f), new Vector3(1.92f, 0.92f, 4.42f), red);
+            MakePart(thar.transform, PrimitiveType.Cube, "Hardtop", new Vector3(0f, 1.82f, -0.45f), new Vector3(1.84f, 0.86f, 2.86f), trim);
+            MakePart(thar.transform, PrimitiveType.Cylinder, "SpareWheel", new Vector3(0f, 1.24f, -2.32f), new Vector3(0.95f, 0.14f, 0.95f), trim).transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+        }
+        var box = thar.AddComponent<BoxCollider>();
+        box.center = new Vector3(0f, 1.0f, 0f);
+        box.size = new Vector3(2.0f, 1.8f, 4.5f);
+        return thar;
+    }
+
+    private static void BuildSpatialChunksForBuildings(WorldChunkStreamer streamer)
+    {
+        var chunkMap = new Dictionary<Vector2Int, Transform>();
+        var allRoots = Object.FindObjectsByType<Transform>(FindObjectsSortMode.None);
+        foreach (var tr in allRoots)
+        {
+            if (tr.parent != null || tr.name.StartsWith("Main Camera") || tr.name.StartsWith("Directional") ||
+                tr.name.StartsWith("Red_Thar") || tr.name.StartsWith("Gandhidham_Kutch") || tr.name.StartsWith("Player_"))
+                continue;
+            int cx = Mathf.FloorToInt(tr.position.x / 240f);
+            int cz = Mathf.FloorToInt(tr.position.z / 240f);
+            var key = new Vector2Int(cx, cz);
+            if (!chunkMap.TryGetValue(key, out Transform chunk))
+            {
+                var cGo = new GameObject($"WorldChunk_{cx}_{cz}");
+                cGo.transform.position = new Vector3((cx + 0.5f) * 240f, 0f, (cz + 0.5f) * 240f);
+                chunk = cGo.transform;
+                chunkMap[key] = chunk;
+                streamer.RegisterChunk(chunk);
+            }
+            tr.SetParent(chunk, true);
+        }
     }
 
     // Fits an imported model (OBJ/glTF) into a building footprint while preserving proportions.
