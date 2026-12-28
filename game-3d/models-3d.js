@@ -420,6 +420,9 @@ window.GAME_3D_MODELS = (function () {
       addMesh(g, new THREE.BoxGeometry(w * 0.68, 0.7, 1.6), stoneM, 0, 7.0, -d * 0.3);
       addMesh(g, new THREE.BoxGeometry(5.5, 2.2, 5.5), mat(0xf8fafc, { roughness: 0.25 }), 0, 3.0, 0);
       addMesh(g, new THREE.CylinderGeometry(0.6, 0.8, 1.8, 12), mat(0xf59e0b, { emissive: 0xf59e0b, emissiveIntensity: 0.8 }), 0, 4.9, 0, false);
+    } else if (b.style === "glb_elysian") {
+      // Custom User-Provided THE ELYSIAN GLB — rendered by elysian-3d.js
+      g.userData.isElysianGLB = true;
     } else if (b.style === "glb_swaminarayan") {
       // Custom User-Provided Shree Swaminarayan Nutan Mandir (Anjar) GLB — 377 meshes, 45 materials
       const plinth = addMesh(g, new THREE.BoxGeometry(w, 0.8, d), mat(0xe7d3b0, { map: PBR.sandstone.map, bumpMap: PBR.sandstone.bumpMap, roughness: 0.78 }), 0, 0.4, 0);

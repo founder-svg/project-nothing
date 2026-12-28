@@ -346,7 +346,120 @@ function buildOsloCircleHQ(scene, world, collision, matLib, buildTree3D) {
     scene.add(t);
   }
 
-  // Iconic parabolic steel Oslo Clock Arch (ported from city-hq.js)
+  // Commercial building near Oslo Overbridge approach - a small shop/restaurant
+  // Positioned on west side of the bridge, facing Tagore Road
+  const bridgeBuilding = new THREE.Group();
+  bridgeBuilding.position.set(140 * TILE_M, gy + 1.2, 68 * TILE_M);
+  bridgeBuilding.rotation.y = Math.PI; // Face east toward the road
+  
+  // Building base structure
+  const baseHeight = 5.5;
+  const baseWidth = 6.0;
+  const baseDepth = 4.0;
+  
+  // Main building walls using sandstone PBR material
+  const wallMat = PBR.sandstone; // Using existing sandstone material
+  
+  // Main building box
+  const mainBox = new THREE.Mesh(
+    new THREE.BoxGeometry(baseWidth, baseHeight, baseDepth),
+    new THREE.MeshStandardMaterial({
+      map: wallMat.map,
+      normalMap: wallMat.bumpMap,
+      roughness: wallMat.roughness,
+      metalness: wallMat.metalness,
+      color: 0xe4cfa9
+    })
+  );
+  mainBox.castShadow = true;
+  mainBox.receiveShadow = true;
+  bridgeBuilding.add(mainBox);
+  
+  // Window cutouts (simple dark rectangles)
+  const windowColor = new THREE.Color(0x1e293b);
+  for (let w = -2; w < 2; w++) {
+    for (let d = -1; d < 1; d++) {
+      const window = new THREE.Mesh(
+        new THREE.BoxGeometry(0.8, 1.8, 0.2),
+        new THREE.MeshStandardMaterial({ color: windowColor, emissive: 0x0a0a0a })
+      );
+      window.position.set(w * 1.05 + 0.4, 0.9, d * 1.05 + 0.2);
+      window.castShadow = true;
+      window.receiveShadow = true;
+      mainBox.add(window);
+    }
+  }
+  
+  // Roof structure (flat roof with slight slope)
+  const roofHeight = 1.2;
+  const roof = new THREE.Mesh(
+    new THREE.BoxGeometry(baseWidth * 0.9, roofHeight, baseDepth * 0.9),
+    new THREE.MeshStandardMaterial({
+      map: wallMat.map,
+      normalMap: wallMat.bumpMap,
+      roughness: 0.8,
+      metalness: 0.05,
+      color: 0xd4b486
+    })
+  );
+  roof.position.set(0, baseHeight + roofHeight / 2, 0);
+  roof.castShadow = true;
+  bridgeBuilding.add(roof);
+  
+  // Chimney/ventilation element
+  const chimney = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.3, 0.5, 1.8, 12),
+    new THREE.MeshStandardMaterial({
+      map: PBR.industrial.map,
+      normalMap: PBR.industrial.bumpMap,
+      roughness: 0.7,
+      metalness: 0.4,
+      color: 0x525e6e
+    })
+  );
+  chimney.position.set(-2.2, baseHeight + 0.9, 0);
+  chimney.castShadow = true;
+  bridgeBuilding.add(chimney);
+  
+  // Billboard/ signage on front face
+  const signMat = new THREE.MeshStandardMaterial({
+    map: PBR.industrial.map,
+    roughness: 0.9,
+    metalness: 0.1,
+    color: 0xfbbf24
+  });
+  const sign = new THREE.Mesh(
+    new THREE.PlaneGeometry(3.2, 1.2),
+    signMat
+  );
+  sign.position.set(0, baseHeight + 0.6, -2.05);
+  sign.rotation.x = -Math.PI / 2; // Face downward
+  sign.castShadow = true;
+  bridgeBuilding.add(sign);
+  
+  // Add some paving/steps in front
+  const steps = new THREE.Mesh(
+    new THREE.BoxGeometry(baseWidth + 2, 0.3, 2.0),
+    new THREE.MeshStandardMaterial({ color: 0xe4cfa9, roughness: 0.8 })
+  );
+  steps.position.set(0, 0.15, -baseDepth / 2 - 1.0);
+  steps.castShadow = true;
+  bridgeBuilding.add(steps);
+  
+  // Add 2 potted plants on either side of entrance
+  for (const side of [-1, 1]) {
+    const plant = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.3, 0.4, 1.5, 8),
+      new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.5 })
+    );
+    plant.position.set(side * 2.5, 0.75, -baseDepth / 2 - 0.3);
+    plant.castShadow = true;
+    bridgeBuilding.add(plant);
+  }
+  
+  scene.add(bridgeBuilding);
+  
+// Iconic parabolic steel Oslo Clock Arch (ported from city-hq.js)
   const archSpan = 28;
   const archH = 20;
   const archGroup = new THREE.Group();

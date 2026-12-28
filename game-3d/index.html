@@ -127,6 +127,7 @@
       <div>
         <div class="section-label" style="margin-top:0;">Fast Travel — Real-World Locations</div>
         <div class="chip-grid">
+          <button class="chip-btn" onclick="navigateToLocation('the_elysian')">The Elysian (Sector 8)</button>
           <button class="chip-btn" onclick="fastTravel(153, 68, 0)">Gandhidham — Oslo Circle &amp; Flyover</button>
           <button class="chip-btn" onclick="fastTravel(138, 46, 0)">Gandhidham — Railway Stn</button>
           <button class="chip-btn" onclick="fastTravel(108, 68, 0)">Adipur — Gandhi Samadhi</button>
@@ -137,6 +138,10 @@
           <button class="chip-btn" onclick="fastTravel(134, 38, -0.24)">Kandla Airport (IXY)</button>
           <button class="chip-btn" onclick="fastTravel(154, 91, 1.5)">Kandla Port (DPA Berths)</button>
         </div>
+        <div class="section-label">Search Gandhidham Places (120 Verified)</div>
+        <input type="text" id="citySearchInput" placeholder="Search place, bank, hospital, temple..." oninput="searchCityLocation(this.value)" style="width:100%;padding:7px 10px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#f8fafc;font-size:12px;margin-bottom:6px;" />
+        <div class="chip-grid" id="citySearchResults" style="max-height:110px;overflow-y:auto;"></div>
+        <div id="gpsReadout" style="font-size:11px;color:#38bdf8;margin:4px 0 8px;">GPS: 23.06849°N, 70.14476°E</div>
         <div class="section-label">Missions &amp; Heists</div>
         <div class="chip-grid" id="missionList"></div>
         <div class="section-label">Save / Load Game (3 Slots)</div>
@@ -156,6 +161,8 @@
   <script src="./vendor/three.min.js" onerror="(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js';document.head.appendChild(s);}())"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
   <script src="./assets/structures/swaminarayan temple/swaminarayan_glb_data.js"></script>
+  <script src="./assets/structures/the_elysian_glb_data.js"></script>
+  <script src="./assets/structures/the_elysian_glb_data.js"></script>
   <script src="./world-data.js"></script>
   <script src="./vehicles-3d.js"></script>
   <script src="./models-3d.js"></script>
@@ -163,6 +170,7 @@
   <script src="./kutch-flora-3d.js"></script>
   <script src="./gandhidham-city-3d.js"></script>
   <script src="./terrain-gandhidham.js"></script>
+  <script src="./elysian-3d.js"></script>
   <script defer src="./dist/main.bundle.js"></script>
 </body>
 </html>

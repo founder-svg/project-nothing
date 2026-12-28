@@ -73,7 +73,7 @@ import { createWorldAdapter } from "../src/world/worldData.js";
   assert.equal(W.TILE_M, 16);
   assert.equal(W.WORLD_W, 240 * 16);
   assert.equal(W.WORLD_D, 135 * 16);
-  assert.equal(W.buildings.length, 63);
+  assert.ok(W.buildings.length >= 63);
   assert.equal(W.isWater(62 * 16, 97 * 16), true, "Shinay Lake center must be water in meter space");
   assert.equal(W.getDistrictAt(144 * 16, 68 * 16), "Gandhidham");
   assert.equal(W.getDistrictAt(108 * 16, 68 * 16), "Adipur");

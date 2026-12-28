@@ -1,0 +1,1956 @@
+﻿{
+    "version":  0.6,
+    "generator":  "Overpass API via overpass-rust v.0.3.6",
+    "osm3s":  {
+                  "timestamp_osm_base":  "2026-12-28T09:51:06Z",
+                  "copyright":  "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+              },
+    "elements":  [
+                     {
+                         "type":  "node",
+                         "id":  1540868277,
+                         "lat":  23.0718743,
+                         "lon":  70.1317150,
+                         "tags":  {
+                                      "alt_name:hi":  "à¤à¤¾à¤à¤§à¥à¤§à¤¾à¤®",
+                                      "name":  "àªàª¾àªàª§à«àª§àª¾àª®",
+                                      "name:ar":  "ØºØ§ÙØ¯ÙØ¯ÙØ§Ù\u0085",
+                                      "name:bn":  "à¦à¦¾à¦¨à§à¦§à¦¿à¦§à¦¾à¦®",
+                                      "name:en":  "Gandhidham",
+                                      "name:fa":  "Ú¯Ø§ÙØ¯ÛØ¯ÙØ§Ù\u0085",
+                                      "name:gu":  "àªàª¾àªàª§à«àª§àª¾àª®",
+                                      "name:he":  "×× ×××××",
+                                      "name:hi":  "à¤à¤¾à¤à¤§à¥à¤§à¤¾à¤®",
+                                      "name:kn":  "à²à²¾à²à²§à³à²§à²¾à²®à³",
+                                      "name:ml":  "à´à´¾à´¨àµà´§à´¿à´§à´¾à´",
+                                      "name:pa":  "à¨à©°à¨§à©à¨§à¨¾à¨®",
+                                      "name:ru":  "ÐÐ°Ð½Ð´Ñ\u0085Ð¸Ð´Ñ\u0085Ð°Ð¼",
+                                      "name:te":  "à°à°¾à°à°§à±à°§à°¾à°®à±",
+                                      "name:uk":  "ÒÐ°Ð½Ð´Ð³ÑÐ´Ð³Ð°Ð¼",
+                                      "name:zh":  "çå°æ±",
+                                      "place":  "city",
+                                      "population":  "166388",
+                                      "postal_code":  "370210",
+                                      "wikidata":  "Q41543",
+                                      "wikipedia":  "en:Gandhidham"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  3299342035,
+                         "lat":  23.0710295,
+                         "lon":  70.1455850,
+                         "tags":  {
+                                      "name":  "Mukesh Guest House",
+                                      "tourism":  "guest_house"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  4001726457,
+                         "lat":  23.0855340,
+                         "lon":  70.1086750,
+                         "tags":  {
+                                      "internet_access":  "wlan",
+                                      "name":  "Radisson Hotel Kandla",
+                                      "tourism":  "hotel",
+                                      "wikidata":  "Q111402476"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  4241039103,
+                         "lat":  23.0771438,
+                         "lon":  70.1331233,
+                         "tags":  {
+                                      "name":  "Kandla port trust township",
+                                      "place":  "locality"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  4241047006,
+                         "lat":  23.0687655,
+                         "lon":  70.1352221,
+                         "tags":  {
+                                      "junction":  "yes",
+                                      "name":  "Gandhi Samadhi"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  4241074806,
+                         "lat":  23.0849140,
+                         "lon":  70.1058755,
+                         "tags":  {
+                                      "amenity":  "restaurant",
+                                      "name":  "Rajvi Resort"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  4287487550,
+                         "lat":  23.0635197,
+                         "lon":  70.1200264,
+                         "tags":  {
+                                      "name":  "IFFCO àªà«àª²à«àª¨à«",
+                                      "name:en":  "IFFCO Colony",
+                                      "name:hi":  "IFFCO à¤à¥à¤²à¥à¤¨à¥",
+                                      "place":  "village"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  4287712634,
+                         "lat":  23.0696697,
+                         "lon":  70.1192220,
+                         "tags":  {
+                                      "name":  "IOC Colony",
+                                      "place":  "locality"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  4327969289,
+                         "lat":  23.0756072,
+                         "lon":  70.1074807,
+                         "tags":  {
+                                      "amenity":  "cafe",
+                                      "name":  "Coffee"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  4585125296,
+                         "lat":  23.0701405,
+                         "lon":  70.1084769,
+                         "tags":  {
+                                      "name":  "Delux",
+                                      "name:en":  "Delux",
+                                      "shop":  "hairdresser"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  5406951022,
+                         "lat":  23.0707814,
+                         "lon":  70.1384600,
+                         "tags":  {
+                                      "amenity":  "place_of_worship",
+                                      "name":  "Gurudwara",
+                                      "religion":  "sikh"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  6855752844,
+                         "lat":  23.0903810,
+                         "lon":  70.1141818,
+                         "tags":  {
+                                      "name":  "àªàª³àªªàª¾àª¦àª°",
+                                      "name:en":  "Galpadar",
+                                      "name:hi":  "à¤à¤²à¤ªà¤¦à¤¾à¤°",
+                                      "place":  "village",
+                                      "postal_code":  "370240",
+                                      "wikidata":  "Q15279175"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  6898346668,
+                         "lat":  23.0736850,
+                         "lon":  70.1144618,
+                         "tags":  {
+                                      "addr:city":  "Gandhidham",
+                                      "addr:district":  "KACHCHH",
+                                      "addr:full":  "Indian Medical Association Gandhidham Trust, Gandhidham Trust, Near Gurukul Road, Gandhidham Kutch",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "blood_bank",
+                                      "contact:mobile":  "9725241010",
+                                      "contact:phone":  "02836257366; 02836257323; 02836257333",
+                                      "email":  "imabloodbank@yahoo.co.in",
+                                      "name":  "Rajabhai Patel Blood Bank (IMA)",
+                                      "opening_hours":  "24/7",
+                                      "operator:type":  "ngo",
+                                      "source":  "OpenGovernmentData"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  6974331873,
+                         "lat":  23.0683091,
+                         "lon":  70.1269957,
+                         "tags":  {
+                                      "addr:district":  "Kachchh",
+                                      "addr:full":  "Plot No. - 173, Sector - 1/A, Opp - Yamaha Show Room, Nr - Hp Gas Agency, Tagor Road, Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "clinic",
+                                      "healthcare":  "clinic",
+                                      "name":  "Shivam Eye Care, Kachchh",
+                                      "source":  "OpenGovernmentData"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  6976136392,
+                         "lat":  23.0744900,
+                         "lon":  70.1036035,
+                         "tags":  {
+                                      "addr:district":  "Kachchh",
+                                      "addr:full":  "Plot No. 476, Ward No. 5/B, Rambaug Road, Near Rambaug Hospital, Adipur - Kutch",
+                                      "addr:postcode":  "370205",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "contact:mobile":  "9879 499 775",
+                                      "email":  "info@taphospital.in",
+                                      "name":  "Tap orthopaedic Hospital",
+                                      "source":  "OpenGovernmentData",
+                                      "website":  "www.taphospital.in"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  6981550786,
+                         "lat":  23.0717121,
+                         "lon":  70.1343584,
+                         "tags":  {
+                                      "addr:district":  "Kachchh",
+                                      "addr:full":  "Plot No. 198, 199, Ward No. 12/C, Lilashahnagar, Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Vora General and Surgical Hospital",
+                                      "source":  "OpenGovernmentData"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  6982002905,
+                         "lat":  23.0643644,
+                         "lon":  70.1277535,
+                         "tags":  {
+                                      "addr:district":  "Kachchh",
+                                      "addr:full":  "Sector 1 Plot 52 Tagore Road Near Osle Circle",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Gandhi Surgical Hospital",
+                                      "source":  "OpenGovernmentData"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  6982092097,
+                         "lat":  23.0749361,
+                         "lon":  70.1147881,
+                         "tags":  {
+                                      "addr:district":  "Kachchh",
+                                      "addr:full":  "Ward 7/B , Plot No-72,Gurukul Area,Near Ima Blood Bank",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "name":  "Life Line Hospital, Kachchh",
+                                      "source":  "OpenGovernmentData"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  6986058021,
+                         "lat":  23.0689828,
+                         "lon":  70.1364727,
+                         "tags":  {
+                                      "addr:district":  "Kachchh",
+                                      "addr:full":  "Plot, No. 250, Ward 12-B, 1st Floor, Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "clinic",
+                                      "healthcare":  "clinic",
+                                      "name":  "Omkar Medical Nursing Home",
+                                      "source":  "OpenGovernmentData"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  6986106605,
+                         "lat":  23.0662732,
+                         "lon":  70.1326358,
+                         "tags":  {
+                                      "addr:district":  "Kachchh",
+                                      "addr:full":  "Rabindranath Tagore Rd,Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Morakhia Heart Hospital",
+                                      "source":  "OpenGovernmentData"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  6987467532,
+                         "lat":  23.0793234,
+                         "lon":  70.1032441,
+                         "tags":  {
+                                      "addr:district":  "Kachchh",
+                                      "addr:full":  "Plot No.Hc2, Ward -6-B,OppositeSwaminarayana Chatralay,Adipur",
+                                      "addr:postcode":  "370205",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "name":  "Gandhidham Jain Seva Samiti Kusumben Kantilal Dedhia Hospital",
+                                      "source":  "OpenGovernmentData"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  6991502072,
+                         "lat":  23.0664719,
+                         "lon":  70.1347889,
+                         "tags":  {
+                                      "addr:district":  "Kachchh",
+                                      "addr:full":  "Plot No. 72, Ward-1/A, Hero Honda Show Room Lane",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "clinic",
+                                      "healthcare":  "clinic",
+                                      "name":  "Pramukhswami Nursing Home",
+                                      "source":  "OpenGovernmentData"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7105222182,
+                         "lat":  23.0854227,
+                         "lon":  70.1321869,
+                         "tags":  {
+                                      "internet_access":  "no",
+                                      "name":  "Gopalpura",
+                                      "network":  "IR",
+                                      "operator":  "WR",
+                                      "public_transport":  "halt",
+                                      "railway":  "halt",
+                                      "ref":  "GPPR",
+                                      "train":  "yes"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7105222184,
+                         "lat":  23.0683899,
+                         "lon":  70.1477121,
+                         "tags":  {
+                                      "historic:ref":  "GIM",
+                                      "internet_access":  "no",
+                                      "name":  "Gandhidham Junction",
+                                      "network":  "IR",
+                                      "operator":  "WR",
+                                      "public_transport":  "station",
+                                      "railway":  "station",
+                                      "ref":  "GIMB",
+                                      "train":  "yes",
+                                      "wikidata":  "Q15221354",
+                                      "wikipedia":  "en:Gandhidham Junction railway station"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140608,
+                         "lat":  23.0671959,
+                         "lon":  70.1313654,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Sector 1A, Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Spandan Children Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140609,
+                         "lat":  23.0689030,
+                         "lon":  70.1332740,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Anand Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140610,
+                         "lat":  23.0677650,
+                         "lon":  70.1344370,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Masoom Children Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140611,
+                         "lat":  23.0743250,
+                         "lon":  70.1130360,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Vidyanagar, Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "name":  "Agaria Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140612,
+                         "lat":  23.0672037,
+                         "lon":  70.1319242,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Dr. Sarita\u0027s Pain Care Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140613,
+                         "lat":  23.0664317,
+                         "lon":  70.1305384,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Shakti Nagar, Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Vansh Children Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140614,
+                         "lat":  23.0674480,
+                         "lon":  70.1314350,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Sreehari Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140615,
+                         "lat":  23.0679300,
+                         "lon":  70.1343960,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Mehta Surgical Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140616,
+                         "lat":  23.0667060,
+                         "lon":  70.1314550,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Pragati Hospital \u0026 ICU",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140617,
+                         "lat":  23.0675340,
+                         "lon":  70.1310310,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Dr. J.K Ayar Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140618,
+                         "lat":  23.0678447,
+                         "lon":  70.1350197,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "doctors",
+                                      "healthcare":  "doctor",
+                                      "name":  "Dr. K.L Shukla",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140619,
+                         "lat":  23.0816080,
+                         "lon":  70.1259446,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Maheshwari Nagar, Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "name":  "Bachpan Children Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140620,
+                         "lat":  23.0645310,
+                         "lon":  70.1308950,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Akshar Ayurvedic Hospital and Panchakarma Centre",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140621,
+                         "lat":  23.0657380,
+                         "lon":  70.1307390,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Shakti Nagar, Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Tanmay Children Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140622,
+                         "lat":  23.0664120,
+                         "lon":  70.1314480,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Sector 1A, Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Aatmiya Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140623,
+                         "lat":  23.0657310,
+                         "lon":  70.1311710,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Shah Orthopedic and Maternity Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140624,
+                         "lat":  23.0817735,
+                         "lon":  70.1263367,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Maheshwari Nagar, Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "clinic",
+                                      "name":  "Astha Clinic",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140625,
+                         "lat":  23.0719880,
+                         "lon":  70.1321470,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "clinic",
+                                      "name":  "Sathwik Ayurveda Panchakarma Clinic",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140626,
+                         "lat":  23.0698560,
+                         "lon":  70.1063480,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Adipur, Gandhidham",
+                                      "addr:postcode":  "370205",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "name":  "Nathani Orthopedic Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140627,
+                         "lat":  23.0767860,
+                         "lon":  70.1216813,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Rambagh, Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "clinic",
+                                      "name":  "Dr. Rajgor Clinic",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140628,
+                         "lat":  23.0693480,
+                         "lon":  70.1341780,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Killol Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140629,
+                         "lat":  23.0654870,
+                         "lon":  70.1328210,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "dentist",
+                                      "healthcare":  "dentist",
+                                      "name":  "Relief Children and Dental Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140630,
+                         "lat":  23.0654704,
+                         "lon":  70.1303498,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Fine Vision Laser Centre",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140631,
+                         "lat":  23.0855270,
+                         "lon":  70.1274950,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "name":  "Agarwal Sewa Samiti Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140632,
+                         "lat":  23.0753090,
+                         "lon":  70.1285060,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Maheshwari Nagar, Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Chaudary Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140633,
+                         "lat":  23.0671978,
+                         "lon":  70.1312163,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "clinic",
+                                      "healthcare":  "clinic",
+                                      "name":  "Natural Skin and Hair Transplant Clinic",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140634,
+                         "lat":  23.0692956,
+                         "lon":  70.1329743,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Dev Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140635,
+                         "lat":  23.0818340,
+                         "lon":  70.1234890,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Bharat Nagar, Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "name":  "Shree Sharda Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140636,
+                         "lat":  23.0719150,
+                         "lon":  70.1327580,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Shreeji Eye Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140637,
+                         "lat":  23.0759340,
+                         "lon":  70.1243578,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "clinic",
+                                      "name":  "Ridhi Clinic",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140638,
+                         "lat":  23.0645070,
+                         "lon":  70.1317920,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Homiya Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140639,
+                         "lat":  23.0744971,
+                         "lon":  70.1278298,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "clinic",
+                                      "healthcare":  "clinic",
+                                      "name":  "Zulela Clinic",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140640,
+                         "lat":  23.0661840,
+                         "lon":  70.1307120,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Dasani Surgical Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140641,
+                         "lat":  23.0773240,
+                         "lon":  70.1195667,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Vidyanagar, Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "clinic",
+                                      "name":  "Accupressure Health Centre",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140642,
+                         "lat":  23.0669000,
+                         "lon":  70.1344190,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "clinic",
+                                      "healthcare":  "clinic",
+                                      "name":  "Dr. Hirani ENT Clinic",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140643,
+                         "lat":  23.0733780,
+                         "lon":  70.1005350,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Adipur, Gandhidham",
+                                      "addr:postcode":  "370205",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "name":  "Vinayak Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140644,
+                         "lat":  23.0820402,
+                         "lon":  70.1236458,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Maheshwari Nagar, Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "name":  "Shivam Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140645,
+                         "lat":  23.0700709,
+                         "lon":  70.1314850,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Shakti Nagar, Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Ridhi Women\u0027s Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140646,
+                         "lat":  23.0674765,
+                         "lon":  70.1311557,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "clinic",
+                                      "healthcare":  "clinic",
+                                      "name":  "Dr. V D Jethani Family Care Clinic",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140647,
+                         "lat":  23.0655910,
+                         "lon":  70.1338470,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Mantra Orthopedic Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140648,
+                         "lat":  23.0810700,
+                         "lon":  70.1202600,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Maheshwari Nagar, Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "name":  "We Care Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140649,
+                         "lat":  23.0655105,
+                         "lon":  70.1325970,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "New Life Medi-Surge Hospital and Diabetes Centre",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140650,
+                         "lat":  23.0675070,
+                         "lon":  70.1322080,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Dr. Goswami Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140651,
+                         "lat":  23.0653667,
+                         "lon":  70.1325697,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Atlantis Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140652,
+                         "lat":  23.0828602,
+                         "lon":  70.1268456,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "dentist",
+                                      "name":  "Dental Clinic",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140653,
+                         "lat":  23.0674060,
+                         "lon":  70.1320150,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Maa Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140654,
+                         "lat":  23.0646200,
+                         "lon":  70.1333360,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "clinic",
+                                      "healthcare":  "clinic",
+                                      "name":  "Dr. Batra\u0027s Homeopathic Clinic",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140655,
+                         "lat":  23.0574997,
+                         "lon":  70.1185891,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Jagjivan Nagar, Gandhidham",
+                                      "addr:postcode":  "370203",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "clinic",
+                                      "healthcare":  "clinic",
+                                      "name":  "Agarwal Clinic",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140656,
+                         "lat":  23.0821760,
+                         "lon":  70.1202180,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Maheshwari Nagar, Anjar",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "clinic",
+                                      "name":  "Mediaid Healthcare Clinic",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140657,
+                         "lat":  23.0764233,
+                         "lon":  70.1200314,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "name":  "Gurukul Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140658,
+                         "lat":  23.0721120,
+                         "lon":  70.1311990,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Shakti Nagar, Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "health_facility:type":  "dispensary",
+                                      "healthcare":  "centre",
+                                      "name":  "Lilashah Dispensary",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140659,
+                         "lat":  23.0693320,
+                         "lon":  70.1135580,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "name":  "Anugrah Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140660,
+                         "lat":  23.0741350,
+                         "lon":  70.1294310,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Shakti Nagar, Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Eva Women\u0027s Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140661,
+                         "lat":  23.0659083,
+                         "lon":  70.1325449,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Ashadeep Eye Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140662,
+                         "lat":  23.0684250,
+                         "lon":  70.1344030,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Dr. M.S. Guwalani Memorial Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140663,
+                         "lat":  23.0665890,
+                         "lon":  70.1238490,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Raghuvanshi Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140664,
+                         "lat":  23.0677610,
+                         "lon":  70.1319840,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "clinic",
+                                      "healthcare":  "clinic",
+                                      "name":  "Sowmya Skin Clinic",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140665,
+                         "lat":  23.0688950,
+                         "lon":  70.1136380,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "name":  "Satya Sai Orthopedic Hospital Trust",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140666,
+                         "lat":  23.0789430,
+                         "lon":  70.1185080,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "clinic",
+                                      "name":  "Dr. Shukla Panchakarma Clinic",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140667,
+                         "lat":  23.0766540,
+                         "lon":  70.1294350,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "description":  "Urban Health Centre",
+                                      "healthcare":  "centre",
+                                      "name":  "Urban Health Centre",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140668,
+                         "lat":  23.0719084,
+                         "lon":  70.1330254,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Dr. Alpa Gor Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140669,
+                         "lat":  23.0656440,
+                         "lon":  70.1338530,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Vibrant Eye Care",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140670,
+                         "lat":  23.0759137,
+                         "lon":  70.1244239,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "doctors",
+                                      "name":  "Dr. L.K Prajapati",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140671,
+                         "lat":  23.0655560,
+                         "lon":  70.1247070,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370203",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Dhanwantari Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140672,
+                         "lat":  23.0717560,
+                         "lon":  70.1323090,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "doctors",
+                                      "healthcare":  "doctor",
+                                      "name":  "Dr. Nitin H Shah",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  7862140673,
+                         "lat":  23.0692230,
+                         "lon":  70.1221390,
+                         "tags":  {
+                                      "addr:district":  "Kutch",
+                                      "addr:full":  "Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "Sterling Ramakrishna Speciality Hospital",
+                                      "source":  "Local Knowledge"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  8831043260,
+                         "lat":  23.0687369,
+                         "lon":  70.1338757,
+                         "tags":  {
+                                      "addr:city":  "Gandhidham",
+                                      "addr:country":  "IN",
+                                      "addr:district":  "Kutch",
+                                      "addr:housenumber":  "Sector 1A",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "addr:street":  "Sector 1A",
+                                      "name":  "C/o. Raman Roadways Pvt Ltd,",
+                                      "office":  "yes"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  9747380350,
+                         "lat":  23.0690717,
+                         "lon":  70.1482333,
+                         "tags":  {
+                                      "name":  "Gandhidham Junction",
+                                      "public_transport":  "stop_position",
+                                      "railway":  "stop",
+                                      "train":  "yes"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  9747380353,
+                         "lat":  23.0690795,
+                         "lon":  70.1479646,
+                         "tags":  {
+                                      "name":  "Gandhidham Junction",
+                                      "public_transport":  "stop_position",
+                                      "railway":  "stop",
+                                      "train":  "yes"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  9747380354,
+                         "lat":  23.0690635,
+                         "lon":  70.1480715,
+                         "tags":  {
+                                      "name":  "Gandhidham Junction",
+                                      "public_transport":  "stop_position",
+                                      "railway":  "stop",
+                                      "train":  "yes"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  10253757760,
+                         "lat":  23.0683406,
+                         "lon":  70.1434314,
+                         "tags":  {
+                                      "addr:city":  "Gandhidham",
+                                      "addr:housenumber":  "Shop no. d-18",
+                                      "addr:postcode":  "370201",
+                                      "addr:street":  "Chawla Chowk",
+                                      "name":  "Seema Electronics",
+                                      "opening_hours":  "Mo-Su 10:00-21:00",
+                                      "phone":  "9427567127",
+                                      "shop":  "electronics"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  11168803476,
+                         "lat":  23.0811610,
+                         "lon":  70.1048292,
+                         "tags":  {
+                                      "landuse":  "residential",
+                                      "name":  "Kunj Society",
+                                      "residential":  "apartments"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  11168819900,
+                         "lat":  23.0792526,
+                         "lon":  70.1375869,
+                         "tags":  {
+                                      "landuse":  "residential",
+                                      "name":  "FCI Colony",
+                                      "residential":  "apartments"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  11168853669,
+                         "lat":  23.0844607,
+                         "lon":  70.1233991,
+                         "tags":  {
+                                      "name":  "Weispun",
+                                      "office":  "company"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  11168877254,
+                         "lat":  23.0725326,
+                         "lon":  70.1285887,
+                         "tags":  {
+                                      "name":  "Dwarika Furniture",
+                                      "shop":  "furniture"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  11168877255,
+                         "lat":  23.0800459,
+                         "lon":  70.1098237,
+                         "tags":  {
+                                      "amenity":  "place_of_worship",
+                                      "name":  "Gurukul Gandhidham"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  11168877262,
+                         "lat":  23.0807562,
+                         "lon":  70.1087927,
+                         "tags":  {
+                                      "landuse":  "residential",
+                                      "name":  "Subhash Nagar",
+                                      "residential":  "apartments"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  11168895464,
+                         "lat":  23.0902435,
+                         "lon":  70.1108503,
+                         "tags":  {
+                                      "landuse":  "residential",
+                                      "name":  "Bhavani Nagar",
+                                      "residential":  "apartments"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  11168915190,
+                         "lat":  23.0727271,
+                         "lon":  70.1152700,
+                         "tags":  {
+                                      "name":  "Sindhu Baug",
+                                      "place":  "suburb"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  11168917712,
+                         "lat":  23.0754070,
+                         "lon":  70.1305067,
+                         "tags":  {
+                                      "landuse":  "residential",
+                                      "name":  "Apna Nagar",
+                                      "residential":  "apartments"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  11168929393,
+                         "lat":  23.0758888,
+                         "lon":  70.1073902,
+                         "tags":  {
+                                      "highway":  "services",
+                                      "name":  "Om Cineplex"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  11959812587,
+                         "lat":  23.0754225,
+                         "lon":  70.1132598,
+                         "tags":  {
+                                      "name":  "APJ FRIENDS GROUP \u0026 CO.",
+                                      "shop":  "yes"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  12167787205,
+                         "lat":  23.0757482,
+                         "lon":  70.1074337,
+                         "tags":  {
+                                      "name":  "OM CINEPLEX",
+                                      "shop":  "supermarket"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  12167801475,
+                         "lat":  23.0753132,
+                         "lon":  70.1162981,
+                         "tags":  {
+                                      "amenity":  "cinema",
+                                      "name":  "Rajhans Cinemas"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  12167873791,
+                         "lat":  23.0544734,
+                         "lon":  70.1287816,
+                         "tags":  {
+                                      "amenity":  "marketplace",
+                                      "name":  "Sathwara Market"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  14492501245,
+                         "lat":  23.0790600,
+                         "lon":  70.1197600,
+                         "tags":  {
+                                      "addr:city":  "Gandhidham",
+                                      "addr:country":  "IN",
+                                      "addr:full":  "Shop 8, DC-2, Empire Corner, Near Cat Garden, Gandhidham, Kachchh, Gujarat, 370201",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "brand":  "Delhivery",
+                                      "description":  "Book courier and cargo services at Delhivery. Send parcels across India and internationally, with home pickup or drop-off at our center. We also offer logistics and packers and movers.",
+                                      "name":  "Delhivery Courier and Cargo",
+                                      "note":  "Operational on all 7 days of the week from 10 AM to 7 PM",
+                                      "office":  "courier",
+                                      "opening_hours":  "Mo-Su 10:00-19:00",
+                                      "operator":  "Delhivery",
+                                      "website":  "https://www.delhivery.com/locations"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  14492503836,
+                         "lat":  23.0738700,
+                         "lon":  70.1029000,
+                         "tags":  {
+                                      "addr:city":  "Anjar",
+                                      "addr:country":  "IN",
+                                      "addr:full":  "Sarthi Arcade, Ward 5B, Near Police Line, Adipur, Gujarat, 370205",
+                                      "addr:postcode":  "370205",
+                                      "addr:state":  "Gujarat",
+                                      "brand":  "Delhivery",
+                                      "description":  "Book courier and cargo services at Delhivery. Send parcels across India and internationally, with home pickup or drop-off at our center. We also offer logistics and packers and movers.",
+                                      "name":  "Delhivery Courier and Cargo",
+                                      "note":  "Operational on all 7 days of the week from 10 AM to 7 PM",
+                                      "office":  "courier",
+                                      "opening_hours":  "Mo-Su 10:00-19:00",
+                                      "operator":  "Delhivery",
+                                      "website":  "https://www.delhivery.com/locations"
+                                  }
+                     },
+                     {
+                         "type":  "way",
+                         "id":  140766255,
+                         "center":  {
+                                        "lat":  23.0596872,
+                                        "lon":  70.1234729
+                                    },
+                         "nodes":  [
+                                       1541444742,
+                                       1541444744,
+                                       1541444745,
+                                       1541444743,
+                                       1541444742
+                                   ],
+                         "tags":  {
+                                      "addr:district":  "Kachchh",
+                                      "addr:full":  "Dc-6 Nu-4 Near Iffco Colony Gandhidham",
+                                      "addr:postcode":  "370201",
+                                      "addr:state":  "Gujarat",
+                                      "amenity":  "hospital",
+                                      "healthcare":  "hospital",
+                                      "name":  "St. Josephs Hospital, Kachchh",
+                                      "source":  "OpenGovernmentData"
+                                  }
+                     },
+                     {
+                         "type":  "way",
+                         "id":  140960345,
+                         "center":  {
+                                        "lat":  23.0808399,
+                                        "lon":  70.1270657
+                                    },
+                         "nodes":  [
+                                       1543116358,
+                                       1543116378,
+                                       1543116444,
+                                       1543116420,
+                                       1543116358
+                                   ],
+                         "tags":  {
+                                      "amenity":  "school",
+                                      "name":  "SARASWATI SCHOOL"
+                                  }
+                     },
+                     {
+                         "type":  "way",
+                         "id":  323140172,
+                         "center":  {
+                                        "lat":  23.0715936,
+                                        "lon":  70.1457114
+                                    },
+                         "nodes":  [
+                                       3299344201,
+                                       3299344200,
+                                       3299344191,
+                                       3299344192,
+                                       3299344201
+                                   ],
+                         "tags":  {
+                                      "amenity":  "bus_station",
+                                      "bus":  "yes",
+                                      "name":  "Gandhidham Bus Station",
+                                      "public_transport":  "station"
+                                  }
+                     },
+                     {
+                         "type":  "way",
+                         "id":  410257073,
+                         "center":  {
+                                        "lat":  23.0706931,
+                                        "lon":  70.1316822
+                                    },
+                         "nodes":  [
+                                       4120931111,
+                                       4120931110,
+                                       4120930667,
+                                       4120930666,
+                                       4120930660,
+                                       4120930661,
+                                       4120930669,
+                                       4120930668,
+                                       4120931111
+                                   ],
+                         "tags":  {
+                                      "amenity":  "place_of_worship",
+                                      "building":  "yes",
+                                      "name":  "Shiv Temple",
+                                      "religion":  "hindu"
+                                  }
+                     },
+                     {
+                         "type":  "way",
+                         "id":  410280932,
+                         "center":  {
+                                        "lat":  23.0723372,
+                                        "lon":  70.1315839
+                                    },
+                         "nodes":  [
+                                       4121113597,
+                                       4121113602,
+                                       4121113551,
+                                       4121113553,
+                                       4121113565,
+                                       4121113571,
+                                       4121113544,
+                                       4121113543,
+                                       4121113524,
+                                       4121113511,
+                                       4121113597
+                                   ],
+                         "tags":  {
+                                      "building":  "yes",
+                                      "name":  "Gazibo food parlour",
+                                      "shop":  "department_store"
+                                  }
+                     },
+                     {
+                         "type":  "way",
+                         "id":  410280966,
+                         "center":  {
+                                        "lat":  23.0722855,
+                                        "lon":  70.1318675
+                                    },
+                         "nodes":  [
+                                       4121113557,
+                                       4121113548,
+                                       4121113501,
+                                       4121113506,
+                                       4121113557
+                                   ],
+                         "tags":  {
+                                      "building":  "yes",
+                                      "name":  "Naya Jeevan Store",
+                                      "shop":  "department_store"
+                                  }
+                     },
+                     {
+                         "type":  "way",
+                         "id":  411241039,
+                         "center":  {
+                                        "lat":  23.0757912,
+                                        "lon":  70.1075942
+                                    },
+                         "nodes":  [
+                                       4129645543,
+                                       4129645540,
+                                       4129645538,
+                                       4129645541,
+                                       4129645539,
+                                       4129645537,
+                                       4129645536,
+                                       11168929393,
+                                       4129645548,
+                                       4129645549,
+                                       4129645547,
+                                       4129645546,
+                                       4129645545,
+                                       4129645544,
+                                       4129645542,
+                                       4129645543
+                                   ],
+                         "tags":  {
+                                      "amenity":  "cinema",
+                                      "building":  "yes",
+                                      "name":  "Om theatre"
+                                  }
+                     },
+                     {
+                         "type":  "way",
+                         "id":  424725846,
+                         "center":  {
+                                        "lat":  23.0841515,
+                                        "lon":  70.1003281
+                                    },
+                         "nodes":  [
+                                       4241081216,
+                                       4241081217,
+                                       4241081215,
+                                       4241081214,
+                                       4241081216
+                                   ],
+                         "tags":  {
+                                      "amenity":  "school",
+                                      "name":  "DPS Gandhidham",
+                                      "name:hi":  "à¤¦à¤¿à¤²à¥à¤²à¥ à¤ªà¤¬à¥à¤²à¤¿à¤ à¤¸à¥à¤à¥à¤²"
+                                  }
+                     },
+                     {
+                         "type":  "way",
+                         "id":  429281664,
+                         "center":  {
+                                        "lat":  23.0762565,
+                                        "lon":  70.1326389
+                                    },
+                         "nodes":  [
+                                       4284010651,
+                                       4284010656,
+                                       4284010653,
+                                       4284010649,
+                                       4284010650,
+                                       4284010652,
+                                       4284010655,
+                                       4284010654,
+                                       4284010641,
+                                       4284010642,
+                                       4284010646,
+                                       4284010647,
+                                       4284010644,
+                                       4284010645,
+                                       4284010643,
+                                       4284010648,
+                                       4284010651
+                                   ],
+                         "tags":  {
+                                      "amenity":  "place_of_worship",
+                                      "name":  "Ambe Temple",
+                                      "religion":  "hindu"
+                                  }
+                     },
+                     {
+                         "type":  "way",
+                         "id":  429281665,
+                         "center":  {
+                                        "lat":  23.0688413,
+                                        "lon":  70.1400698
+                                    },
+                         "nodes":  [
+                                       4284010624,
+                                       4284010628,
+                                       4284010627,
+                                       4284010632,
+                                       4284010629,
+                                       4284010625,
+                                       4284010626,
+                                       4284010630,
+                                       4284010631,
+                                       4284010623,
+                                       4284010624
+                                   ],
+                         "tags":  {
+                                      "amenity":  "restaurant",
+                                      "building":  "yes",
+                                      "name":  "Green Palace"
+                                  }
+                     },
+                     {
+                         "type":  "way",
+                         "id":  429281667,
+                         "center":  {
+                                        "lat":  23.0818506,
+                                        "lon":  70.1350671
+                                    },
+                         "nodes":  [
+                                       4284010678,
+                                       4284010679,
+                                       4284010676,
+                                       4284010674,
+                                       4284010675,
+                                       4284010677,
+                                       4284010678
+                                   ],
+                         "tags":  {
+                                      "amenity":  "hospital",
+                                      "name":  "KPT Hospital"
+                                  }
+                     },
+                     {
+                         "type":  "way",
+                         "id":  429281669,
+                         "center":  {
+                                        "lat":  23.0695337,
+                                        "lon":  70.1314443
+                                    },
+                         "nodes":  [
+                                       4284010634,
+                                       4284010636,
+                                       4284010635,
+                                       4284010633,
+                                       4284010634
+                                   ],
+                         "tags":  {
+                                      "building":  "commercial",
+                                      "name":  "Vandana Parlour",
+                                      "shop":  "department_store"
+                                  }
+                     },
+                     {
+                         "type":  "way",
+                         "id":  731086751,
+                         "center":  {
+                                        "lat":  23.0683137,
+                                        "lon":  70.1431315
+                                    },
+                         "nodes":  [
+                                       6847674999,
+                                       6847674998,
+                                       6847674997,
+                                       6847674996,
+                                       6847674999
+                                   ],
+                         "tags":  {
+                                      "building":  "no",
+                                      "name":  "Chawla Chowk"
+                                  }
+                     }
+                 ]
+}

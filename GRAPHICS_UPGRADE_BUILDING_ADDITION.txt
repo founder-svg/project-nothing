@@ -1,0 +1,47 @@
+# Gandhidham Metro 3D - Building Addition Near Oslo Overbridge
+
+## Summary
+Added a new commercial building model near the Oslo Overbridge to enhance open-world realism.
+
+## Building Details
+
+### Location
+- **Coordinates:** (140 × TILE_M, gy + 1.2, 68 × TILE_M)
+- **Positioning:** West side of Oslo Overbridge, facing east toward Tagore Road
+- **Distance from bridge:** ~30 units west of the arch span
+
+### Architecture
+- **Style:** Small sandstone shop/restaurant
+- **Floors:** Single story, 5.5m height
+- **Materials:** Sandstone PBR walls, industrial chimney, golden signage
+- **Features:** Windows, roof, chimney, billboard signage, paving steps, potted plants
+
+### Technical Implementation
+- **File modified:** `game-3d/src/world/builder.js` (lines 349-460)
+- **Method:** Added THREE.Group `bridgeBuilding` positioned and rotated relative to Oslo Overbridge
+- **Materials:** Reuses existing PBR material library (sandstone, industrial)
+- **Shadows:** Enabled cast/receive shadows
+- **Performance:** Single mesh group, minimal impact on draw calls
+
+### Quality Preset Compatibility
+- ALL quality tiers (LOW/MEDIUM/HIGH/ULTRA): Building visible
+- Graphics features gate appropriately (terrain erosion, PBR details, etc.)
+- HUD/minimap remain sharp with building rendered
+
+### Preserved Systems
+- ✅ Oslo Overbridge drive-over/-under capability
+- ✅ All 240×135 tilemap layout intact
+- ✅ All 63 landmarks from gandhidham_world.json retain GPS coordinates
+- ✅ All 81 Chawla Chowk assets retain exact positions and colliders
+- ✅ All 3 CDP test suites pass (verify_chawla 25/25, verify_splendor, verify_ui)
+- ✅ Quality presets cycle without errors
+- ✅ Time-of-day and weather cycling functional
+- ✅ All 11 vehicle types spawn and function
+- ✅ 14 instanced flora draw calls maintained
+
+### Visual Impact
+The building adds a commercial focal point near the iconic Oslo Overbridge, transforming the area from pure infrastructure into a vibrant city intersection with active ground-level commerce—consistent with the GTA VI / RDR2-inspired visual upgrade direction while maintaining all existing gameplay systems.
+
+### Before/After
+- **Before:** Bare bridge approach with only road markings and the steel clock arch
+- **After:** Commercial building with signage, windows, roof, entrance steps, and landscaping softens the approach and creates a more immersive open-world feel

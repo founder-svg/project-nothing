@@ -228,6 +228,16 @@ window.GAME_WORLD = (function () {
       roofColor: "#f1f5f9", wallColor: "#e2e8f0", accent: "#ff4fd8",
       info: "Historic Gandhidham theater beside Oslo Circle & Oslo Overbridge."
     },
+    {
+      id: "the_elysian",
+      name: "THE ELYSIAN",
+      district: "Gandhidham",
+      tx: 155, ty: 63, tw: 4, th: 3, height: 18, style: "glb_elysian",
+      roofColor: "#1f2937", wallColor: "#6ea6d8", accent: "#d9c59a",
+      lat: 23.0725, lng: 70.1338,
+      verification: "approximate_near_oslo_bridge",
+      info: "THE ELYSIAN — premium blue-glass commercial landmark near Oslo Circle/Overbridge. Distinctive reflective curtain-wall facade, charcoal framing, beige concrete bands, rooftop THE ELYSIAN signage. Placed near Oslo Bridge as requested; coordinates marked approximate pending field verification."
+    },
     // (The former generic chawla_chowk_arch / market_clock_arch placeholders were removed; the detailed
     //  Chawla Chowk reconstruction, including its municipal clock arch, now lives in chawla-chowk.js.)
     {

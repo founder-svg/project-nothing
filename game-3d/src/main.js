@@ -2,6 +2,7 @@
 // Unified world scale (1 unit = 1m), shared PBR materials, 3D roads/flyover ramps, instanced foliage, dynamic vector map.
 import { createCharacterFactory } from "./assets/characters.js";
 import { createMaterialLibrary } from "./assets/materials.js";
+import { GANDHIDHAM_CITY_DB } from "./data/cityDatabase.js";
 import { createAudioEngine } from "./core/audio.js";
 import { createCameraController } from "./core/camera.js";
 import {
@@ -35,6 +36,7 @@ import { createPerfOverlay } from "./ui/perfOverlay.js";
 import { buildWorld3D } from "./world/builder.js";
 import { createCollisionWorld } from "./world/collision.js";
 import { createEnvironmentController, TIME_PRESETS, WEATHER_MODES } from "./world/environment.js";
+import { formatLatLon } from "./world/geoProjection.js";
 import { createLODManager } from "./world/lod.js";
 import { createPostProcessor } from "./world/postProcess.js";
 import { createRoadGraph } from "./world/roadGraph.js";
@@ -171,45 +173,64 @@ function bootstrap() {
   if (window.KUTCH_FLORA && typeof window.KUTCH_FLORA.build === "function") {
     window.KUTCH_FLORA.build(scene, { TILE_3D: TILE_M, groundY: world.groundY, tiles: world.tiles, COLS: world.COLS, ROWS: world.ROWS });
   }
-  if (window.SWAMINARAYAN_GLB_B64 && THREE.GLTFLoader) {
-    const templeTargets = world.buildings.filter(b => b.style === "glb_swaminarayan");
-    if (templeTargets.length > 0) {
-      try {
-        const loader = new THREE.GLTFLoader();
-        const bin = atob(window.SWAMINARAYAN_GLB_B64);
-        const bytes = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        loader.parse(bytes.buffer, "", gltf => {
-          const raw = gltf.scene;
-          raw.rotation.x = -Math.PI / 2;
-          const upright = new THREE.Group();
-          upright.add(raw);
-          upright.updateMatrixWorld(true);
-          const box = new THREE.Box3().setFromObject(upright);
-          const size = new THREE.Vector3();
-          const center = new THREE.Vector3();
-          box.getSize(size);
-          box.getCenter(center);
-          upright.traverse(obj => {
-            if (obj.isMesh) {
-              obj.geometry.computeBoundingSphere();
-              const rad = obj.geometry.boundingSphere ? obj.geometry.boundingSphere.radius : 0;
-              obj.castShadow = rad > 2.2;
-              obj.receiveShadow = rad > 1.5;
+  function loadGlbLandmark({ b64, targets, label, yOffset = 0.78, rotationY = 0, scaleMul = 0.96 }) {
+    if (!b64 || !THREE.GLTFLoader || !targets || targets.length === 0) return;
+    try {
+      const loader = new THREE.GLTFLoader();
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      loader.parse(bytes.buffer, "", gltf => {
+        const raw = gltf.scene;
+        raw.rotation.x = -Math.PI / 2;
+        const upright = new THREE.Group();
+        upright.add(raw);
+        upright.updateMatrixWorld(true);
+        const box = new THREE.Box3().setFromObject(upright);
+        const size = new THREE.Vector3();
+        const center = new THREE.Vector3();
+        box.getSize(size);
+        box.getCenter(center);
+        upright.traverse(obj => {
+          if (obj.isMesh) {
+            obj.geometry.computeBoundingSphere();
+            const rad = obj.geometry.boundingSphere ? obj.geometry.boundingSphere.radius : 0;
+            obj.castShadow = rad > 1.8;
+            obj.receiveShadow = rad > 1.0;
+            if (obj.material) {
+              obj.material.needsUpdate = true;
             }
-          });
-          for (const b of templeTargets) {
-            const clone = upright.clone(true);
-            const sx = (b.tw * TILE_M * 0.86) / Math.max(1, size.x);
-            const sz = (b.th * TILE_M * 0.86) / Math.max(1, size.z);
-            const s = Math.min(sx, sz) * 0.96;
-            clone.scale.setScalar(s);
-            clone.position.set(b.cx - center.x * s, world.groundY(b.cx, b.cz) - box.min.y * s + 0.78, b.cz - center.z * s);
-            scene.add(clone);
           }
         });
-      } catch (e) { console.warn("Swaminarayan GLB load skipped:", e); }
-    }
+        for (const b of targets) {
+          const clone = upright.clone(true);
+          const sx = (b.tw * TILE_M * 0.86) / Math.max(1, size.x);
+          const sz = (b.th * TILE_M * 0.86) / Math.max(1, size.z);
+          const s = Math.min(sx, sz) * scaleMul;
+          clone.scale.setScalar(s);
+          clone.rotation.y = rotationY + (Number(b.rotY) || 0);
+          clone.position.set(
+            b.cx - center.x * s,
+            world.groundY(b.cx, b.cz) - box.min.y * s + yOffset,
+            b.cz - center.z * s
+          );
+          scene.add(clone);
+        }
+      }, undefined, err => console.warn(label + " GLB load failed:", err));
+    } catch (e) { console.warn(label + " GLB load skipped:", e); }
+  }
+
+  if (window.SWAMINARAYAN_GLB_B64 && THREE.GLTFLoader) {
+    const templeTargets = world.buildings.filter(b => b.style === "glb_swaminarayan");
+    loadGlbLandmark({ b64: window.SWAMINARAYAN_GLB_B64, targets: templeTargets, label: "Swaminarayan", yOffset: 0.78, rotationY: 0, scaleMul: 0.96 });
+  }
+  if (window.THE_ELYSIAN_GLB_B64 && THREE.GLTFLoader) {
+    const elysianTargets = world.buildings.filter(b => b.style === "glb_elysian");
+    // Face the main Tagore Road / Oslo Bridge approach; placed near bridge as requested.
+    loadGlbLandmark({ b64: window.THE_ELYSIAN_GLB_B64, targets: elysianTargets, label: "THE ELYSIAN", yOffset: 0.72, rotationY: Math.PI / 2, scaleMul: 1.0 });
+  }
+  if (window.THE_ELYSIAN) {
+    window.THE_ELYSIAN.build(scene, { groundY: world.groundY, collision });
   }
   const lodManager = createLODManager({ targets: lodTargets });
   const perfOverlay = createPerfOverlay();
@@ -708,6 +729,24 @@ function bootstrap() {
   applyPreset(0);
   hud.syncWeatherButtons("clear");
   hud.syncMuteButton(false);
+  window.searchCityLocation = (query = "") => {
+    const box = document.getElementById("citySearchResults");
+    if (!box) return;
+    const q = query.trim().toLowerCase();
+    const matches = (q ? GANDHIDHAM_CITY_DB.filter(l => l.name.toLowerCase().includes(q) || l.category.includes(q)) : GANDHIDHAM_CITY_DB).slice(0, 12);
+    box.innerHTML = matches.map(l => {
+      const dist = Math.round(Math.hypot(l.gameX - state.player.x, l.gameZ - state.player.z));
+      return `<button class="chip-btn" onclick="navigateToLocation('${l.id}')">${l.name} (${dist}m)</button>`;
+    }).join("");
+  };
+
+  window.navigateToLocation = (id) => {
+    const loc = GANDHIDHAM_CITY_DB.find(l => l.id === id);
+    if (!loc) return;
+    fastTravel(loc.gameX / TILE_M, (loc.gameZ + 22) / TILE_M, 0);
+  };
+
+  window.searchCityLocation("");
   setQuality("med");
   renderPauseDynamicPanels();
   snapCamera();
@@ -833,6 +872,8 @@ function bootstrap() {
     }
 
     const envLabel = `${envStatus.clockLabel} • ${envStatus.weatherLabel}`;
+    const gpsEl = document.getElementById("gpsReadout");
+    if (gpsEl) gpsEl.textContent = `GPS: ${formatLatLon(state.player.x, state.player.z)}`;
     hud.update({ state, world, presetName: envLabel, nowMs: now, combatInfo: combat.getHudInfo(), aiming: lastAiming, policeInfo: policeAI.getHudInfo(), missionInfo: missions.getHudInfo() });
     perfOverlay.update({
       rawDt,
