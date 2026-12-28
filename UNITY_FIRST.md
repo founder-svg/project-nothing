@@ -2,6 +2,23 @@
 
 Unity is now the **primary development target** for new updates. The existing Three.js web build is preserved and kept working as a playable preview.
 
+## Languages & file types
+
+| Role | Language | Where |
+| --- | --- | --- |
+| Unity gameplay & editor automation | **C#** (primary game language) | `unity-project/Assets/Scripts/*.cs`, `unity-project/Assets/Editor/*.cs` |
+| World/landmark data | **JSON** | `unity-project/Assets/Data/*.json` |
+| Shaders (when added) | **ShaderLab / HLSL** | `unity-project/Assets/Shaders/` |
+| 3D models & textures | **GLB / OBJ / PNG / JPG** (assets, not code) | `unity-project/Assets/Models/`, `Textures/`, `Maps/` |
+| Offline GIS/data tooling | **Python** (optional) or **Node.js** | `tools/geo_project.py`, `tools/geo_project.mjs` |
+| Unity-native GLB conversion / parity check | **Node.js** | `tools/glb-to-obj.mjs`, `tools/check-world-parity.mjs` |
+| Preserved web preview | **JavaScript + Three.js** | `game-3d/` (browsers require JS; do not port this to C#) |
+
+Unity does **not** run Python at runtime; Python is only for offline data processing if installed. On this machine Node.js is installed and Python is not, so `tools/*.mjs` are the active tools. The Unity game code is already C# — no language rewrite of gameplay is needed.
+
+### Geo projection caveat
+`tools/geo_project.py` / `.mjs` provide a first-pass WGS84→ENU→tile projection anchored at Oslo Circle (`23.0608323, 70.131647` → tile `144,68`), with `--scale 16` for the web grid and `--scale 12` for Unity. The game tile grid is a compressed/stylized island map, not a 1:1 metric map, so these projections are **approximate diagnostics only** — keep `verification: approximate_*` flags until a calibrated multi-landmark transform is built.
+
 ## Source of truth
 
 | Concern | Primary (Unity) | Mirror (Web preview) |
