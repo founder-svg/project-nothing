@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gandhidham Metro 3D — GTA 6 / RDR 2 Kutch Island Edition</title>
+  <link rel="stylesheet" href="./styles/hud.css" />
+</head>
+<body>
+  <div id="viewport"></div>
+
+  <div class="toast">
+    <div class="toast-tag">NEAREST 3D LANDMARK</div>
+    <div class="toast-title" id="toastTitle">Oslo Cinema &amp; Circle</div>
+    <div class="toast-desc" id="toastDesc">Explore Gandhidham, Adipur, Anjar, Shinay, Kandla Port &amp; Kandla Airport in 3D!</div>
+  </div>
+
+  <div class="perf-overlay" id="perfOverlay">FPS: --</div>
+
+  <div class="system-toast" id="systemToast" role="status" aria-live="polite"></div>
+
+  <div class="mission-banner" id="missionBanner">
+    <div class="mission-title" id="missionTitle">MISSION</div>
+    <div class="mission-detail" id="missionDetail">Objective</div>
+  </div>
+
+  <div class="hud-top">
+    <div class="district-name" id="hudDistrict">GANDHIDHAM</div>
+    <div class="hud-stats" id="hudStats">SPEED: 0 km/h &nbsp;|&nbsp; GTA 6 SUNSET</div>
+    <div class="hud-mode" id="hudMode">Press P / Esc for Pause Menu</div>
+    <div class="vitals-row">
+      <div class="vital-bar" title="Health"><div class="vital-fill hp" id="hpFill" style="width:100%"></div></div>
+      <div class="vital-bar" title="Armor"><div class="vital-fill armor" id="armorFill" style="width:0%"></div></div>
+      <div class="vital-bar" title="Stamina"><div class="vital-fill stamina" id="staminaFill" style="width:100%"></div></div>
+    </div>
+    <div class="weapon-badge" id="hudWeapon">9MM PISTOL • 12 / 60</div>
+    <div class="cash-badge" id="hudCash">₹25,000</div>
+    <div class="wanted-row" id="hudWanted"></div>
+  </div>
+
+  <div class="damage-vignette" id="damageVignette"></div>
+
+  <div class="reticle" id="aimReticle"></div>
+
+  <div class="status-overlay" id="wastedOverlay">
+    <div class="status-title" id="statusTitle">WASTED</div>
+    <div class="status-sub" id="statusSub">Transporting to nearest hospital...</div>
+  </div>
+
+  <div class="shop-overlay" id="shopOverlay">
+    <div class="shop-card">
+      <div class="shop-head">
+        <div>
+          <div class="shop-title" id="shopTitle">Shop</div>
+          <div class="shop-sub" id="shopSub">Gandhidham Metro</div>
+        </div>
+        <div class="shop-cash" id="shopCash">₹25,000</div>
+      </div>
+      <div class="shop-body" id="shopBody"></div>
+      <div class="shop-msg" id="shopMsg"></div>
+      <button class="menu-btn primary" id="shopCloseBtn">CLOSE (Esc / E)</button>
+    </div>
+  </div>
+
+  <div class="minimap-wrap">
+    <canvas id="minimap" width="240" height="135"></canvas>
+  </div>
+
+  <div class="interact-prompt" id="interactPrompt">
+    <span class="key-badge" id="interactKey">F</span>
+    <span id="interactText">Enter Vehicle</span>
+  </div>
+
+  <div class="controls">
+    <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> — Drive / Walk &nbsp;|&nbsp; <kbd>LMB</kbd>/<kbd>RMB</kbd> — Fire / Aim &nbsp;|&nbsp; <kbd>Q</kbd>/<kbd>R</kbd> — Weapon / Reload</div>
+    <div><kbd>F</kbd> — Vehicle &nbsp;|&nbsp; <kbd>Space</kbd> — Jump / Drift &nbsp;|&nbsp; <kbd>Shift</kbd> — Sprint &nbsp;|&nbsp; <kbd>H</kbd> — Horn</div>
+    <div><kbd>P</kbd>/<kbd>Esc</kbd> — Pause &nbsp;|&nbsp; <kbd>M</kbd> — Map &nbsp;|&nbsp; <kbd>G</kbd> — Time &nbsp;|&nbsp; <kbd>U</kbd> — Weather &nbsp;|&nbsp; <kbd>N</kbd> — Audio</div>
+    <div><kbd>V</kbd> — Camera &nbsp;|&nbsp; <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> — Quality &nbsp;|&nbsp; <kbd>F3</kbd> — Perf &nbsp;|&nbsp; <kbd>Wheel</kbd> — Zoom</div>
+  </div>
+
+  <div class="fullmap-overlay" id="fullmapOverlay">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;">
+      <div style="font-weight:800; letter-spacing:0.1em; color:#32e6ff;">GANDHIDHAM // KUTCH ISLAND — WORLD MAP (M/Esc Close • Click Waypoint • Right-Click Clear)</div>
+    </div>
+    <canvas id="fullmapCanvas" width="1280" height="720"></canvas>
+  </div>
+
+  <!-- GTA 6 / RDR 2 Pause & Start Menu -->
+  <div class="pause-overlay open" id="pauseOverlay">
+    <div class="pause-card">
+      <div>
+        <div class="menu-title">GANDHIDHAM // KUTCH</div>
+        <div class="menu-sub">3D Open-World Island — Extended 1:1 Map Edition</div>
+        <button class="menu-btn primary" id="resumeBtn" onclick="resumeGame()">PLAY / RESUME GAME</button>
+        <button class="menu-btn" onclick="openMapFromMenu()">OPEN WORLD MAP (M)</button>
+        <div class="section-label">Atmosphere &amp; Time of Day (G)</div>
+        <div class="chip-grid" style="grid-template-columns: repeat(2, 1fr);">
+          <button class="chip-btn active" data-preset="0" onclick="selectPreset(0)">Sunset (17:45)</button>
+          <button class="chip-btn" data-preset="1" onclick="selectPreset(1)">Neon Night (21:30)</button>
+          <button class="chip-btn" data-preset="2" onclick="selectPreset(2)">Golden Noon (12:30)</button>
+          <button class="chip-btn" data-preset="3" onclick="selectPreset(3)">Kutch Dawn (06:12)</button>
+        </div>
+        <div class="section-label">Weather (U) &amp; Audio (N)</div>
+        <div class="chip-grid" style="grid-template-columns: repeat(2, 1fr);">
+          <button class="chip-btn active" data-weather="clear" onclick="selectWeather('clear')">Clear</button>
+          <button class="chip-btn" data-weather="dust" onclick="selectWeather('dust')">Kutch Dust</button>
+          <button class="chip-btn" data-weather="monsoon" onclick="selectWeather('monsoon')">Monsoon</button>
+          <button class="chip-btn" data-weather="rain" onclick="selectWeather('rain')">Heavy Rain</button>
+        </div>
+        <button class="menu-btn" id="audioToggleBtn" onclick="toggleAudioMute()">Audio: On (N)</button>
+        <button class="menu-btn" id="timeFlowBtn" onclick="toggleTimeFlow()">Day/Night Cycle: Auto</button>
+        <div class="setting-row">
+          <span>Mouse Sensitivity</span>
+          <input type="range" id="sensSlider" min="0.4" max="2.2" step="0.1" value="1.0" oninput="setMouseSensitivity(this.value)" />
+          <span id="sensVal">1.0x</span>
+        </div>
+        <div class="section-label">Graphics Quality (All PCs &amp; Laptops)</div>
+        <div class="chip-grid" style="grid-template-columns: repeat(4, 1fr);">
+          <button class="chip-btn" data-q="low" onclick="setQuality('low')">1: Low</button>
+          <button class="chip-btn active" data-q="med" onclick="setQuality('med')">2: Med</button>
+          <button class="chip-btn" data-q="high" onclick="setQuality('high')">3: High</button>
+          <button class="chip-btn" data-q="ultra" onclick="setQuality('ultra')">4: Ultra</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label" style="margin-top:0;">Fast Travel — Real-World Locations</div>
+        <div class="chip-grid">
+          <button class="chip-btn" onclick="fastTravel(155, 63, 0.1)">THE ELYSIAN (Near Oslo Bridge)</button>
+          <button class="chip-btn" onclick="fastTravel(153, 68, 0)">Gandhidham — Oslo Circle &amp; Flyover</button>
+          <button class="chip-btn" onclick="fastTravel(138, 46, 0)">Gandhidham — Railway Stn</button>
+          <button class="chip-btn" onclick="fastTravel(108, 68, 0)">Adipur — Gandhi Samadhi</button>
+          <button class="chip-btn" onclick="fastTravel(52, 39, 0.3)">Anjar — Jesal Toral &amp; Rings</button>
+          <button class="chip-btn" onclick="fastTravel(35, 53, -1.57)">Anjar — Swaminarayan Mandir</button>
+          <button class="chip-btn" onclick="fastTravel(78, 27, 0)">GIDC Industrial Estate</button>
+          <button class="chip-btn" onclick="fastTravel(73, 102, -0.5)">Shinay Lake &amp; Village</button>
+          <button class="chip-btn" onclick="fastTravel(134, 38, -0.24)">Kandla Airport (IXY)</button>
+          <button class="chip-btn" onclick="fastTravel(154, 91, 1.5)">Kandla Port (DPA Berths)</button>
+        </div>
+        <div class="section-label">Search Gandhidham Places (120 Verified)</div>
+        <input type="text" id="citySearchInput" placeholder="Search place, bank, hospital, temple..." oninput="searchCityLocation(this.value)" style="width:100%;padding:7px 10px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#f8fafc;font-size:12px;margin-bottom:6px;" />
+        <div class="chip-grid" id="citySearchResults" style="max-height:110px;overflow-y:auto;"></div>
+        <div id="gpsReadout" style="font-size:11px;color:#38bdf8;margin:4px 0 8px;">GPS: 23.06849°N, 70.14476°E</div>
+        <div class="section-label">Missions &amp; Heists</div>
+        <div class="chip-grid" id="missionList"></div>
+        <div class="section-label">Save / Load Game (3 Slots)</div>
+        <div id="saveSlots"></div>
+        <div class="save-status" id="saveStatus"></div>
+        <div class="section-label">Controls</div>
+        <div style="font-size:12px; color:#cbd5e1; line-height:1.7;">
+          • <b>Mouse Move</b>: Free 360° camera look (cursor hides automatically in pointer-lock)<br/>
+          • <b>W A S D / Arrows</b>: Drive car or walk on foot<br/>
+          • <b>F / Enter</b>: Enter or exit nearby vehicle &nbsp;|&nbsp; <b>Space</b>: Jump / Handbrake &nbsp;|&nbsp; <b>Shift</b>: Sprint<br/>
+          • <b>P or Esc</b>: Pause Menu (cursor reappears) &nbsp;|&nbsp; <b>M</b>: Full World Map
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./vendor/three.min.js" onerror="(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js';document.head.appendChild(s);}())"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="./assets/structures/swaminarayan temple/swaminarayan_glb_data.js"></script>
+  <script src="./assets/structures/the_elysian_glb_data.js"></script>
+  <script src="./world-data.js"></script>
+  <script src="./vehicles-3d.js"></script>
+  <script src="./models-3d.js"></script>
+  <script src="./chawla-chowk.js"></script>
+  <script src="./kutch-flora-3d.js"></script>
+  <script src="./gandhidham-city-3d.js"></script>
+  <script src="./terrain-gandhidham.js"></script>
+  <script defer src="./dist/main.bundle.js"></script>
+</body>
+</html>

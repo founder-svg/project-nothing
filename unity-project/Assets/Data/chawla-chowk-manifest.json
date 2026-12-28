@@ -1,0 +1,2257 @@
+{
+  "project": "Chawla_Chowk_Gandhidham",
+  "version": "1.0.0",
+  "coordinate_system": "WGS84 (EPSG:4326)",
+  "local_frame": {
+    "type": "local ENU tangent plane at origin (metres east, north, up); WGS84 heights are treated as 0 (no DEM used)",
+    "units": "centimetres (X = East, Y = North, Z = Up)",
+    "origin": {
+      "latitude": 23.068487,
+      "longitude": 70.1447557
+    },
+    "roundabout_center": {
+      "east_m": 15.18,
+      "north_m": -2.65
+    },
+    "meters_per_degree_lat": 110574,
+    "meters_per_degree_lon": 102418.54,
+    "rotation_convention": "rotation_z is degrees counter-clockwise in the ENU frame (from +X/East towards +Y/North) about +Z/Up. Unreal Engine is left-handed; with the importer mapping UE +X = East, +Y = South (= -North), +Z = Up, a manifest ENU position (x_cm, y_cm, z_cm) becomes UE location (origin_x + x_cm, origin_y - y_cm, origin_z + z_cm) and yaw = -rotation_z.",
+    "forward": "enuToGame: x = 2232 + (east_m - 15.18)/0.75 ; z = 1096 - (north_m + 2.65)/0.75 ; y_up = game vertical (groundY = 0.56 on the graded pad)"
+  },
+  "game_scale": {
+    "meters_per_game_unit": 0.75,
+    "units_per_tile": 16,
+    "meters_per_tile": 12,
+    "graded_tiles": {
+      "c0": 131,
+      "r0": 62,
+      "c1": 146,
+      "r1": 75
+    },
+    "graded_height_units": 0.48,
+    "ground_y_units": 0.56,
+    "zone_bounds_game": {
+      "xMin": 2112,
+      "xMax": 2308,
+      "zMin": 1014,
+      "zMax": 1172
+    },
+    "note": "Scale assumption: 1 game unit = 0.75 m (1 tile = 16 units = 12 m), chosen to match the game's existing vehicle proportions and the OSM roundabout radius (32.6 m centreline diameter -> 43.5 units). The surrounding game map is schematic and not to this scale."
+  },
+  "model_format": "Procedural Three.js groups inside game-3d/chawla-chowk.js. `model` is the real scene-graph path for the 12 assets that have a dedicated group: the 9 buildings (ChawlaChowk/CHAWLA_B00x, pivot at footprint centre, base at game ground), the arch (ChawlaChowk/CHAWLA_ARCH_001, pivot at arch centre, base at road) and the 2 flyover decks (ChawlaChowk/CHAWLA_FLYOVER/NH141_Northbound and /NH141_Southbound; their geometry is authored in absolute zone coordinates under an un-transformed parent). For the roundabout and the ramps `model` is descriptive only (their meshes live in composite builder groups such as CHAWLA_ROADWORKS, CHAWLA_ISLAND_DRESSING and CHAWLA_FLYOVER), and the other 67 records (roads, footpaths, props, vendors, poles, reference records) have no individual group. No external .glb files were supplied (CHAWLA_B001.glb was referenced but absent) and none are exported by this module. Before Unreal import, each exported group must be baked to ENU axes (X East, Y North, Z Up) around its manifest anchor with no residual rotation: building groups carry their own Y rotation for the south row, the arch group is rotated 90 deg, and flyover decks use zone-absolute coordinates. Geometry authored in game units needs x0.75 to metres; geometry baked to metres needs the importer's --mesh-unit m option.",
+  "panorama_reference": {
+    "id": "8fxkb1BBB_N3rlFLG85LSw",
+    "headingDeg": 58.64,
+    "pitchDeg": 5.82,
+    "captured": "2023-06 (per supplied reference)"
+  },
+  "osm_sources": {
+    "roundabout": {
+      "way": 727462692,
+      "tags": "highway=tertiary; junction=roundabout; lanes=2; surface=asphalt",
+      "lastEdited": "2021-01-18",
+      "user": "VLD139"
+    },
+    "bridgeNB": {
+      "ways": [
+        416108954,
+        727462683
+      ],
+      "tags": "highway=trunk; bridge=yes; layer=1; lanes=2; oneway=yes; ref=NH141; name=Port Road Northbound Gandhidham",
+      "lastEdited": "2021-01-18",
+      "user": "VLD139"
+    },
+    "bridgeSB": {
+      "ways": [
+        140771724,
+        727462688
+      ],
+      "tags": "highway=trunk; bridge=yes; layer=1; lanes=2; oneway=yes; ref=NH141; name=Port Road Southbound Kandla",
+      "lastEdited": "2021-01-18",
+      "user": "VLD139"
+    },
+    "sideStreets": {
+      "ways": [
+        892989303,
+        893000295
+      ],
+      "tags": "highway=residential; source=maxar",
+      "note": "west residential side street + branch"
+    },
+    "refBuilding": {
+      "way": 1226065905,
+      "tags": "building=yes",
+      "size_m": [
+        13,
+        45.2
+      ],
+      "lastEdited": "2023-11-23",
+      "user": "jaimemd"
+    },
+    "refShop": {
+      "node": 10253757760,
+      "name": "Seema Electronics",
+      "tags": "shop=electronics; addr:housenumber=Shop no. d-18; addr:street=Chawla Chowk; addr:city=Gandhidham; addr:postcode=370201"
+    }
+  },
+  "assets": [
+    {
+      "id": "CHAWLA_B001",
+      "type": "commercial_building",
+      "name": "CHAWLA B001 — Cloth House & Chemist",
+      "latitude": 23.068199,
+      "longitude": 70.145138,
+      "local_x_cm": 3918,
+      "local_y_cm": -3190,
+      "local_z_cm": 0,
+      "rotation_z": 90,
+      "width_m": 18,
+      "depth_m": 12,
+      "height_m": 10,
+      "floors": 3,
+      "model": "ChawlaChowk/CHAWLA_B001",
+      "confidence": "measured-input + estimated placement",
+      "source": "User supplied JSON record; its WGS84 point (game 2217.81, 1090.55) lies inside the roundabout footprint, so the building is placed on the nearest buildable corner lot (SE), 48.1 m away (34.6 m east, 33.4 m south). Centroid offset recorded in placement_offset_m.",
+      "footprint_note": "Supplied record is 12 m (width_m, local X) x 18 m (depth_m, local Z) x 10 m; rotation_z = 90 deg turns it to an 18 m east-west x 12 m north-south placed footprint (width_m/depth_m here report the placed footprint; supplied_record keeps the original values). height_m = parapet top; the roof hoarding adds ~1.7 m.",
+      "game": {
+        "x": 2264,
+        "z": 1135,
+        "x0": 2252,
+        "z0": 1127,
+        "x1": 2276,
+        "z1": 1143,
+        "facade": "north (after 90 deg rotation)"
+      },
+      "supplied_record": {
+        "building_id": "CHAWLA_B001",
+        "name": "Building 001",
+        "latitude": 23.0685,
+        "longitude": 70.1448,
+        "elevation": 0,
+        "width_m": 12,
+        "depth_m": 18,
+        "height_m": 10,
+        "rotation_z": 90,
+        "model": "CHAWLA_B001.glb"
+      },
+      "supplied_record_local": {
+        "east_m": 4.54,
+        "north_m": 1.44,
+        "raw_game_x": 2217.81,
+        "raw_game_z": 1090.55
+      },
+      "placement_offset_m": 48.08,
+      "placement_note": "User supplied JSON record; its WGS84 point (game 2217.81, 1090.55) lies inside the roundabout footprint, so the building is placed on the nearest buildable corner lot (SE), 48.1 m away (34.6 m east, 33.4 m south). Centroid offset recorded in placement_offset_m."
+    },
+    {
+      "id": "CHAWLA_B002",
+      "type": "commercial_building",
+      "name": "CHAWLA B002 — Seema Electronics & Sweets",
+      "latitude": 23.068765,
+      "longitude": 70.144289,
+      "local_x_cm": -4782,
+      "local_y_cm": 3073,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 16.5,
+      "depth_m": 20.25,
+      "height_m": 18,
+      "floors": 5,
+      "model": "ChawlaChowk/CHAWLA_B002",
+      "confidence": "estimated",
+      "source": "Procedural reconstruction from street-level description (left/north side, beige weathered commercial block). Shop name from OSM node 10253757760.",
+      "footprint_note": "width_m = east-west extent, depth_m = north-south extent of the placed footprint (after rotation), height_m = parapet top.",
+      "game": {
+        "x": 2148,
+        "z": 1051.5,
+        "x0": 2137,
+        "z0": 1038,
+        "x1": 2159,
+        "z1": 1065,
+        "facade": "south (faces Tagore Road)"
+      }
+    },
+    {
+      "id": "CHAWLA_B003",
+      "type": "commercial_building",
+      "name": "CHAWLA B003 — Jay Ambe Medical",
+      "latitude": 23.068772,
+      "longitude": 70.144476,
+      "local_x_cm": -2869,
+      "local_y_cm": 3148,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 21.75,
+      "depth_m": 21.75,
+      "height_m": 14.6,
+      "floors": 4,
+      "model": "ChawlaChowk/CHAWLA_B003",
+      "confidence": "estimated",
+      "source": "Procedural reconstruction (left/north side, cream facade with green trim).",
+      "footprint_note": "width_m = east-west extent, depth_m = north-south extent of the placed footprint (after rotation), height_m = parapet top.",
+      "game": {
+        "x": 2173.5,
+        "z": 1050.5,
+        "x0": 2159,
+        "z0": 1036,
+        "x1": 2188,
+        "z1": 1065,
+        "facade": "south (faces Tagore Road)"
+      }
+    },
+    {
+      "id": "CHAWLA_B004",
+      "type": "commercial_building",
+      "name": "CHAWLA B004 — Gandhidham Jewellers",
+      "latitude": 23.068778,
+      "longitude": 70.144692,
+      "local_x_cm": -657,
+      "local_y_cm": 3223,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 22.5,
+      "depth_m": 23.25,
+      "height_m": 20.25,
+      "floors": 5,
+      "model": "ChawlaChowk/CHAWLA_B004",
+      "confidence": "estimated",
+      "source": "Procedural reconstruction (NW corner block facing the vertical road).",
+      "footprint_note": "width_m = east-west extent, depth_m = north-south extent of the placed footprint (after rotation), height_m = parapet top.",
+      "game": {
+        "x": 2203,
+        "z": 1049.5,
+        "x0": 2188,
+        "z0": 1034,
+        "x1": 2218,
+        "z1": 1065,
+        "facade": "south (faces Tagore Road)"
+      }
+    },
+    {
+      "id": "CHAWLA_B005",
+      "type": "commercial_building",
+      "name": "CHAWLA B005 — Kutch Fashion House (pink block)",
+      "latitude": 23.068127,
+      "longitude": 70.144201,
+      "local_x_cm": -5682,
+      "local_y_cm": -3977,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 36,
+      "depth_m": 27.75,
+      "height_m": 22.5,
+      "floors": 5,
+      "model": "ChawlaChowk/CHAWLA_B005",
+      "confidence": "estimated",
+      "source": "Procedural reconstruction (right/south side pink multi-storey commercial block, 4 shop bays).",
+      "footprint_note": "width_m = east-west extent, depth_m = north-south extent of the placed footprint (after rotation), height_m = parapet top.",
+      "game": {
+        "x": 2136,
+        "z": 1145.5,
+        "x0": 2112,
+        "z0": 1127,
+        "x1": 2160,
+        "z1": 1164,
+        "facade": "north (faces Tagore Road)"
+      }
+    },
+    {
+      "id": "CHAWLA_B006",
+      "type": "commercial_building",
+      "name": "CHAWLA B006 — Amrut Electronics",
+      "latitude": 23.068134,
+      "longitude": 70.144483,
+      "local_x_cm": -2794,
+      "local_y_cm": -3902,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 21.75,
+      "depth_m": 26.25,
+      "height_m": 16.5,
+      "floors": 4,
+      "model": "ChawlaChowk/CHAWLA_B006",
+      "confidence": "estimated",
+      "source": "Procedural reconstruction (right/south side beige 4-storey block).",
+      "footprint_note": "width_m = east-west extent, depth_m = north-south extent of the placed footprint (after rotation), height_m = parapet top.",
+      "game": {
+        "x": 2174.5,
+        "z": 1144.5,
+        "x0": 2160,
+        "z0": 1127,
+        "x1": 2189,
+        "z1": 1162,
+        "facade": "north (faces Tagore Road)"
+      }
+    },
+    {
+      "id": "CHAWLA_B007",
+      "type": "commercial_building",
+      "name": "CHAWLA B007 — Shivam Stationery (rose corner block)",
+      "latitude": 23.068144,
+      "longitude": 70.144695,
+      "local_x_cm": -619,
+      "local_y_cm": -3790,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 21.75,
+      "depth_m": 24,
+      "height_m": 19.5,
+      "floors": 5,
+      "model": "ChawlaChowk/CHAWLA_B007",
+      "confidence": "estimated",
+      "source": "Procedural reconstruction (SW corner block facing the roundabout).",
+      "footprint_note": "width_m = east-west extent, depth_m = north-south extent of the placed footprint (after rotation), height_m = parapet top.",
+      "game": {
+        "x": 2203.5,
+        "z": 1143,
+        "x0": 2189,
+        "z0": 1127,
+        "x1": 2218,
+        "z1": 1159,
+        "facade": "north (faces Tagore Road)"
+      }
+    },
+    {
+      "id": "CHAWLA_B009",
+      "type": "commercial_building",
+      "name": "CHAWLA B009 — Kutch Motors Spares",
+      "latitude": 23.068137,
+      "longitude": 70.145336,
+      "local_x_cm": 5943,
+      "local_y_cm": -3865,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 19.5,
+      "depth_m": 25.5,
+      "height_m": 15.75,
+      "floors": 4,
+      "model": "ChawlaChowk/CHAWLA_B009",
+      "confidence": "estimated",
+      "source": "Procedural reconstruction (SE block, east of CHAWLA_B001).",
+      "footprint_note": "width_m = east-west extent, depth_m = north-south extent of the placed footprint (after rotation), height_m = parapet top.",
+      "game": {
+        "x": 2291,
+        "z": 1144,
+        "x0": 2278,
+        "z0": 1127,
+        "x1": 2304,
+        "z1": 1161,
+        "facade": "north (faces Tagore Road)"
+      }
+    },
+    {
+      "id": "CHAWLA_B010",
+      "type": "commercial_building",
+      "name": "CHAWLA B010 — Jay Khodiyar General Store",
+      "latitude": 23.068782,
+      "longitude": 70.144065,
+      "local_x_cm": -7069,
+      "local_y_cm": 3260,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 8.25,
+      "depth_m": 19.5,
+      "height_m": 12,
+      "floors": 3,
+      "model": "ChawlaChowk/CHAWLA_B010",
+      "confidence": "estimated",
+      "source": "Procedural reconstruction (narrow infill building west of the OSM residential side street).",
+      "footprint_note": "width_m = east-west extent, depth_m = north-south extent of the placed footprint (after rotation), height_m = parapet top.",
+      "game": {
+        "x": 2117.5,
+        "z": 1049,
+        "x0": 2112,
+        "z0": 1036,
+        "x1": 2123,
+        "z1": 1062,
+        "facade": "south (faces Tagore Road)"
+      }
+    },
+    {
+      "id": "CHAWLA_ARCH_001",
+      "type": "municipal_arch",
+      "name": "Chawla Chowk Municipal Clock Arch",
+      "latitude": 23.068463,
+      "longitude": 70.144787,
+      "local_x_cm": 318,
+      "local_y_cm": -265,
+      "local_z_cm": 0,
+      "rotation_z": 90,
+      "width_m": 39.75,
+      "depth_m": 3.45,
+      "height_m": 18.94,
+      "span_m": 39.75,
+      "clear_span_m": 37.35,
+      "apex_height_m": 18.94,
+      "finial_top_m": 24.04,
+      "board_center_height_m": 12.41,
+      "clock_center_height_m": 16.27,
+      "model": "ChawlaChowk/CHAWLA_ARCH_001",
+      "confidence": "estimated",
+      "source": "Curved dark-grey stone/concrete municipal entrance arch with clock, plaque and bilingual (Gujarati/English) lettering, placed just in front of the supplied Street View panorama point (origin + 3.2 m east) spanning Tagore Road at the western mouth of the roundabout. Span, height and ornament are estimates from the text description, not measured."
+    },
+    {
+      "id": "CHAWLA_ROUNDABOUT_001",
+      "type": "roundabout",
+      "name": "Chawla Chowk Roundabout (OSM way 727462692)",
+      "latitude": 23.068463,
+      "longitude": 70.144904,
+      "local_x_cm": 1518,
+      "local_y_cm": -265,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 40.8,
+      "depth_m": 40.8,
+      "height_m": 0.3,
+      "island_radius_m": 11.25,
+      "kerb_radius_m": 12.23,
+      "carriageway_outer_radius_m": 20.4,
+      "corner_footways": "Square 90-degree corner footways at the four arm junctions; the ring road merges into the arm carriageways and no raised kerb ring or paved annulus crosses the carriageways.",
+      "osm_centerline_radius_m": 16.3,
+      "model": "ChawlaChowk/CHAWLA_ROADWORKS + ChawlaChowk/CHAWLA_ISLAND_DRESSING",
+      "confidence": "osm centreline + estimated radii",
+      "source": "OSM way 727462692 (highway=tertiary; junction=roundabout; lanes=2; surface=asphalt). Centre and 16.3 m centreline radius derived from the OSM way geometry (diameter/2); island, kerb and outer carriageway radii are design estimates. Island has no tall trees, only low planting, name stone and ornamental lamps."
+    },
+    {
+      "id": "CHAWLA_FLYOVER_NB",
+      "type": "flyover_deck",
+      "name": "NH-141 Port Road Flyover — Northbound deck",
+      "latitude": 23.06827,
+      "longitude": 70.144875,
+      "local_x_cm": 1220,
+      "local_y_cm": -2400,
+      "local_z_cm": 0,
+      "rotation_z": -93.18,
+      "width_m": 6.75,
+      "depth_m": 76.6,
+      "height_m": 9.9,
+      "length_m": 76.6,
+      "deck_width_m": 6.75,
+      "deck_top_height_m": 9.9,
+      "polyline_game": [
+        [
+          2232.29,
+          1046
+        ],
+        [
+          2230.69,
+          1079.8
+        ],
+        [
+          2228.03,
+          1124.47
+        ],
+        [
+          2226.63,
+          1148
+        ]
+      ],
+      "model": "ChawlaChowk/CHAWLA_FLYOVER/NH141_Northbound",
+      "confidence": "osm alignment + estimated structure",
+      "source": "OSM bridge=yes layer=1 ways 416108954, 727462683 (highway=trunk; bridge=yes; layer=1; lanes=2; oneway=yes; ref=NH141; name=Port Road Northbound Gandhidham); polyline nodes transformed one-by-one to game units. Deck width, thickness and top elevation are estimates."
+    },
+    {
+      "id": "CHAWLA_FLYOVER_SB",
+      "type": "flyover_deck",
+      "name": "NH-141 Port Road Flyover — Southbound deck",
+      "latitude": 23.068133,
+      "longitude": 70.14496,
+      "local_x_cm": 2090,
+      "local_y_cm": -3920,
+      "local_z_cm": 0,
+      "rotation_z": -92.7,
+      "width_m": 6.75,
+      "depth_m": 76.8,
+      "height_m": 9.9,
+      "length_m": 76.8,
+      "deck_width_m": 6.75,
+      "deck_top_height_m": 9.9,
+      "polyline_game": [
+        [
+          2244.29,
+          1045.67
+        ],
+        [
+          2243.49,
+          1071.13
+        ],
+        [
+          2239.63,
+          1144.73
+        ],
+        [
+          2239.46,
+          1148
+        ]
+      ],
+      "model": "ChawlaChowk/CHAWLA_FLYOVER/NH141_Southbound",
+      "confidence": "osm alignment + estimated structure",
+      "source": "OSM bridge=yes layer=1 ways 140771724, 727462688 (highway=trunk; bridge=yes; layer=1; lanes=2; oneway=yes; ref=NH141; name=Port Road Southbound Kandla); polyline nodes transformed one-by-one to game units. Deck width, thickness and top elevation are estimates."
+    },
+    {
+      "id": "CHAWLA_FLYOVER_RAMPS",
+      "type": "flyover_ramps",
+      "name": "NH-141 approach ramps (descend from deck ends z=1046 / z=1148 to grade at z=1026 / z=1170)",
+      "latitude": 23.068449,
+      "longitude": 70.144923,
+      "local_x_cm": 1713,
+      "local_y_cm": -415,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 16.13,
+      "depth_m": 108,
+      "height_m": 9.9,
+      "confidence": "estimated",
+      "source": "Ramps are not present in OSM (the NH-141 bridge continues roughly 750 m through the area); short approach ramps were added so the elevated structure terminates inside the playable zone and does not overlap Oslo Cinema (z<=1024) or Sector 7 hub (z>=1168).",
+      "game": {
+        "x": 2234.6,
+        "z": 1098,
+        "units_per_m": 1.33333
+      },
+      "model": "ChawlaChowk/CHAWLA_FLYOVER (Ramp_NB_North, Ramp_SB_North, Ramp_NB_South, Ramp_SB_South)"
+    },
+    {
+      "id": "CHAWLA_DIVIDER_WEST",
+      "type": "raised_median",
+      "name": "West approach raised divider (red/grey paving)",
+      "latitude": 23.068463,
+      "longitude": 70.144336,
+      "local_x_cm": -4294,
+      "local_y_cm": -265,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 63.75,
+      "depth_m": 2.7,
+      "height_m": 0.41,
+      "game": {
+        "x": 2154.5,
+        "z": 1096,
+        "x0": 2112,
+        "z0": 1094.2,
+        "x1": 2197,
+        "z1": 1097.8,
+        "units_per_m": 1.33333
+      },
+      "confidence": "estimated",
+      "source": "Described in supplied Street View notes: raised central divider with red and grey paving."
+    },
+    {
+      "id": "CHAWLA_DIVIDER_EAST",
+      "type": "raised_median",
+      "name": "East link raised divider stub",
+      "latitude": 23.068463,
+      "longitude": 70.145197,
+      "local_x_cm": 4518,
+      "local_y_cm": -265,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 15,
+      "depth_m": 2.7,
+      "height_m": 0.41,
+      "game": {
+        "x": 2272,
+        "z": 1096,
+        "x0": 2262,
+        "z0": 1094.2,
+        "x1": 2282,
+        "z1": 1097.8,
+        "units_per_m": 1.33333
+      },
+      "confidence": "estimated",
+      "source": "Short median stub between the roundabout and the existing Oslo Circle plaza."
+    },
+    {
+      "id": "CHAWLA_ROAD_TAGORE",
+      "type": "road_carriageway",
+      "name": "Tagore Road — Chawla Chowk corridor (two-way, service lanes, central divider, arch, roundabout)",
+      "latitude": 23.068463,
+      "longitude": 70.144735,
+      "local_x_cm": -207,
+      "local_y_cm": -265,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 154.5,
+      "depth_m": 36,
+      "height_m": 0,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2209,
+        "z": 1096,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_ROAD_NH141_N",
+      "type": "road_carriageway",
+      "name": "NH-141 (Port Road) north approach at grade beneath the flyover",
+      "latitude": 23.068823,
+      "longitude": 70.144904,
+      "local_x_cm": 1518,
+      "local_y_cm": 3710,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 12,
+      "depth_m": 43.5,
+      "height_m": 0,
+      "confidence": "osm alignment + estimated width",
+      "source": "OpenStreetMap via Overpass API (ODbL); geometry projected WGS84 -> local ENU -> game units. Bridge ways 416108954/727462683; at-grade service carriageway width estimated.",
+      "game": {
+        "x": 2232,
+        "z": 1043,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_ROAD_NH141_S",
+      "type": "road_carriageway",
+      "name": "NH-141 (Port Road) south approach at grade beneath the flyover",
+      "latitude": 23.068117,
+      "longitude": 70.144904,
+      "local_x_cm": 1518,
+      "local_y_cm": -4090,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 12,
+      "depth_m": 40.5,
+      "height_m": 0,
+      "confidence": "osm alignment + estimated width",
+      "source": "OpenStreetMap via Overpass API (ODbL); geometry projected WGS84 -> local ENU -> game units. Bridge ways 140771724/727462688; at-grade service carriageway width estimated.",
+      "game": {
+        "x": 2232,
+        "z": 1147,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_SIDE_STREET_NS",
+      "type": "road_side_street",
+      "name": "Residential side street north from Tagore Road (OSM way 892989303)",
+      "latitude": 23.068843,
+      "longitude": 70.14415,
+      "local_x_cm": -6207,
+      "local_y_cm": 3935,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 7.5,
+      "depth_m": 48,
+      "height_m": 0,
+      "confidence": "osm",
+      "source": "OpenStreetMap via Overpass API (ODbL); geometry projected WGS84 -> local ENU -> game units. highway=residential; source=maxar; width estimated.",
+      "game": {
+        "x": 2129,
+        "z": 1040,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_SIDE_STREET_BRANCH",
+      "type": "road_side_street",
+      "name": "Residential side-street branch heading west (OSM way 893000295)",
+      "latitude": 23.068924,
+      "longitude": 70.144069,
+      "local_x_cm": -7032,
+      "local_y_cm": 4835,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 9,
+      "depth_m": 6,
+      "height_m": 0,
+      "confidence": "osm",
+      "source": "OpenStreetMap via Overpass API (ODbL); geometry projected WGS84 -> local ENU -> game units. highway=residential; source=maxar; width estimated.",
+      "game": {
+        "x": 2118,
+        "z": 1028,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_FOOTPATH_NW",
+      "type": "footpath",
+      "name": "North footpath, west section (kerbed paver walk)",
+      "latitude": 23.06865,
+      "longitude": 70.144388,
+      "local_x_cm": -3769,
+      "local_y_cm": 1798,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 77.25,
+      "depth_m": 5.25,
+      "height_m": 0.12,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2161.5,
+        "z": 1068.5,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_FOOTPATH_NE",
+      "type": "footpath",
+      "name": "North footpath, east section",
+      "latitude": 23.06865,
+      "longitude": 70.145252,
+      "local_x_cm": 5081,
+      "local_y_cm": 1798,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 42.75,
+      "depth_m": 5.25,
+      "height_m": 0.12,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2279.5,
+        "z": 1068.5,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_FOOTPATH_SW",
+      "type": "footpath",
+      "name": "South footpath, west section",
+      "latitude": 23.068277,
+      "longitude": 70.144388,
+      "local_x_cm": -3769,
+      "local_y_cm": -2327,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 77.25,
+      "depth_m": 5.25,
+      "height_m": 0.12,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2161.5,
+        "z": 1123.5,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_FOOTPATH_SE",
+      "type": "footpath",
+      "name": "South footpath, east section",
+      "latitude": 23.068277,
+      "longitude": 70.145252,
+      "local_x_cm": 5081,
+      "local_y_cm": -2327,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 42.75,
+      "depth_m": 5.25,
+      "height_m": 0.12,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2279.5,
+        "z": 1123.5,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_FORECOURT_PLAZA",
+      "type": "forecourt_plaza",
+      "name": "Oslo Cinema forecourt plaza with tea stall and tree pits (NE corner)",
+      "latitude": 23.068802,
+      "longitude": 70.145226,
+      "local_x_cm": 4818,
+      "local_y_cm": 3485,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 48,
+      "depth_m": 28.5,
+      "height_m": 0,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates. Keeps the existing Oslo Circle Splendor spawn clear.",
+      "game": {
+        "x": 2276,
+        "z": 1046,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_ROAD_MARKINGS",
+      "type": "road_markings",
+      "name": "Road markings: lane dashes, edge lines, give-way/stop lines, zebra crossings, yellow box junction, rumble bars, bilingual CHAWLA CHOWK lettering and arrows",
+      "latitude": 23.068463,
+      "longitude": 70.144644,
+      "local_x_cm": -1144,
+      "local_y_cm": -265,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 135.75,
+      "depth_m": 36,
+      "height_m": 0.38,
+      "confidence": "estimated",
+      "source": "Designed to Indian traffic conventions from the brief (bilingual road lettering, zebra crossings, give-way lines, yellow box hatch).",
+      "game": {
+        "x": 2196.5,
+        "z": 1096,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_SIGNAL_W",
+      "type": "traffic_signal",
+      "name": "Traffic signal — west approach (north-west footpath, green)",
+      "latitude": 23.068629,
+      "longitude": 70.1447,
+      "local_x_cm": -567,
+      "local_y_cm": 1573,
+      "local_z_cm": 0,
+      "rotation_z": -90,
+      "width_m": 4.95,
+      "depth_m": 0.75,
+      "height_m": 5.55,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2204.2,
+        "z": 1071.5,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_SIGNAL_E",
+      "type": "traffic_signal",
+      "name": "Traffic signal — east approach (south-east footpath, green)",
+      "latitude": 23.068291,
+      "longitude": 70.145102,
+      "local_x_cm": 3543,
+      "local_y_cm": -2170,
+      "local_z_cm": 0,
+      "rotation_z": 90,
+      "width_m": 4.95,
+      "depth_m": 0.75,
+      "height_m": 5.55,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2259,
+        "z": 1121.4,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_SIGNAL_N",
+      "type": "traffic_signal",
+      "name": "Traffic signal — north approach (NE corner, red)",
+      "latitude": 23.068728,
+      "longitude": 70.144982,
+      "local_x_cm": 2313,
+      "local_y_cm": 2660,
+      "local_z_cm": 0,
+      "rotation_z": 180,
+      "width_m": 4.95,
+      "depth_m": 0.75,
+      "height_m": 4.65,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2242.6,
+        "z": 1057,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_STREET_BOARD_NW",
+      "type": "street_name_board",
+      "name": "Street-name board — Chawla Chowk / Tagore Road (NW corner)",
+      "latitude": 23.068652,
+      "longitude": 70.144725,
+      "local_x_cm": -312,
+      "local_y_cm": 1820,
+      "local_z_cm": 0,
+      "rotation_z": -90,
+      "width_m": 1.73,
+      "depth_m": 0.22,
+      "height_m": 3.45,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2207.6,
+        "z": 1068.2,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_STREET_BOARD_NE",
+      "type": "street_name_board",
+      "name": "Street-name board — Tagore Road / Chawla Chowk (NE corner)",
+      "latitude": 23.068646,
+      "longitude": 70.145135,
+      "local_x_cm": 3881,
+      "local_y_cm": 1760,
+      "local_z_cm": 0,
+      "rotation_z": -90,
+      "width_m": 1.73,
+      "depth_m": 0.22,
+      "height_m": 3.45,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2263.5,
+        "z": 1069,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_STREET_BOARD_SW",
+      "type": "street_name_board",
+      "name": "Street-name board — Chawla Chowk / Tagore Road (SW corner)",
+      "latitude": 23.068274,
+      "longitude": 70.14471,
+      "local_x_cm": -469,
+      "local_y_cm": -2358,
+      "local_z_cm": 0,
+      "rotation_z": 90,
+      "width_m": 1.73,
+      "depth_m": 0.22,
+      "height_m": 3.45,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2205.5,
+        "z": 1123.9,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_STREET_BOARD_SE",
+      "type": "street_name_board",
+      "name": "Street-name board — Tagore Road / Chawla Chowk (SE corner)",
+      "latitude": 23.068276,
+      "longitude": 70.145159,
+      "local_x_cm": 4128,
+      "local_y_cm": -2335,
+      "local_z_cm": 0,
+      "rotation_z": 90,
+      "width_m": 1.73,
+      "depth_m": 0.22,
+      "height_m": 3.45,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2266.8,
+        "z": 1123.6,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_STREETLIGHT_01",
+      "type": "streetlight",
+      "name": "Streetlight with curved arm and municipal welcome banner",
+      "latitude": 23.068664,
+      "longitude": 70.144274,
+      "local_x_cm": -4932,
+      "local_y_cm": 1963,
+      "local_z_cm": 0,
+      "rotation_z": -90,
+      "width_m": 2.4,
+      "depth_m": 0.52,
+      "height_m": 6.98,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2146,
+        "z": 1066.3,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_STREETLIGHT_02",
+      "type": "streetlight",
+      "name": "Streetlight with curved arm",
+      "latitude": 23.068664,
+      "longitude": 70.14445,
+      "local_x_cm": -3132,
+      "local_y_cm": 1963,
+      "local_z_cm": 0,
+      "rotation_z": -90,
+      "width_m": 2.4,
+      "depth_m": 0.52,
+      "height_m": 6.98,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2170,
+        "z": 1066.3,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_STREETLIGHT_03",
+      "type": "streetlight",
+      "name": "Streetlight with curved arm and municipal welcome banner",
+      "latitude": 23.068664,
+      "longitude": 70.144626,
+      "local_x_cm": -1332,
+      "local_y_cm": 1963,
+      "local_z_cm": 0,
+      "rotation_z": -90,
+      "width_m": 2.4,
+      "depth_m": 0.52,
+      "height_m": 6.98,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2194,
+        "z": 1066.3,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_STREETLIGHT_04",
+      "type": "streetlight",
+      "name": "Streetlight with curved arm",
+      "latitude": 23.068664,
+      "longitude": 70.14505,
+      "local_x_cm": 3018,
+      "local_y_cm": 1963,
+      "local_z_cm": 0,
+      "rotation_z": -90,
+      "width_m": 2.4,
+      "depth_m": 0.52,
+      "height_m": 6.98,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2252,
+        "z": 1066.3,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_STREETLIGHT_05",
+      "type": "streetlight",
+      "name": "Streetlight with curved arm",
+      "latitude": 23.068664,
+      "longitude": 70.145299,
+      "local_x_cm": 5568,
+      "local_y_cm": 1963,
+      "local_z_cm": 0,
+      "rotation_z": -90,
+      "width_m": 2.4,
+      "depth_m": 0.52,
+      "height_m": 6.98,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2286,
+        "z": 1066.3,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_STREETLIGHT_06",
+      "type": "streetlight",
+      "name": "Streetlight with curved arm and municipal welcome banner",
+      "latitude": 23.068262,
+      "longitude": 70.14426,
+      "local_x_cm": -5082,
+      "local_y_cm": -2493,
+      "local_z_cm": 0,
+      "rotation_z": 90,
+      "width_m": 2.4,
+      "depth_m": 0.52,
+      "height_m": 6.98,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2144,
+        "z": 1125.7,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_STREETLIGHT_07",
+      "type": "streetlight",
+      "name": "Streetlight with curved arm",
+      "latitude": 23.068262,
+      "longitude": 70.144435,
+      "local_x_cm": -3282,
+      "local_y_cm": -2493,
+      "local_z_cm": 0,
+      "rotation_z": 90,
+      "width_m": 2.4,
+      "depth_m": 0.52,
+      "height_m": 6.98,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2168,
+        "z": 1125.7,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_STREETLIGHT_08",
+      "type": "streetlight",
+      "name": "Streetlight with curved arm",
+      "latitude": 23.068262,
+      "longitude": 70.144611,
+      "local_x_cm": -1482,
+      "local_y_cm": -2493,
+      "local_z_cm": 0,
+      "rotation_z": 90,
+      "width_m": 2.4,
+      "depth_m": 0.52,
+      "height_m": 6.98,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2192,
+        "z": 1125.7,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_STREETLIGHT_09",
+      "type": "streetlight",
+      "name": "Streetlight with curved arm",
+      "latitude": 23.068262,
+      "longitude": 70.145065,
+      "local_x_cm": 3168,
+      "local_y_cm": -2493,
+      "local_z_cm": 0,
+      "rotation_z": 90,
+      "width_m": 2.4,
+      "depth_m": 0.52,
+      "height_m": 6.98,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2254,
+        "z": 1125.7,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_STREETLIGHT_10",
+      "type": "streetlight",
+      "name": "Streetlight with curved arm and municipal welcome banner",
+      "latitude": 23.068262,
+      "longitude": 70.145314,
+      "local_x_cm": 5718,
+      "local_y_cm": -2493,
+      "local_z_cm": 0,
+      "rotation_z": 90,
+      "width_m": 2.4,
+      "depth_m": 0.52,
+      "height_m": 6.98,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2288,
+        "z": 1125.7,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_STREETLIGHT_11",
+      "type": "streetlight",
+      "name": "Streetlight with curved arm",
+      "latitude": 23.068665,
+      "longitude": 70.144741,
+      "local_x_cm": -147,
+      "local_y_cm": 1970,
+      "local_z_cm": 0,
+      "rotation_z": -90,
+      "width_m": 2.4,
+      "depth_m": 0.52,
+      "height_m": 6.98,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2209.8,
+        "z": 1066.2,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_STREETLIGHT_12",
+      "type": "streetlight",
+      "name": "Streetlight with curved arm",
+      "latitude": 23.068261,
+      "longitude": 70.144741,
+      "local_x_cm": -147,
+      "local_y_cm": -2500,
+      "local_z_cm": 0,
+      "rotation_z": 90,
+      "width_m": 2.4,
+      "depth_m": 0.52,
+      "height_m": 6.98,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2209.8,
+        "z": 1125.8,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_TREE_01",
+      "type": "tree",
+      "name": "Neem tree in paved tree pit with iron guard",
+      "latitude": 23.068648,
+      "longitude": 70.144374,
+      "local_x_cm": -3912,
+      "local_y_cm": 1782,
+      "local_z_cm": 0,
+      "rotation_z": 22.9,
+      "width_m": 1.94,
+      "depth_m": 1.94,
+      "height_m": 4.51,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2159.6,
+        "z": 1068.7,
+        "units_per_m": 1.33333
+      },
+      "scale": 0.86
+    },
+    {
+      "id": "CHAWLA_TREE_02",
+      "type": "tree",
+      "name": "Neem tree in paved tree pit with iron guard",
+      "latitude": 23.068648,
+      "longitude": 70.144586,
+      "local_x_cm": -1737,
+      "local_y_cm": 1782,
+      "local_z_cm": 0,
+      "rotation_z": 74.5,
+      "width_m": 2.03,
+      "depth_m": 2.03,
+      "height_m": 4.72,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2188.6,
+        "z": 1068.7,
+        "units_per_m": 1.33333
+      },
+      "scale": 0.9
+    },
+    {
+      "id": "CHAWLA_TREE_03",
+      "type": "tree",
+      "name": "Neem tree in paved tree pit with iron guard",
+      "latitude": 23.06828,
+      "longitude": 70.144351,
+      "local_x_cm": -4144,
+      "local_y_cm": -2290,
+      "local_z_cm": 0,
+      "rotation_z": 120.3,
+      "width_m": 1.89,
+      "depth_m": 1.89,
+      "height_m": 4.41,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2156.5,
+        "z": 1123,
+        "units_per_m": 1.33333
+      },
+      "scale": 0.84
+    },
+    {
+      "id": "CHAWLA_TREE_04",
+      "type": "tree",
+      "name": "Neem tree in paved tree pit with iron guard",
+      "latitude": 23.06828,
+      "longitude": 70.1446,
+      "local_x_cm": -1594,
+      "local_y_cm": -2290,
+      "local_z_cm": 0,
+      "rotation_z": 45.8,
+      "width_m": 1.98,
+      "depth_m": 1.98,
+      "height_m": 4.62,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2190.5,
+        "z": 1123,
+        "units_per_m": 1.33333
+      },
+      "scale": 0.88
+    },
+    {
+      "id": "CHAWLA_TREE_05",
+      "type": "tree",
+      "name": "Neem tree in paved tree pit with iron guard",
+      "latitude": 23.068277,
+      "longitude": 70.145237,
+      "local_x_cm": 4931,
+      "local_y_cm": -2320,
+      "local_z_cm": 0,
+      "rotation_z": 97.4,
+      "width_m": 1.85,
+      "depth_m": 1.85,
+      "height_m": 4.31,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2277.5,
+        "z": 1123.4,
+        "units_per_m": 1.33333
+      },
+      "scale": 0.82
+    },
+    {
+      "id": "CHAWLA_TREE_06",
+      "type": "tree",
+      "name": "Neem tree in paved tree pit with iron guard (NE forecourt)",
+      "latitude": 23.068893,
+      "longitude": 70.145069,
+      "local_x_cm": 3206,
+      "local_y_cm": 4490,
+      "local_z_cm": 0,
+      "rotation_z": 11.5,
+      "width_m": 2.36,
+      "depth_m": 2.36,
+      "height_m": 5.51,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2254.5,
+        "z": 1032.6,
+        "units_per_m": 1.33333
+      },
+      "scale": 1.05
+    },
+    {
+      "id": "CHAWLA_TREE_07",
+      "type": "tree",
+      "name": "Neem tree in paved tree pit with iron guard (NE forecourt)",
+      "latitude": 23.068898,
+      "longitude": 70.145211,
+      "local_x_cm": 4668,
+      "local_y_cm": 4550,
+      "local_z_cm": 0,
+      "rotation_z": 63,
+      "width_m": 2.48,
+      "depth_m": 2.48,
+      "height_m": 5.78,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2274,
+        "z": 1031.8,
+        "units_per_m": 1.33333
+      },
+      "scale": 1.1
+    },
+    {
+      "id": "CHAWLA_TREE_08",
+      "type": "tree",
+      "name": "Neem tree in paved tree pit with iron guard (NE forecourt)",
+      "latitude": 23.068893,
+      "longitude": 70.145354,
+      "local_x_cm": 6131,
+      "local_y_cm": 4490,
+      "local_z_cm": 0,
+      "rotation_z": 137.5,
+      "width_m": 2.25,
+      "depth_m": 2.25,
+      "height_m": 5.25,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2293.5,
+        "z": 1032.6,
+        "units_per_m": 1.33333
+      },
+      "scale": 1
+    },
+    {
+      "id": "CHAWLA_TREE_09",
+      "type": "tree",
+      "name": "Neem tree in paved tree pit with iron guard (NE forecourt)",
+      "latitude": 23.068758,
+      "longitude": 70.145409,
+      "local_x_cm": 6693,
+      "local_y_cm": 2998,
+      "local_z_cm": 0,
+      "rotation_z": 34.4,
+      "width_m": 2.07,
+      "depth_m": 2.07,
+      "height_m": 4.83,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2301,
+        "z": 1052.5,
+        "units_per_m": 1.33333
+      },
+      "scale": 0.92
+    },
+    {
+      "id": "CHAWLA_TEA_STALL",
+      "type": "vendor_stall",
+      "name": "Jai Hanuman tea stall on the Oslo Cinema forecourt (tin roof, counter, jars, vendor)",
+      "latitude": 23.068792,
+      "longitude": 70.145288,
+      "local_x_cm": 5456,
+      "local_y_cm": 3373,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 3.68,
+      "depth_m": 2.03,
+      "height_m": 2.63,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2284.5,
+        "z": 1047.5,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_FRUIT_CART",
+      "type": "vendor_cart",
+      "name": "Fruit & vegetable thela with orange tarp awning on the north footpath",
+      "latitude": 23.068641,
+      "longitude": 70.144478,
+      "local_x_cm": -2847,
+      "local_y_cm": 1707,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 3.53,
+      "depth_m": 1.58,
+      "height_m": 2.78,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2173.8,
+        "z": 1069.7,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_UMBRELLA_CART",
+      "type": "vendor_cart",
+      "name": "Ice-cream / gola cart with red-and-white umbrella at the SE corner",
+      "latitude": 23.068291,
+      "longitude": 70.145015,
+      "local_x_cm": 2658,
+      "local_y_cm": -2170,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 3.15,
+      "depth_m": 1.8,
+      "height_m": 3.75,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2247.2,
+        "z": 1121.4,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_FLOWER_BASKETS",
+      "type": "vendor_goods",
+      "name": "Marigold flower baskets on the SW footpath",
+      "latitude": 23.068289,
+      "longitude": 70.144212,
+      "local_x_cm": -5569,
+      "local_y_cm": -2193,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 1.65,
+      "depth_m": 1.13,
+      "height_m": 0.71,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2137.5,
+        "z": 1121.7,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_MATKA_SELLER",
+      "type": "vendor_goods",
+      "name": "Clay pot (matka) seller display on the NE footpath",
+      "latitude": 23.068643,
+      "longitude": 70.145259,
+      "local_x_cm": 5156,
+      "local_y_cm": 1723,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 1.65,
+      "depth_m": 0.9,
+      "height_m": 0.68,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2280.5,
+        "z": 1069.5,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_TRANSFORMER",
+      "type": "electrical_equipment",
+      "name": "33 kV distribution transformer on concrete plinth with warning boards (NE corner)",
+      "latitude": 23.068644,
+      "longitude": 70.14502,
+      "local_x_cm": 2703,
+      "local_y_cm": 1738,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 2.25,
+      "depth_m": 1.58,
+      "height_m": 2.4,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2247.8,
+        "z": 1069.3,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_FEEDER_PILLAR",
+      "type": "electrical_equipment",
+      "name": "LV feeder pillar (SW footpath)",
+      "latitude": 23.068262,
+      "longitude": 70.144689,
+      "local_x_cm": -687,
+      "local_y_cm": -2485,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 1.27,
+      "depth_m": 0.6,
+      "height_m": 1.35,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2202.6,
+        "z": 1125.6,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_BENCH_01",
+      "type": "bench",
+      "name": "Concrete & wood-slat bench (NE forecourt)",
+      "latitude": 23.068867,
+      "longitude": 70.145138,
+      "local_x_cm": 3918,
+      "local_y_cm": 4198,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 1.95,
+      "depth_m": 0.52,
+      "height_m": 0.9,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2264,
+        "z": 1036.5,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_BENCH_02",
+      "type": "bench",
+      "name": "Concrete & wood-slat bench (NE forecourt)",
+      "latitude": 23.068867,
+      "longitude": 70.145299,
+      "local_x_cm": 5568,
+      "local_y_cm": 4198,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 1.95,
+      "depth_m": 0.52,
+      "height_m": 0.9,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2286,
+        "z": 1036.5,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_BENCH_03",
+      "type": "bench",
+      "name": "Concrete & wood-slat bench (NE forecourt, facing west)",
+      "latitude": 23.068714,
+      "longitude": 70.145395,
+      "local_x_cm": 6543,
+      "local_y_cm": 2510,
+      "local_z_cm": 0,
+      "rotation_z": -90,
+      "width_m": 1.95,
+      "depth_m": 0.52,
+      "height_m": 0.9,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2299,
+        "z": 1059,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_BENCH_04",
+      "type": "bench",
+      "name": "Concrete & wood-slat bench (SW footpath)",
+      "latitude": 23.068291,
+      "longitude": 70.144503,
+      "local_x_cm": -2592,
+      "local_y_cm": -2162,
+      "local_z_cm": 0,
+      "rotation_z": 180,
+      "width_m": 1.95,
+      "depth_m": 0.52,
+      "height_m": 0.9,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2177.2,
+        "z": 1121.3,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_BENCH_05",
+      "type": "bench",
+      "name": "Concrete & wood-slat bench (SW corner footway, facing the roundabout)",
+      "latitude": 23.068291,
+      "longitude": 70.14482,
+      "local_x_cm": 663,
+      "local_y_cm": -2162,
+      "local_z_cm": 0,
+      "rotation_z": 180,
+      "width_m": 1.95,
+      "depth_m": 0.52,
+      "height_m": 0.9,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2220.6,
+        "z": 1121.3,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_BINS_01",
+      "type": "twin_bins",
+      "name": "Twin dry/wet litter bins (north footpath)",
+      "latitude": 23.068666,
+      "longitude": 70.14433,
+      "local_x_cm": -4362,
+      "local_y_cm": 1978,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 1.35,
+      "depth_m": 0.6,
+      "height_m": 0.77,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2153.6,
+        "z": 1066.1,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_BINS_02",
+      "type": "twin_bins",
+      "name": "Twin dry/wet litter bins (SE footpath)",
+      "latitude": 23.068264,
+      "longitude": 70.145282,
+      "local_x_cm": 5388,
+      "local_y_cm": -2470,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 1.35,
+      "depth_m": 0.6,
+      "height_m": 0.77,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2283.6,
+        "z": 1125.4,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_BINS_03",
+      "type": "twin_bins",
+      "name": "Twin dry/wet litter bins (NE footpath)",
+      "latitude": 23.068641,
+      "longitude": 70.145084,
+      "local_x_cm": 3363,
+      "local_y_cm": 1707,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 1.35,
+      "depth_m": 0.6,
+      "height_m": 0.77,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates.",
+      "game": {
+        "x": 2256.6,
+        "z": 1069.7,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_UTILITY_POLE_01",
+      "type": "utility_pole",
+      "name": "Concrete utility pole with cross-arms, insulators and catenary overhead cables (N footpath, west)",
+      "latitude": 23.068646,
+      "longitude": 70.144207,
+      "local_x_cm": -5622,
+      "local_y_cm": 1760,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 0.38,
+      "depth_m": 0.38,
+      "height_m": 7.35,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates. Overhead cables explicitly mentioned in the brief.",
+      "game": {
+        "x": 2136.8,
+        "z": 1069,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_UTILITY_POLE_02",
+      "type": "utility_pole",
+      "name": "Concrete utility pole with cross-arms, insulators and catenary overhead cables (N footpath, mid)",
+      "latitude": 23.068648,
+      "longitude": 70.144523,
+      "local_x_cm": -2382,
+      "local_y_cm": 1775,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 0.38,
+      "depth_m": 0.38,
+      "height_m": 7.35,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates. Overhead cables explicitly mentioned in the brief.",
+      "game": {
+        "x": 2180,
+        "z": 1068.8,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_UTILITY_POLE_03",
+      "type": "utility_pole",
+      "name": "Concrete utility pole with cross-arms, insulators and catenary overhead cables (N footpath, near arch)",
+      "latitude": 23.068647,
+      "longitude": 70.144662,
+      "local_x_cm": -957,
+      "local_y_cm": 1767,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 0.38,
+      "depth_m": 0.38,
+      "height_m": 7.35,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates. Overhead cables explicitly mentioned in the brief.",
+      "game": {
+        "x": 2199,
+        "z": 1068.9,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_UTILITY_POLE_04",
+      "type": "utility_pole",
+      "name": "Concrete utility pole with cross-arms, insulators and catenary overhead cables (S footpath, west)",
+      "latitude": 23.068276,
+      "longitude": 70.144307,
+      "local_x_cm": -4594,
+      "local_y_cm": -2335,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 0.38,
+      "depth_m": 0.38,
+      "height_m": 7.35,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates. Overhead cables explicitly mentioned in the brief.",
+      "game": {
+        "x": 2150.5,
+        "z": 1123.6,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_UTILITY_POLE_05",
+      "type": "utility_pole",
+      "name": "Concrete utility pole with cross-arms, insulators and catenary overhead cables (S footpath, mid)",
+      "latitude": 23.068275,
+      "longitude": 70.144556,
+      "local_x_cm": -2044,
+      "local_y_cm": -2343,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 0.38,
+      "depth_m": 0.38,
+      "height_m": 7.35,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates. Overhead cables explicitly mentioned in the brief.",
+      "game": {
+        "x": 2184.5,
+        "z": 1123.7,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_UTILITY_POLE_06",
+      "type": "utility_pole",
+      "name": "Concrete utility pole with cross-arms, insulators and catenary overhead cables (S footpath, near arch)",
+      "latitude": 23.068279,
+      "longitude": 70.144662,
+      "local_x_cm": -957,
+      "local_y_cm": -2305,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 0.38,
+      "depth_m": 0.38,
+      "height_m": 7.35,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates. Overhead cables explicitly mentioned in the brief.",
+      "game": {
+        "x": 2199,
+        "z": 1123.2,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_UTILITY_POLE_07",
+      "type": "utility_pole",
+      "name": "Concrete utility pole with cross-arms, insulators and catenary overhead cables (NE footpath)",
+      "latitude": 23.068655,
+      "longitude": 70.145157,
+      "local_x_cm": 4106,
+      "local_y_cm": 1857,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 0.38,
+      "depth_m": 0.38,
+      "height_m": 7.35,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates. Overhead cables explicitly mentioned in the brief.",
+      "game": {
+        "x": 2266.5,
+        "z": 1067.7,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_UTILITY_POLE_08",
+      "type": "utility_pole",
+      "name": "Concrete utility pole with cross-arms, insulators and catenary overhead cables (NE footpath, east)",
+      "latitude": 23.068655,
+      "longitude": 70.145373,
+      "local_x_cm": 6318,
+      "local_y_cm": 1857,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 0.38,
+      "depth_m": 0.38,
+      "height_m": 7.35,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates. Overhead cables explicitly mentioned in the brief.",
+      "game": {
+        "x": 2296,
+        "z": 1067.7,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_UTILITY_POLE_09",
+      "type": "utility_pole",
+      "name": "Concrete utility pole with cross-arms, insulators and catenary overhead cables (SE footpath)",
+      "latitude": 23.068278,
+      "longitude": 70.145157,
+      "local_x_cm": 4106,
+      "local_y_cm": -2312,
+      "local_z_cm": 0,
+      "rotation_z": 0,
+      "width_m": 0.38,
+      "depth_m": 0.38,
+      "height_m": 7.35,
+      "confidence": "estimated",
+      "source": "Supplied Street View text description (pano 8fxkb1BBB_N3rlFLG85LSw, heading 58.64 deg, pitch 5.82 deg, June 2023) — positions/dimensions are design estimates. Overhead cables explicitly mentioned in the brief.",
+      "game": {
+        "x": 2266.5,
+        "z": 1123.3,
+        "units_per_m": 1.33333
+      }
+    },
+    {
+      "id": "CHAWLA_REF_OSM_BUILDING_1226065905",
+      "type": "reference_building",
+      "name": "OSM building way 1226065905 (13.0 x 45.2 m)",
+      "latitude": 23.069093,
+      "longitude": 70.14629,
+      "local_x_cm": 15710,
+      "local_y_cm": 6700,
+      "local_z_cm": 0,
+      "width_m": 13,
+      "depth_m": 45.2,
+      "height_m": null,
+      "rotation_z": null,
+      "model": null,
+      "in_game": false,
+      "game_reference": {
+        "x": 2421.2,
+        "z": 1003.1
+      },
+      "confidence": "osm",
+      "source": "OSM way 1226065905 (mapped 2023-11-23). Falls on the existing Banking Circle block (tx 149-154, ty 61-65); not duplicated in-game."
+    },
+    {
+      "id": "CHAWLA_REF_OSM_SHOP_10253757760",
+      "type": "reference_poi",
+      "name": "Seema Electronics (Shop D-18, Chawla Chowk)",
+      "latitude": 23.06834,
+      "longitude": 70.143432,
+      "local_x_cm": -13560,
+      "local_y_cm": -1620,
+      "local_z_cm": 0,
+      "width_m": null,
+      "depth_m": null,
+      "height_m": null,
+      "rotation_z": null,
+      "model": null,
+      "in_game": false,
+      "game_reference": {
+        "x": 2031,
+        "z": 1114.1
+      },
+      "confidence": "osm",
+      "source": "OSM node 10253757760 — shop=electronics; addr:housenumber=Shop no. d-18; addr:street=Chawla Chowk; addr:city=Gandhidham; addr:postcode=370201. Name reused for CHAWLA_B002 bay 0."
+    }
+  ],
+  "colliders_2d": [
+    {
+      "id": "CHAWLA_B001",
+      "name": "Chawla B001 (supplied record)",
+      "tx": 140.75,
+      "ty": 70.4375,
+      "tw": 1.5,
+      "th": 1,
+      "game": {
+        "x0": 2252,
+        "z0": 1127,
+        "x1": 2276,
+        "z1": 1143
+      }
+    },
+    {
+      "id": "CHAWLA_B002",
+      "name": "Chawla B002",
+      "tx": 133.5625,
+      "ty": 64.875,
+      "tw": 1.375,
+      "th": 1.6875,
+      "game": {
+        "x0": 2137,
+        "z0": 1038,
+        "x1": 2159,
+        "z1": 1065
+      }
+    },
+    {
+      "id": "CHAWLA_B003",
+      "name": "Chawla B003",
+      "tx": 134.9375,
+      "ty": 64.75,
+      "tw": 1.8125,
+      "th": 1.8125,
+      "game": {
+        "x0": 2159,
+        "z0": 1036,
+        "x1": 2188,
+        "z1": 1065
+      }
+    },
+    {
+      "id": "CHAWLA_B004",
+      "name": "Chawla B004",
+      "tx": 136.75,
+      "ty": 64.625,
+      "tw": 1.875,
+      "th": 1.9375,
+      "game": {
+        "x0": 2188,
+        "z0": 1034,
+        "x1": 2218,
+        "z1": 1065
+      }
+    },
+    {
+      "id": "CHAWLA_B005",
+      "name": "Chawla B005",
+      "tx": 132,
+      "ty": 70.4375,
+      "tw": 3,
+      "th": 2.3125,
+      "game": {
+        "x0": 2112,
+        "z0": 1127,
+        "x1": 2160,
+        "z1": 1164
+      }
+    },
+    {
+      "id": "CHAWLA_B006",
+      "name": "Chawla B006",
+      "tx": 135,
+      "ty": 70.4375,
+      "tw": 1.8125,
+      "th": 2.1875,
+      "game": {
+        "x0": 2160,
+        "z0": 1127,
+        "x1": 2189,
+        "z1": 1162
+      }
+    },
+    {
+      "id": "CHAWLA_B007",
+      "name": "Chawla B007",
+      "tx": 136.8125,
+      "ty": 70.4375,
+      "tw": 1.8125,
+      "th": 2,
+      "game": {
+        "x0": 2189,
+        "z0": 1127,
+        "x1": 2218,
+        "z1": 1159
+      }
+    },
+    {
+      "id": "CHAWLA_B009",
+      "name": "Chawla B009",
+      "tx": 142.375,
+      "ty": 70.4375,
+      "tw": 1.625,
+      "th": 2.125,
+      "game": {
+        "x0": 2278,
+        "z0": 1127,
+        "x1": 2304,
+        "z1": 1161
+      }
+    },
+    {
+      "id": "CHAWLA_B010",
+      "name": "Chawla B010",
+      "tx": 132,
+      "ty": 64.75,
+      "tw": 0.6875,
+      "th": 1.625,
+      "game": {
+        "x0": 2112,
+        "z0": 1036,
+        "x1": 2123,
+        "z1": 1062
+      }
+    },
+    {
+      "id": "CHAWLA_ARCH_PILLAR_N",
+      "name": "Chawla Chowk Municipal Arch — Pillar",
+      "tx": 138.3875,
+      "ty": 66.725,
+      "tw": 0.225,
+      "th": 0.2375,
+      "game": {
+        "x0": 2214.2,
+        "z0": 1067.6,
+        "x1": 2217.8,
+        "z1": 1071.4
+      }
+    },
+    {
+      "id": "CHAWLA_ARCH_PILLAR_S",
+      "name": "Chawla Chowk Municipal Arch — Pillar",
+      "tx": 138.3875,
+      "ty": 70.0375,
+      "tw": 0.225,
+      "th": 0.2375,
+      "game": {
+        "x0": 2214.2,
+        "z0": 1120.6,
+        "x1": 2217.8,
+        "z1": 1124.4
+      }
+    },
+    {
+      "id": "CHAWLA_ISLAND_CORE",
+      "name": "Chawla Chowk Roundabout Island",
+      "tx": 138.625,
+      "ty": 68.1875,
+      "tw": 1.75,
+      "th": 0.625,
+      "game": {
+        "x0": 2218,
+        "z0": 1091,
+        "x1": 2246,
+        "z1": 1101
+      }
+    },
+    {
+      "id": "CHAWLA_ISLAND_MID_N",
+      "name": "Chawla Chowk Roundabout Island",
+      "tx": 138.8,
+      "ty": 68,
+      "tw": 1.4,
+      "th": 0.1875,
+      "game": {
+        "x0": 2220.8,
+        "z0": 1088,
+        "x1": 2243.2,
+        "z1": 1091
+      }
+    },
+    {
+      "id": "CHAWLA_ISLAND_MID_S",
+      "name": "Chawla Chowk Roundabout Island",
+      "tx": 138.8,
+      "ty": 68.8125,
+      "tw": 1.4,
+      "th": 0.1875,
+      "game": {
+        "x0": 2220.8,
+        "z0": 1101,
+        "x1": 2243.2,
+        "z1": 1104
+      }
+    },
+    {
+      "id": "CHAWLA_ISLAND_TIP_N",
+      "name": "Chawla Chowk Roundabout Island",
+      "tx": 139.1,
+      "ty": 67.8625,
+      "tw": 0.8,
+      "th": 0.1375,
+      "game": {
+        "x0": 2225.6,
+        "z0": 1085.8,
+        "x1": 2238.4,
+        "z1": 1088
+      }
+    },
+    {
+      "id": "CHAWLA_ISLAND_TIP_S",
+      "name": "Chawla Chowk Roundabout Island",
+      "tx": 139.1,
+      "ty": 69,
+      "tw": 0.8,
+      "th": 0.1375,
+      "game": {
+        "x0": 2225.6,
+        "z0": 1104,
+        "x1": 2238.4,
+        "z1": 1106.2
+      }
+    },
+    {
+      "id": "CHAWLA_RAMP_GATE_N",
+      "name": "NH-141 Flyover — North Ramp",
+      "tx": 138.6875,
+      "ty": 64.0313,
+      "tw": 1.5625,
+      "th": 1.0938,
+      "game": {
+        "x0": 2219,
+        "z0": 1024.5,
+        "x1": 2244,
+        "z1": 1042
+      }
+    },
+    {
+      "id": "CHAWLA_RAMP_GATE_S",
+      "name": "NH-141 Flyover — South Ramp",
+      "tx": 138.75,
+      "ty": 71.75,
+      "tw": 1.6875,
+      "th": 1.5,
+      "game": {
+        "x0": 2220,
+        "z0": 1148,
+        "x1": 2247,
+        "z1": 1172
+      }
+    }
+  ],
+  "materials": {
+    "procedural_canvas_textures": [
+      "asphalt (512x256, worn aggregate/cracks/patches)",
+      "paverRedGrey (256x256, red/grey brick paving)",
+      "paverFoot (256x256, grey concrete pavers)",
+      "stoneAshlar (256x256, dark-grey arch stone courses)",
+      "concrete (256x256, formwork/weathering)",
+      "earth",
+      "hazard (yellow/black chevrons)",
+      "garden (island planting/marigold)",
+      "engraved name stone (640x320)",
+      "arch welcome board (1024x288, Gujarati/English)",
+      "municipal plaque (640x192, ગાંધીધામ નગરપાલિકા / GANDHIDHAM MUNICIPALITY)",
+      "clock face (256x256, numerals + CHAWLA CHOWK)",
+      "per-shop signboards (640x128, Gujarati + English)",
+      "per-shop interior/shutter fronts (256x256)",
+      "window variants (128x160: dark/lit/grille/curtain/shutterWin)",
+      "per-building plaster variants (256x256, streaks/damp/cracks)",
+      "road lettering (512x128, CHAWLA CHOWK / ચાવલા ચોક, worn)",
+      "vertical signs (128x448)",
+      "street-name boards (512x240)",
+      "municipal lamp banner (160x470)",
+      "NH-141 green route boards (640x128)",
+      "transformer DANGER board (128x160)"
+    ],
+    "shared_materials": [
+      "asphaltDeck",
+      "kerb",
+      "concrete",
+      "concreteDark",
+      "steelDark",
+      "darkMetal",
+      "steel",
+      "stone (arch)",
+      "stoneSolid",
+      "gold",
+      "lampWarm",
+      "flagWhite/flagGreen/saffron",
+      "leaf/leafLight/leafDark",
+      "soil",
+      "awningBlue/Red/Green/Yellow",
+      "roofDark",
+      "tankBlack"
+    ],
+    "caching": "All textures and materials are created once inside makeKit() and reused by key; unit-box geometry is shared by every box() mesh."
+  },
+  "lod": {
+    "strategy": "Per-building detail group (rooftop tank, stair head, hoarding, drums, AC units) hidden beyond 150 game units (112.5 m) horizontal distance from the camera to the chowk centre; all road-marking meshes (one group) hidden beyond 170 units (127.5 m). Groundworks, buildings, arch, flyover, island and large props always remain visible. Static geometry shares cached materials and a single unit-box geometry.",
+    "detail_distance_units": 150,
+    "marking_distance_units": 170
+  },
+  "physics_notes": "2D physics is height-less tile AABB collision (vehicle radius 16 = 5.33 units; on foot radius 10 = 3.33 units). The roundabout island uses 5 stepped AABBs so vehicles clear the visual kerb; flyover ramp gates block the under-deck approach at the ramp foot; the elevated decks themselves carry no traffic collision.",
+  "uncertainties": [
+    "Individual building footprints, heights, storeys and facade details on Chawla Chowk are NOT present in OpenStreetMap; CHAWLA_B002-B010 are procedurally reconstructed estimates inspired by the supplied Street View description, not surveyed measurements.",
+    "Shop names are fictional Gujarati/English signage except 'Seema Electronics', which is a real OSM-mapped shop (OSM node 10253757760, Shop D-18, Chawla Chowk) reused as signage on CHAWLA_B002.",
+    "The arch position (about 3.2 m east of the panorama point), span (~40 m), clear span (~37 m) and apex (~19 m) are estimates; the actual arch could not be measured because the reference screenshot could not be viewed by this toolchain.",
+    "CHAWLA_B001's supplied WGS84 point (23.068500, 70.144800) projects to game (2217.81, 1090.55), inside the roundabout footprint; the building is placed on the nearest buildable corner lot (SE) 48.1 m away (34.6 m east, 33.4 m south) and the offset is recorded in placement_offset_m. No surveyed coordinate for the actual building was available.",
+    "NH-141 is mapped in OSM as an elevated bridge (bridge=yes, layer=1) continuing roughly 750 m through this area; in-game the flyover spans only the chowk with short approach ramps because the playable zone is about 150 m across. Whether the real flyover is visible from the Chawla Chowk panorama at this date could not be confirmed visually.",
+    "The 0.75 m per game unit scale and the local ENU anchor are assumptions chosen for consistency with the game's existing world; outside this 150 m zone the surrounding map is schematic and not to scale.",
+    "OpenStreetMap building way 1226065905 (13.0 x 45.2 m) and residential side streets 892989303 / 893000295 come from community mapping (not a survey); the building overlaps the pre-existing Banking Circle block and is reference-only, not duplicated in-game.",
+    "Building uses (cloth house, chemist, electronics, etc.) are illustrative; only the junction location, roundabout, flyover alignment, side streets, one shop name and one reference building are sourced from real data.",
+    "The Unreal Engine import script (tools/unreal/import_chawla_chowk.py) was not executed because no Unreal project/editor exists on this machine and no .glb/.fbx files were exported."
+  ]
+}
