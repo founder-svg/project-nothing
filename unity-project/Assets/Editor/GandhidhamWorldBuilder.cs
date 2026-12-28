@@ -37,7 +37,7 @@ public class WorldDataJson
 public static class GandhidhamWorldBuilder
 {
     private const float TILE_SCALE = 12f; // 240x135 => 2880 x 1620m Unity world
-    private const string BUILD_VERSION = "v6_island_map_terrain";
+    private const string BUILD_VERSION = "v6_island_map_terrain_v2";
 
     static GandhidhamWorldBuilder()
     {
@@ -353,7 +353,7 @@ public static class GandhidhamWorldBuilder
             AddRooftopDetails(go.transform, w, h, d, matConcrete, matTankBlack, matTankBlue);
         }
 
-        // 5. Real Unity Terrain (Erosion-modulated Kutch fields, flat urban/road corridors)
+        // 5. Real Unity Terrain (designed island_map.jpg applied as a TerrainLayer)
         BuildKutchTerrain(world);
 
         // 6. THE ELYSIAN Landmark (Sector 8, Plot 115 — 23.06583749 N, 70.13266904 E)
@@ -407,7 +407,6 @@ public static class GandhidhamWorldBuilder
             heightmapResolution = res,
             size = new Vector3(w, 28f, d)
         };
-        float[,] heights = new float[res, res];
         // Use the designed island_map.jpg (applied below as a TerrainLayer) as the
         // sole terrain source. Synthetic Perlin height generation is removed so the
         // Unity scene matches the designed map instead of a procedurally generated island.
