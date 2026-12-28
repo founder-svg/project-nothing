@@ -36,9 +36,11 @@ namespace GandhidhamMetro
         private string _search = "";
         private Vector2 _scroll;
         private CityLocationRecord _waypoint;
+        private Texture2D _mapTex;
 
         private void Start()
         {
+            _mapTex = Resources.Load<Texture2D>("island_map");
             string path = Path.Combine(Application.dataPath, "Data/gandhidham_city_db.json");
             if (File.Exists(path))
             {
@@ -110,6 +112,27 @@ namespace GandhidhamMetro
                 y += 30;
             }
             GUI.EndScrollView();
+
+            if (_mapTex != null)
+            {
+                Rect mapRect = new Rect(416, 108, 640, 360);
+                GUI.Box(new Rect(410, 102, 652, 392), "Gandhidham Island Map");
+                GUI.DrawTexture(mapRect, _mapTex, ScaleMode.StretchToFill);
+
+                float px = Mathf.Clamp01((target.position.x + 1440f) / 2880f);
+                float pz = Mathf.Clamp01(1f - (target.position.z + 810f) / 1620f);
+                GUI.color = Color.cyan;
+                GUI.Box(new Rect(mapRect.x + px * mapRect.width - 5f, mapRect.y + pz * mapRect.height - 5f, 10f, 10f), "");
+                if (_waypoint != null)
+                {
+                    Vector3 wp = GeoProjection.LatLonToUnity(_waypoint.lat, _waypoint.lon, 0f) - new Vector3(1440f, 0f, 810f);
+                    float wx = Mathf.Clamp01((wp.x + 1440f) / 2880f);
+                    float wz = Mathf.Clamp01(1f - (wp.z + 810f) / 1620f);
+                    GUI.color = Color.yellow;
+                    GUI.Box(new Rect(mapRect.x + wx * mapRect.width - 5f, mapRect.y + wz * mapRect.height - 5f, 10f, 10f), "");
+                }
+                GUI.color = Color.white;
+            }
         }
     }
 }

@@ -37,7 +37,7 @@ public class WorldDataJson
 public static class GandhidhamWorldBuilder
 {
     private const float TILE_SCALE = 12f; // 240x135 => 2880 x 1620m Unity world
-    private const string BUILD_VERSION = "v5_realworld_reconstruction";
+    private const string BUILD_VERSION = "v6_island_map_terrain";
 
     static GandhidhamWorldBuilder()
     {
@@ -429,6 +429,29 @@ public static class GandhidhamWorldBuilder
             }
         }
         td.SetHeights(0, 0, heights);
+
+        // Apply designed island_map.jpg across the entire 2880m x 1620m Unity Terrain
+        string mapAssetPath = "Assets/Maps/island_map.jpg";
+        var ti = AssetImporter.GetAtPath(mapAssetPath) as TextureImporter;
+        if (ti != null)
+        {
+            ti.maxTextureSize = 4096;
+            ti.wrapMode = TextureWrapMode.Clamp;
+            ti.SaveAndReimport();
+        }
+        var mapTex = AssetDatabase.LoadAssetAtPath<Texture2D>(mapAssetPath);
+        if (mapTex != null)
+        {
+            string layerPath = "Assets/Maps/GandhidhamMapLayer.terrainlayer";
+            var layer = AssetDatabase.LoadAssetAtPath<TerrainLayer>(layerPath) ?? new TerrainLayer();
+            layer.diffuseTexture = mapTex;
+            layer.tileSize = new Vector2(w, d);
+            layer.tileOffset = Vector2.zero;
+            if (string.IsNullOrEmpty(AssetDatabase.GetAssetPath(layer)))
+                AssetDatabase.CreateAsset(layer, layerPath);
+            td.terrainLayers = new[] { layer };
+        }
+
         AssetDatabase.CreateAsset(td, "Assets/Maps/GandhidhamTerrain.asset");
         var tGo = Terrain.CreateTerrainGameObject(td);
         tGo.name = "Gandhidham_Kutch_Terrain";
