@@ -488,7 +488,13 @@ window.GAME_3D_MODELS = (function () {
           addMesh(g, new THREE.CylinderGeometry(5.2, 5.2, h * 0.72, 20), tankMat, rx * 14, h * 0.36, rz * 14);
         }
       }
-    } else if (b.style === "ship") {
+        } else if (b.style === "glb_elysian" || b.style === "glb_swaminarayan") {
+      // GLB landmark placeholder footprint only (actual model is loaded in main.js).
+      const plinth = addMesh(g, new THREE.BoxGeometry(w * 0.92, 0.5, d * 0.92), mat(0xd7d1c7, { map: PBR.sandstone.map, bumpMap: PBR.sandstone.bumpMap, roughness: 0.8 }), 0, 0.25, 0);
+      plinth.receiveShadow = true;
+      const plaque = addMesh(g, new THREE.BoxGeometry(Math.min(w * 0.55, 10), 0.9, 0.35), mat(0x374151, { roughness: 0.55, metalness: 0.25 }), 0, 0.95, -d * 0.45);
+      plaque.castShadow = true;
+} else if (b.style === "ship") {
       const hullShape = new THREE.Shape();
       hullShape.moveTo(-w * 0.48, -d * 0.36);
       hullShape.lineTo(w * 0.34, -d * 0.36);
