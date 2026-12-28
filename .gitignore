@@ -1,0 +1,21 @@
+# Local assistant & secrets
+.aisha/
+.env
+*.token
+*.pat
+
+# Unity generated folders
+unity-project/Library/
+unity-project/Temp/
+unity-project/Obj/
+unity-project/Build/
+unity-project/Builds/
+unity-project/Logs/
+unity-project/UserSettings/
+unity-project/*.csproj
+unity-project/*.sln
+unity-project/*.user
+
+# OS files
+.DS_Store
+Thumbs.db

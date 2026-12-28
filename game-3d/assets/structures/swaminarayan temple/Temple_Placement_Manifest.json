@@ -1,0 +1,47 @@
+{
+  "project": "Swaminarayan_Nutan_Mandir_Anjar",
+  "asset_status": "procedural_visual_prototype_not_survey_accurate",
+  "reference": "Official Swaminarayan Dharmasandesh March 2024, page 24; inauguration 9-15 April 2024",
+  "address": "Savasar Naka, near Shree Swaminarayan Circle, Koteshwar Nagar, Anjar, Gujarat 370110, India",
+  "georeference": {
+    "latitude": null,
+    "longitude": null,
+    "note": "Exact temple entrance coordinates must be surveyed or obtained from a verified map pin. Do not substitute the city-centre coordinate."
+  },
+  "local_origin": {
+    "description": "Model centre at ground level; front entrance faces negative Y",
+    "units": "metres",
+    "ue5_import_scale": "Import at 100x for Unreal centimetres if exporter preserves metre units"
+  },
+  "approx_dimensions_m": {
+    "width": 28,
+    "depth": 22,
+    "height": 20
+  },
+  "components": [
+    "site plinth",
+    "main sanctum",
+    "upper mandapa",
+    "central stepped shikhara",
+    "two side shikharas",
+    "front columns and arches",
+    "grand staircase",
+    "side wings",
+    "facade windows and reliefs",
+    "forecourt planters"
+  ],
+  "limitations": [
+    "Built from a single frontal publication photograph description, not complete multi-view survey",
+    "Side/rear geometry and interior are approximations",
+    "Dimensions are provisional design estimates",
+    "Not a photogrammetric or CAD-accurate replica",
+    "No interior murti or sacred iconography has been modelled"
+  ],
+  "placement": {
+    "latitude": null,
+    "longitude": null,
+    "rotation_z_degrees": 0,
+    "scale": 1.0,
+    "coordinate_confidence": "unavailable"
+  }
+}

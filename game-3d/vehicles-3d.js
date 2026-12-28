@@ -300,7 +300,38 @@ window.GAME_3D_VEHICLES = (function () {
       for (const [wx, wz] of [[ax, 0.95], [ax, -0.95], [-ax, 0.95], [-ax, -0.95]]) {
         wheels.push(addWheel(root, wx, isBox ? 0.48 : 0.38, wz, isBox ? 0.48 : 0.38, 0.3));
       }
-    } else {
+    } else if (type === "sedan" || type === "hatchback") {
+      // White compact sedan / hatchback (common Indian family cars)
+      const isSedan = type === "sedan";
+      const col = colorOverride || (isSedan ? 0xffffff : 0xf1f5f9);
+      const bodyM = paintMat(col, isSedan ? 0.32 : 0.72, 0.2);
+      addContactShadow(root, isSedan ? 4.0 : 4.2, isSedan ? 2.0 : 2.2);
+      const shape = new THREE.Shape();
+      shape.moveTo(-2.0, 0.3);
+      shape.lineTo(2.0, 0.3);
+      shape.lineTo(isSedan ? 2.1 : 2.2, isSedan ? 0.8 : 0.85);
+      shape.lineTo(isSedan ? 1.05 : 1.15, isSedan ? 1.55 : 1.7);
+      shape.lineTo(-1.05, isSedan ? 1.55 : 1.7);
+      if (isSedan) {
+        shape.lineTo(-1.55, 1.08);
+        shape.lineTo(-2.15, 1.02);
+      }
+      shape.closePath();
+      const geo = new THREE.ExtrudeGeometry(shape, { depth: isSedan ? 1.84 : 1.84, bevelEnabled: true, bevelThickness: isSedan ? 0.12 : 0.12, bevelSize: isSedan ? 0.08 : 0.08, bevelSegments: isSedan ? 2 : 2 });
+      geo.translate(0, 0, -0.92);
+      const mesh = new THREE.Mesh(geo, bodyM);
+      mesh.castShadow = true;
+      body.add(mesh);
+      addBox(body, 0.12, 0.22, 0.42, 2.2, 0.78, -0.65, GLASS_MAT, false);
+      addBox(body, 0.12, 0.22, 0.42, 2.2, 0.78, 0.65, GLASS_MAT, false);
+      addBox(body, 0.12, 0.24, 0.45, -2.14, 0.92, -0.64, TAIL_MAT, false);
+      addBox(body, 0.12, 0.24, 0.45, -2.14, 0.92, 0.64, TAIL_MAT, false);
+      addPlate(body, 2.25, 0.52, 0, Math.PI / 2, plateIdx);
+      addPlate(body, -2.18, 0.58, 0, -Math.PI / 2, plateIdx);
+      for (const [wx, wz] of [[1.32, 0.96], [1.32, -0.96], [-1.32, 0.96], [-1.32, -0.96]]) {
+        wheels.push(addWheel(root, wx, 0.4, wz, 0.4, 0.28));
+      }
+  } else {
       // Heavy Kandla Port / NH-41 Container Trailer Truck
       addContactShadow(root, 8.6, 2.6);
       const cabM = paintMat(colorOverride || 0xdc2626, 0.45, 0.28);

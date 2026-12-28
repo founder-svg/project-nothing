@@ -120,6 +120,14 @@ window.GAME_WORLD = (function () {
   fillRect(111, 63, 7, 10, 1);   // Gandhi Samadhi Garden (Adipur-Gandhidham border)
   fillRect(82, 60, 8, 8, 1);     // Maitri Ground (Adipur)
   fillRect(50, 85, 26, 22, 1);   // Shinay greenery around lake
+  // Re-carve Shinay Lake water inside the lakeside park greenery
+  for (let r = 89; r <= 105; r++) {
+    for (let c = 54; c <= 70; c++) {
+      const dx = (c - 62) / 8;
+      const dy = (r - 97) / 7;
+      if (dx * dx + dy * dy <= 1.0 + Math.sin(c * 0.6) * 0.16) tiles[r][c] = 2;
+    }
+  }
   // Neem tree corridor along Tagore Road (Gandhidham commercial zone)
   for (let r = 60; r <= 78; r++) {
     for (let c = 72; c <= 88; c++) {
@@ -130,14 +138,6 @@ window.GAME_WORLD = (function () {
   for (let r = 62; r <= 70; r++) {
     for (let c = 110; c <= 120; c++) {
       tiles[r][c] = 1;
-    }
-  }
-  // Lakeside park at Shinay Dam
-  for (let r = 89; r <= 105; r++) {
-    for (let c = 54; c <= 70; c++) {
-      const dx = (c - 62) / 8;
-      const dy = (r - 97) / 7;
-      if (dx * dx + dy * dy <= 1.0 + Math.sin(c * 0.6) * 0.16) tiles[r][c] = 1;
     }
   }
   fillRect(166, 78, 12, 6, 1);  // Gopalpuri Port Green Belt
@@ -160,8 +160,8 @@ window.GAME_WORLD = (function () {
     [45, 38], [68, 42], [90, 42], [108, 28], [136, 17],
     [168, 16], [186, 26], [185, 50], [178, 68], [164, 88], [148, 102]
   ];
-  // Anjar -> Adipur -> Shinay -> Coastal Road
-  const anjarAdipurRoad = [[45, 38], [58, 52], [72, 68], [68, 86], [58, 104], [42, 112]];
+  // Anjar -> Adipur -> Shinay (skirting east shore of Shinay Lake) -> Coastal Road
+  const anjarAdipurRoad = [[45, 38], [58, 52], [72, 68], [73, 84], [73, 98], [67, 109], [42, 112]];
   drawPolyline(tagoreRoad, 5, 3);
   drawPolyline(osloCircle, 5, 4, [8, 8]); // Oslo Circle roundabout with dashed pattern
   drawPolyline(nh41Highway, 5, 3);
@@ -224,22 +224,12 @@ window.GAME_WORLD = (function () {
     // --- GANDHIDHAM ---
     {
       id: "oslo_cinema", name: "Oslo Cinema & Circle", district: "Gandhidham",
-      tx: 140, ty: 61, tw: 5, th: 3, height: 24, style: "cinema",
+      tx: 161, ty: 61, tw: 5, th: 3, height: 24, style: "cinema",
       roofColor: "#f1f5f9", wallColor: "#e2e8f0", accent: "#ff4fd8",
-      info: "Historic Gandhidham theater with art-deco vertical-ribbed facade, projecting canopy, rooftop OSLO illuminated letters, round Oslo Circle roundabout with neem trees & monument. Permanently closed per municipal order 2024."
+      info: "Historic Gandhidham theater beside Oslo Circle & Oslo Overbridge."
     },
-    {
-      id: "chawla_chowk_arch", name: "Chawla Chowk & Clock Archway", district: "Gandhidham",
-      tx: 142, ty: 71, tw: 5, th: 2, height: 20, style: "clock_arch", passable: true,
-      roofColor: "#cbd5e1", wallColor: "#f8fafc", accent: "#38bdf8",
-      info: "Iconic Main Market parabolic steel archway with central clock."
-    },
-    {
-      id: "market_clock_arch", name: "Main Market Clock Arch", district: "Gandhidham",
-      tx: 144, ty: 70, tw: 4, th: 2, height: 19, style: "clock_arch", passable: true,
-      roofColor: "#cbd5e1", wallColor: "#f8fafc", accent: "#38bdf8",
-      info: "Parabolic steel arch over Tagore Road with illuminated clock, matching Chawla Chowk."
-    },
+    // (The former generic chawla_chowk_arch / market_clock_arch placeholders were removed; the detailed
+    //  Chawla Chowk reconstruction, including its municipal clock arch, now lives in chawla-chowk.js.)
     {
       id: "banking_circle", name: "Banking Circle Plaza", district: "Gandhidham",
       tx: 149, ty: 61, tw: 5, th: 4, height: 24, style: "indian_market",
@@ -265,8 +255,8 @@ window.GAME_WORLD = (function () {
       info: "Multi-specialty hospital with rooftop helipad."
     },
     {
-      id: "swaminarayan_temple", name: "Swaminarayan Temple", district: "Gandhidham",
-      tx: 120, ty: 54, tw: 5, th: 4, height: 22, style: "temple",
+      id: "swaminarayan_temple", name: "Swaminarayan Temple (Gandhidham)", district: "Gandhidham",
+      tx: 120, ty: 54, tw: 5, th: 4, height: 22, style: "glb_swaminarayan",
       roofColor: "#fef3c7", wallColor: "#e7d3b0", accent: "#b45309",
       info: "Elevated sandstone plinth, pillared mandapa porch, carved multi-tiered shikhara spires & golden kalash finials. Warm carved Kutch sandstone, terracotta-amber spires, gold accent. Temple entrance toran & stone steps."
     },
@@ -363,6 +353,12 @@ window.GAME_WORLD = (function () {
       tx: 43, ty: 34, tw: 4, th: 4, height: 22, style: "temple",
       roofColor: "#fef3c7", wallColor: "#e7d3b0", accent: "#d97706",
       info: "Historic composite Hindu-Sufi shrine with carved sandstone walls, courtyard, and domed/spired sanctum. Aged sandstone, ochre/amber. Shrine courtyard & ceremonial flags."
+    },
+    {
+      id: "swaminarayan_anjar", name: "Shree Swaminarayan Nutan Mandir (Anjar)", district: "Anjar",
+      tx: 32, ty: 46, tw: 6, th: 5, height: 24, style: "glb_swaminarayan",
+      roofColor: "#fef3c7", wallColor: "#e7d3b0", accent: "#f59e0b",
+      info: "Savasar Naka, near Shree Swaminarayan Circle, Koteshwar Nagar, Anjar, Gujarat 370110 (23.1095° N, 70.0179° E) — Custom 377-mesh GLB model."
     },
     {
       id: "macmurdo_bungalow", name: "MacMurdo's Bungalow", district: "Anjar",
@@ -510,12 +506,12 @@ window.GAME_WORLD = (function () {
     const c = wx / TILE_SIZE;
     const r = wy / TILE_SIZE;
     if (c < 66 && r < 58) return "Anjar";
-    if (c >= 66 && c < 92 && r < 46) return "GIDC";
+    if (c >= 66 && c < 104 && r < 46) return "GIDC";
+    if (c >= 104 && c < 188 && r < 42) return "Kandla Airport";
+    if (c >= 142 && r >= 86) return "Kandla Port";
     if (c >= 66 && c < 113 && r >= 46 && r < 92) return "Adipur";
-    if (c >= 113 && c < 182 && r >= 42 && r < 88) return "Gandhidham";
-    if (c < 96 && r >= 86) return "Shinay";
-    if (c >= 104 && c < 186 && r < 42) return "Kandla Airport";
-    if (c >= 142 && r >= 84) return "Kandla Port";
+    if (c >= 113 && c < 186 && r >= 42 && r < 86) return "Gandhidham";
+    if (c < 113 && r >= 86) return "Shinay";
     return "East Kutch Island Coast";
   }
 

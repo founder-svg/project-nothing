@@ -370,8 +370,13 @@ window.GAME_3D_MODELS = (function () {
     } else if (b.style === "indian_apartments" || b.style === "residential") {
       const crPBR = PBR.indianCream;
       addMesh(g, new THREE.BoxGeometry(w, h, d), mat(b.wallColor, { map: crPBR.map, bumpMap: crPBR.bumpMap, roughnessMap: crPBR.roughnessMap, roughness: 0.8 }), 0, h / 2, 0);
+      const railM = mat(0x1f2937, { metalness: 0.6, roughness: 0.45 });
+      const acM = mat(0xe2e8f0, { roughness: 0.5 });
       for (let fy = 4.5; fy < h - 1; fy += 4.2) {
-        addMesh(g, new THREE.BoxGeometry(w + 1.2, 0.35, d + 1.2), mat(0xcfc5b4), 0, fy, 0);
+        addMesh(g, new THREE.BoxGeometry(w + 1.3, 0.35, d + 1.3), mat(0xc7bdb0), 0, fy, 0);
+        // Balcony railing + AC unit on upper floors
+        addMesh(g, new THREE.BoxGeometry(w * 0.72, 0.12, 0.12), railM, 0, fy + 0.95, d / 2 + 0.55, false);
+        addMesh(g, new THREE.BoxGeometry(1.0, 0.7, 0.5), acM, -w * 0.32, fy + 1.1, d / 2 + 0.25, false);
       }
       addRooftopClutter(g, w, h, d, idx + 1);
     } else if (b.style === "cinema") {
@@ -415,6 +420,13 @@ window.GAME_3D_MODELS = (function () {
       addMesh(g, new THREE.BoxGeometry(w * 0.68, 0.7, 1.6), stoneM, 0, 7.0, -d * 0.3);
       addMesh(g, new THREE.BoxGeometry(5.5, 2.2, 5.5), mat(0xf8fafc, { roughness: 0.25 }), 0, 3.0, 0);
       addMesh(g, new THREE.CylinderGeometry(0.6, 0.8, 1.8, 12), mat(0xf59e0b, { emissive: 0xf59e0b, emissiveIntensity: 0.8 }), 0, 4.9, 0, false);
+    } else if (b.style === "glb_swaminarayan") {
+      // Custom User-Provided Shree Swaminarayan Nutan Mandir (Anjar) GLB — 377 meshes, 45 materials
+      const plinth = addMesh(g, new THREE.BoxGeometry(w, 0.8, d), mat(0xe7d3b0, { map: PBR.sandstone.map, bumpMap: PBR.sandstone.bumpMap, roughness: 0.78 }), 0, 0.4, 0);
+      plinth.name = "swaminarayan_plinth";
+      g.userData.isSwaminarayanGLB = true;
+      g.userData.targetW = w;
+      g.userData.targetD = d;
     } else if (b.style === "temple") {
       const stoneM = mat(0xf5e6cc, { map: PBR.sandstone.map, bumpMap: PBR.sandstone.bumpMap, roughness: 0.75 });
       const shikharaMat = mat(0xc2410c, { map: PBR.sandstone.map, bumpMap: PBR.sandstone.bumpMap, roughness: 0.65 });
@@ -510,6 +522,12 @@ window.GAME_3D_MODELS = (function () {
 
   // --- Organic Foliage & Street Clutter Models ---
   function buildTree3D(kind) {
+    if (window.KUTCH_FLORA) {
+      if (kind === true || kind === "palm") return window.KUTCH_FLORA.buildPalm();
+      if (kind === "banyan") return window.KUTCH_FLORA.buildBanyan();
+      if (kind === "peepal") return window.KUTCH_FLORA.buildPeepal();
+      return window.KUTCH_FLORA.buildNeem();
+    }
     const g = new THREE.Group();
     const isPalm = kind === true || kind === "palm";
     if (isPalm) {
@@ -531,11 +549,16 @@ window.GAME_3D_MODELS = (function () {
       flatCrown.castShadow = true;
       g.add(flatCrown);
     } else {
-      addMesh(g, new THREE.CylinderGeometry(0.42, 0.68, 4.2, 8), mat(0x5c4033, { roughness: 0.9 }), 0, 2.1, 0);
-      const crownMat = mat(0x3b733e, { roughness: 0.82 });
-      addMesh(g, new THREE.IcosahedronGeometry(2.6, 1), crownMat, 0, 5.2, 0);
-      addMesh(g, new THREE.IcosahedronGeometry(1.9, 1), crownMat, 1.3, 4.7, 0.9);
-      addMesh(g, new THREE.IcosahedronGeometry(1.8, 1), crownMat, -1.2, 4.8, -0.8);
+      addMesh(g, new THREE.CylinderGeometry(0.36, 0.86, 4.4, 8), mat(0x523f32, { roughness: 0.94 }), 0, 2.2, 0);
+      const cardMat = mat(0x466d34, { roughness: 0.84, side: THREE.DoubleSide });
+      for (let i = 0; i < 4; i++) {
+        const card = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 4.0), cardMat);
+        card.position.set(0, 5.1, 0);
+        card.rotation.y = (i * Math.PI) / 4;
+        card.rotation.x = (i % 2 === 0 ? 0.16 : -0.16);
+        card.castShadow = true;
+        g.add(card);
+      }
     }
     return g;
   }

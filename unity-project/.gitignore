@@ -1,0 +1,22 @@
+# Unity 6.7 Gandhidham Metro Project - .gitignore
+# Exclude heavy Unity cache folders to keep pushes fast
+
+Library/
+Temp/
+Obj/
+Logs/
+*.db
+*.original
+*.sln
+*.user
+*.suo
+*.unityproj
+
+# Build output data
+[BB]/
+!assets/
+!proj/
+
+# OS specific
+.DS_Store
+Thumbs.db

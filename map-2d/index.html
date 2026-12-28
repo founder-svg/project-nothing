@@ -23,6 +23,7 @@
       overflow: hidden;
       height: 100vh;
       width: 100vw;
+      -webkit-user-select: none;
       user-select: none;
     }
 
@@ -44,6 +45,7 @@
       align-items: center;
       gap: 14px;
       background: var(--panel);
+      -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-left: 4px solid var(--pink);
@@ -57,6 +59,7 @@
       font-size: 14px;
       background: linear-gradient(90deg, var(--pink), var(--cyan));
       -webkit-background-clip: text;
+      background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .brand-sub {
@@ -70,6 +73,7 @@
       display: flex;
       gap: 8px;
       background: var(--panel);
+      -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       padding: 6px;
@@ -97,6 +101,7 @@
       width: 230px;
       z-index: 20;
       background: var(--panel);
+      -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -150,6 +155,7 @@
       width: 280px;
       z-index: 20;
       background: var(--panel);
+      -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-top: 3px solid var(--cyan);
@@ -188,6 +194,7 @@
     .coord-pill {
       pointer-events: auto;
       background: var(--panel);
+      -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       padding: 7px 14px;
@@ -206,6 +213,11 @@
       background: radial-gradient(circle at 75% 80%, #103242 0%, #0b111b 65%);
     }
     #viewport:active { cursor: grabbing; }
+    .dot-safehouse { background: #5ce67e; }
+    .dot-ammu { background: #ff5c7a; }
+    .dot-garage { background: #32e6ff; }
+    .dot-heist { background: #ffb84d; }
+    .dot-race { background: #ff4fd8; }
     svg { width: 100%; height: 100%; display: block; }
 
     .district-label {
@@ -259,11 +271,11 @@
 
     <div class="divider"></div>
     <div class="panel-heading">Legend</div>
-    <div class="legend-row"><span class="dot" style="background:#5ce67e"></span> Safehouse</div>
-    <div class="legend-row"><span class="dot" style="background:#ff5c7a"></span> Ammu-Nation</div>
-    <div class="legend-row"><span class="dot" style="background:#32e6ff"></span> Mod Garage</div>
-    <div class="legend-row"><span class="dot" style="background:#ffb84d"></span> Heist / Raid</div>
-    <div class="legend-row"><span class="dot" style="background:#ff4fd8"></span> Street / Off-Road Race</div>
+    <div class="legend-row"><span class="dot dot-safehouse"></span> Safehouse</div>
+    <div class="legend-row"><span class="dot dot-ammu"></span> Ammu-Nation</div>
+    <div class="legend-row"><span class="dot dot-garage"></span> Mod Garage</div>
+    <div class="legend-row"><span class="dot dot-heist"></span> Heist / Raid</div>
+    <div class="legend-row"><span class="dot dot-race"></span> Street / Off-Road Race</div>
   </div>
 
   <div class="inspector" id="inspector">
