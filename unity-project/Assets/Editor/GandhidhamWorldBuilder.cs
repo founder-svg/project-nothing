@@ -222,6 +222,9 @@ public static class GandhidhamWorldBuilder
         var swaminarayanObj = AssetDatabase.LoadAssetAtPath<GameObject>(
             "Assets/Models/SwaminarayanTemple/Swaminarayan_Nutan_Mandir_Anjar_Prototype.obj"
         );
+        var elysianObj = AssetDatabase.LoadAssetAtPath<GameObject>(
+            "Assets/Models/Structures/the_elysian_building.glb"
+        );
 
         int idx = 0;
         foreach (var b in world.buildings)
@@ -243,6 +246,28 @@ public static class GandhidhamWorldBuilder
                 var inst = (GameObject)PrefabUtility.InstantiatePrefab(swaminarayanObj);
                 inst.transform.SetParent(go.transform, false);
                 inst.transform.localScale = Vector3.one * 1.4f;
+                continue;
+            }
+
+            if (b.style == "glb_elysian")
+            {
+                // THE ELYSIAN is a real landmark asset (GLB). Use it when importer is available; fallback keeps placement visible.
+                MakePart(go.transform, PrimitiveType.Cube, "ElysianPlinth", new Vector3(0f, 0.35f, 0f), new Vector3(w * 1.05f, 0.7f, d * 1.05f), matConcrete);
+                if (elysianObj != null)
+                {
+                    var inst = (GameObject)PrefabUtility.InstantiatePrefab(elysianObj);
+                    inst.transform.SetParent(go.transform, false);
+                    inst.transform.localPosition = new Vector3(0f, 0.7f, 0f);
+                    inst.transform.localRotation = Quaternion.identity;
+                    inst.transform.localScale = Vector3.one * 12f; // GLB units -> approx building scale in this 12m/tile world
+                }
+                else
+                {
+                    // Fallback silhouette if glTF importer/package is unavailable in Unity project.
+                    MakePart(go.transform, PrimitiveType.Cube, "ElysianTowerA", new Vector3(-w * 0.15f, 10f, 0f), new Vector3(w * 0.55f, 20f, d * 0.75f), matTankBlue);
+                    MakePart(go.transform, PrimitiveType.Cube, "ElysianTowerB", new Vector3(w * 0.18f, 7.5f, 0.05f), new Vector3(w * 0.45f, 15f, d * 0.6f), matHospitalBlue);
+                    MakePart(go.transform, PrimitiveType.Cube, "ElysianAccent", new Vector3(0f, 14.5f, d * 0.28f), new Vector3(w * 0.7f, 1.2f, 0.8f), matGold);
+                }
                 continue;
             }
 
