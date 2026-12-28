@@ -386,7 +386,7 @@ public static class GandhidhamWorldBuilder
         if (cam != null)
         {
             cam.transform.position = playerThar.transform.position + new Vector3(-10.5f, 3.2f, 0f);
-            cam.transform.LookAt(playerThar.transform.position + new Vector3(10f, 2.0f, 0f));
+            cam.transform.LookAt(playerThar.transform.position);
             cam.farClipPlane = 4500f;
         }
 
@@ -408,27 +408,12 @@ public static class GandhidhamWorldBuilder
             size = new Vector3(w, 28f, d)
         };
         float[,] heights = new float[res, res];
-        for (int z = 0; z < res; z++)
-        {
-            for (int x = 0; x < res; x++)
-            {
-                float nx = (x / (float)(res - 1)) * 6.5f;
-                float nz = (z / (float)(res - 1)) * 4.2f;
-                // Keep central Gandhidham / Tagore Road / Adipur corridor flat for clean driving
-                float distToTagore = Mathf.Abs((z / (float)(res - 1)) - 0.50f);
-                if (distToTagore < 0.16f)
-                {
-                    heights[z, x] = 0.0f;
-                    continue;
-                }
-                float warpX = Mathf.PerlinNoise(nx + 3.1f, nz + 1.7f) * 1.4f;
-                float warpZ = Mathf.PerlinNoise(nx + 7.4f, nz + 5.2f) * 1.4f;
-                float ridge = 1f - Mathf.Abs(Mathf.PerlinNoise(nx + warpX, nz + warpZ) * 2f - 1f);
-                float blend = Mathf.Clamp01((distToTagore - 0.16f) * 4f);
-                heights[z, x] = (ridge * ridge * 0.22f) * blend;
-            }
-        }
+        // Use the designed island_map.jpg (applied below as a TerrainLayer) as the
+        // sole terrain source. Synthetic Perlin height generation is removed so the
+        // Unity scene matches the designed map instead of a procedurally generated island.
+        float[,] heights = new float[res, res];
         td.SetHeights(0, 0, heights);
+
 
         // Apply designed island_map.jpg across the entire 2880m x 1620m Unity Terrain
         string mapAssetPath = "Assets/Maps/island_map.jpg";
