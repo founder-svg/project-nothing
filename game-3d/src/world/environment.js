@@ -87,7 +87,7 @@ export function formatClock(hour) {
   return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
 }
 
-export function createEnvironmentController({ scene, sunLight, hemiLight, skyUniforms, waterUniforms, matLib, eventBus }) {
+export function createEnvironmentController({ scene, sunLight, hemiLight, skyUniforms, cloudUniforms = null, waterUniforms, matLib, eventBus }) {
   let hour = 17.75; // Starts at iconic GTA 6 sunset
   let hoursPerSec = 0.04; // 1 full 24h cycle ≈ 10 real-time minutes (smooth ambient drift)
   let timePaused = false;
@@ -179,9 +179,22 @@ export function createEnvironmentController({ scene, sunLight, hemiLight, skyUni
     skyUniforms.uHorizon.value.setHex(lerpHex(tod.horizon, w.skyTint, w.skyTint === 0xffffff ? 0 : 0.4));
     skyUniforms.uSunCol.value.setHex(tod.sunCol);
     skyUniforms.uSunDir.value.set(...tod.sunDir).normalize();
+    if (skyUniforms.uTurbidity) skyUniforms.uTurbidity.value = w.dustAmount > 0 ? 1.85 : w.rainAmount > 0 ? 1.45 : 1.0;
+    if (skyUniforms.uNightFactor) skyUniforms.uNightFactor.value = nightFactor;
+
+    if (cloudUniforms) {
+      cloudUniforms.uTime.value += dt;
+      cloudUniforms.uSunDir.value.set(...tod.sunDir).normalize();
+      cloudUniforms.uSunCol.value.setHex(tod.sunCol);
+      cloudUniforms.uSkyCol.value.setHex(lerpHex(tod.horizon, w.skyTint, w.skyTint === 0xffffff ? 0 : 0.4));
+      cloudUniforms.uNightFactor.value = nightFactor;
+      cloudUniforms.uCoverage.value = w.rainAmount > 0 ? 0.68 : w.dustAmount > 0 ? 0.36 : 0.44;
+    }
+
     waterUniforms.uSunDir.value.set(...tod.sunDir).normalize();
     waterUniforms.uSunCol.value.setHex(tod.sunCol);
     waterUniforms.uSkyCol.value.setHex(lerpHex(tod.horizon, w.skyTint, w.skyTint === 0xffffff ? 0 : 0.4));
+    if (waterUniforms.uWaveScale) waterUniforms.uWaveScale.value = w.rainAmount > 0 ? 1.45 : w.dustAmount > 0 ? 1.1 : 0.95;
 
     // Update road wetness & automatic dusk streetlamp emissives
     if (matLib && matLib.MAT) {

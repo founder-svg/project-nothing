@@ -1,6 +1,7 @@
 // Unified meter-scale adapter over window.GAME_WORLD (game-3d/world-data.js).
 // Standardizes all gameplay and rendering coordinates to 1 world unit = 1 meter (TILE_M = 16).
 import { TILE_M } from "../core/config.js";
+import { sampleTerrainField } from "./terrainNoise.js";
 
 export function createWorldAdapter(rawWorld) {
   if (!rawWorld) throw new Error("window.GAME_WORLD is not defined");
@@ -56,10 +57,8 @@ export function createWorldAdapter(rawWorld) {
       ci > 175 && ri > 20 && ri < 66
         ? 4.2 * Math.sin((ci - 175) * 0.08) * Math.sin((ri - 20) * 0.07)
         : 0;
-    const hill =
-      Math.sin(c * 0.12) * Math.cos(r * 0.14) * 1.6 +
-      Math.sin(c * 0.28 + r * 0.24) * 0.65;
-    return 0.58 + Math.max(0, hill + neHill);
+    const field = sampleTerrainField(c, r);
+    return 0.56 + Math.max(0, field.elevation * 0.95 + neHill);
   }
 
   function vertexHeight(vc, vr) {

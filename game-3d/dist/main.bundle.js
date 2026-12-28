@@ -562,8 +562,58 @@ function createMaterialLibrary() {
 
     return {
       map: makeTex(albC, 1, 1, true),
-      bumpMap: makeTex(bmpC, 1, 1, false)
+      bumpMap: makeTex(bmpC, 1, 1, false),
+      normalMap: createNormalFromHeight(bmpC, 2.2, 1, 1),
+      roughnessMap: createRoughnessFromHeight(bmpC, 0.72, 0.95, 1, 1)
     };
+  }
+
+  function createNormalFromHeight(heightCanvas, strength = 2.0, rx = 1, ry = 1) {
+    const w = heightCanvas.width;
+    const h = heightCanvas.height;
+    const src = heightCanvas.getContext("2d").getImageData(0, 0, w, h).data;
+    const [nc, nctx] = makeCanvas(w, h);
+    const out = nctx.createImageData(w, h);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const xm = (x - 1 + w) % w;
+        const xp = (x + 1) % w;
+        const ym = (y - 1 + h) % h;
+        const yp = (y + 1) % h;
+        const hL = src[(y * w + xm) * 4] / 255;
+        const hR = src[(y * w + xp) * 4] / 255;
+        const hU = src[(ym * w + x) * 4] / 255;
+        const hD = src[(yp * w + x) * 4] / 255;
+        const dx = (hL - hR) * strength;
+        const dy = (hU - hD) * strength;
+        const len = Math.hypot(dx, dy, 1.0) || 1;
+        const idx = (y * w + x) * 4;
+        out.data[idx] = Math.round(((dx / len) * 0.5 + 0.5) * 255);
+        out.data[idx + 1] = Math.round(((dy / len) * 0.5 + 0.5) * 255);
+        out.data[idx + 2] = Math.round(((1.0 / len) * 0.5 + 0.5) * 255);
+        out.data[idx + 3] = 255;
+      }
+    }
+    nctx.putImageData(out, 0, 0);
+    return makeTex(nc, rx, ry, false);
+  }
+
+  function createRoughnessFromHeight(heightCanvas, minR = 0.65, maxR = 0.95, rx = 1, ry = 1) {
+    const w = heightCanvas.width;
+    const h = heightCanvas.height;
+    const src = heightCanvas.getContext("2d").getImageData(0, 0, w, h).data;
+    const [rc, rctx] = makeCanvas(w, h);
+    const out = rctx.createImageData(w, h);
+    for (let i = 0; i < w * h; i++) {
+      const t = src[i * 4] / 255;
+      const v = Math.round((minR + (maxR - minR) * (1 - t)) * 255);
+      out.data[i * 4] = v;
+      out.data[i * 4 + 1] = v;
+      out.data[i * 4 + 2] = v;
+      out.data[i * 4 + 3] = 255;
+    }
+    rctx.putImageData(out, 0, 0);
+    return makeTex(rc, rx, ry, false);
   }
 
   function createConcreteTextures() {
@@ -627,10 +677,11 @@ function createMaterialLibrary() {
   const MAT = {
     asphalt: trackMat(new THREE.MeshStandardMaterial({
       map: asphaltTex.map,
-      bumpMap: asphaltTex.bumpMap,
-      bumpScale: 0.14,
-      roughness: 0.86,
-      metalness: 0.05
+      normalMap: asphaltTex.normalMap,
+      normalScale: new THREE.Vector2(0.75, 0.75),
+      roughnessMap: asphaltTex.roughnessMap,
+      roughness: 0.88,
+      metalness: 0.04
     })),
     concrete: trackMat(new THREE.MeshStandardMaterial({
       map: concreteTex.map,
@@ -1076,9 +1127,10 @@ const ATMOSPHERE_PRESETS = [
 ];
 
 const QUALITY_LEVELS = {
-  low: { pixelRatioMax: 1.0, shadows: false, shadowMapSize: 1024, cameraFar: 1400, bloom: false, maxTraffic: 10, maxPeds: 20 },
-  med: { pixelRatioMax: 1.4, shadows: true, shadowMapSize: 1024, cameraFar: 2000, bloom: true, maxTraffic: 18, maxPeds: 38 },
-  high: { pixelRatioMax: 2.0, shadows: true, shadowMapSize: 2048, cameraFar: 2600, bloom: true, maxTraffic: 26, maxPeds: 52 }
+  low: { pixelRatioMax: 1.0, shadows: false, shadowMapSize: 1024, cameraFar: 1400, bloom: false, cloudSteps: 0, motionBlur: false, colorGrading: false, blurSamples: 0, bloomStrength: 0.0, waterWaveScale: 0.45, maxTraffic: 10, maxPeds: 20 },
+  med: { pixelRatioMax: 1.4, shadows: true, shadowMapSize: 1024, cameraFar: 2000, bloom: true, cloudSteps: 6, motionBlur: false, colorGrading: true, blurSamples: 3, bloomStrength: 0.18, waterWaveScale: 0.85, maxTraffic: 18, maxPeds: 38 },
+  high: { pixelRatioMax: 1.8, shadows: true, shadowMapSize: 2048, cameraFar: 2600, bloom: true, cloudSteps: 12, motionBlur: true, colorGrading: true, blurSamples: 5, bloomStrength: 0.24, waterWaveScale: 1.0, maxTraffic: 26, maxPeds: 52 },
+  ultra: { pixelRatioMax: 2.0, shadows: true, shadowMapSize: 4096, cameraFar: 3000, bloom: true, cloudSteps: 20, motionBlur: true, colorGrading: true, blurSamples: 7, bloomStrength: 0.28, waterWaveScale: 1.2, maxTraffic: 30, maxPeds: 60 }
 };
 
 const INITIAL_PLAYER_TILE = { c: 136, r: 68, angle: 0 };
@@ -6072,6 +6124,223 @@ function createPerfOverlay() {
 
 __exp.createPerfOverlay = createPerfOverlay;
   },
+  "./src/world/cloudShader.js": function (__exp, __req) {
+// Volumetric Raymarched Cloud Sky Layer with Quality-Scaled Steps & Wind Drift
+
+function createVolumetricClouds(scene, p0) {
+  const cloudUniforms = {
+    uTime: { value: 0 },
+    uSunDir: { value: new THREE.Vector3(...p0.sunDir).normalize() },
+    uSunCol: { value: new THREE.Color(p0.sunCol) },
+    uSkyCol: { value: new THREE.Color(p0.horizon) },
+    uCoverage: { value: 0.44 },
+    uSteps: { value: 8 },
+    uNightFactor: { value: 0.2 }
+  };
+
+  const cloudMat = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    side: THREE.BackSide,
+    uniforms: cloudUniforms,
+    vertexShader: `
+      varying vec3 vWorldDir;
+      void main() {
+        vec4 wp = modelMatrix * vec4(position, 1.0);
+        vWorldDir = normalize(position);
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      uniform vec3 uSunDir;
+      uniform vec3 uSunCol;
+      uniform vec3 uSkyCol;
+      uniform float uCoverage;
+      uniform float uSteps;
+      uniform float uNightFactor;
+      varying vec3 vWorldDir;
+
+      float hash(vec3 p) {
+        p = fract(p * 0.3183099 + 0.1);
+        p *= 17.0;
+        return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+      }
+
+      float noise(vec3 x) {
+        vec3 i = floor(x);
+        vec3 f = fract(x);
+        f = f * f * (3.0 - 2.0 * f);
+        return mix(
+          mix(mix(hash(i + vec3(0,0,0)), hash(i + vec3(1,0,0)), f.x),
+              mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y),
+          mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x),
+              mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y), f.z);
+      }
+
+      float fbm(vec3 p) {
+        float v = 0.0;
+        float a = 0.5;
+        for (int i = 0; i < 4; i++) {
+          v += a * noise(p);
+          p = p * 2.06 + vec3(13.1, 7.7, 5.3);
+          a *= 0.5;
+        }
+        return v;
+      }
+
+      void main() {
+        vec3 dir = normalize(vWorldDir);
+        if (dir.y < 0.02 || uSteps < 0.5) discard;
+
+        vec3 sunD = normalize(uSunDir);
+        float sunDot = max(dot(dir, sunD), 0.0);
+        float steps = clamp(uSteps, 2.0, 20.0);
+
+        float transmittance = 1.0;
+        vec3 accum = vec3(0.0);
+        float distBase = 160.0 / max(dir.y, 0.08);
+        distBase = min(distBase, 1400.0);
+        float thickness = 95.0 / max(dir.y, 0.12);
+        thickness = min(thickness, 360.0);
+        float stepLen = thickness / steps;
+
+        vec3 wind = vec3(uTime * 1.4, 0.0, uTime * 0.65);
+
+        for (int i = 0; i < 20; i++) {
+          if (float(i) >= steps || transmittance < 0.05) break;
+          float t = (float(i) + 0.5) / steps;
+          vec3 p = dir * (distBase + t * thickness) * 0.012 + wind * 0.025;
+          float d = fbm(p) - (1.0 - uCoverage);
+          if (d > 0.0) {
+            float density = d * 1.85;
+            // Self-shadowing light sample toward sun
+            float dSun = fbm(p + sunD * 0.32) - (1.0 - uCoverage);
+            float lightEnergy = exp(-max(dSun, 0.0) * 2.6);
+            float silver = pow(sunDot, 6.0) * 0.65;
+
+            vec3 litCol = mix(uSkyCol * 0.72, uSunCol * (1.05 + silver), clamp(lightEnergy, 0.15, 1.0));
+            litCol *= (1.0 - uNightFactor * 0.68);
+
+            float alpha = 1.0 - exp(-density * stepLen * 0.012);
+            accum += transmittance * litCol * alpha;
+            transmittance *= (1.0 - alpha);
+          }
+        }
+
+        // Horizon fade so clouds blend into atmospheric scattering smoothly
+        float horizonFade = smoothstep(0.02, 0.22, dir.y);
+        float alphaOut = (1.0 - transmittance) * horizonFade * 0.92;
+        if (alphaOut < 0.01) discard;
+        gl_FragColor = vec4(accum / max(1.0 - transmittance, 0.001), alphaOut);
+      }
+    `
+  });
+
+  const cloudDome = new THREE.Mesh(new THREE.SphereGeometry(1140, 28, 18), cloudMat);
+  cloudDome.renderOrder = -950;
+  scene.add(cloudDome);
+  return { cloudDome, cloudUniforms };
+}
+
+__exp.createVolumetricClouds = createVolumetricClouds;
+  },
+  "./src/world/skyShader.js": function (__exp, __req) {
+// Physically Inspired Rayleigh + Mie Atmospheric Scattering Sky Dome
+
+function createAtmosphericSky(scene, p0) {
+  const skyUniforms = {
+    uZenith: { value: new THREE.Color(p0.zenith) },
+    uHorizon: { value: new THREE.Color(p0.horizon) },
+    uSunCol: { value: new THREE.Color(p0.sunCol) },
+    uSunDir: { value: new THREE.Vector3(...p0.sunDir).normalize() },
+    uTurbidity: { value: 1.0 },
+    uNightFactor: { value: 0.2 }
+  };
+
+  const skyMat = new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    depthWrite: false,
+    depthTest: false,
+    uniforms: skyUniforms,
+    vertexShader: `
+      varying vec3 vWorldDir;
+      void main() {
+        vec4 wp = modelMatrix * vec4(position, 1.0);
+        vWorldDir = normalize(position);
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 uZenith;
+      uniform vec3 uHorizon;
+      uniform vec3 uSunCol;
+      uniform vec3 uSunDir;
+      uniform float uTurbidity;
+      uniform float uNightFactor;
+      varying vec3 vWorldDir;
+
+      const float PI = 3.14159265;
+
+      // Cornette-Shanks Mie phase function
+      float miePhase(float cosTheta, float g) {
+        float g2 = g * g;
+        float num = 3.0 * (1.0 - g2) * (1.0 + cosTheta * cosTheta);
+        float den = 2.0 * (2.0 + g2) * pow(max(1.0 + g2 - 2.0 * g * cosTheta, 0.001), 1.5);
+        return num / (4.0 * PI * den);
+      }
+
+      // Rayleigh phase function
+      float rayleighPhase(float cosTheta) {
+        return (3.0 / (16.0 * PI)) * (1.0 + cosTheta * cosTheta);
+      }
+
+      void main() {
+        vec3 dir = normalize(vWorldDir);
+        vec3 sunD = normalize(uSunDir);
+        float y = clamp(dir.y, 0.0, 1.0);
+        float cosTheta = dot(dir, sunD);
+
+        // Optical depth approximation (thicker scattering near horizon)
+        float airMass = 1.0 / (y + 0.11);
+        float rayleighFactor = exp(-y * 2.4);
+
+        vec3 rayleighCol = mix(uHorizon, uZenith, pow(y, 0.52));
+        rayleighCol *= 0.88 + 0.22 * rayleighPhase(cosTheta);
+
+        // Mie forward scattering haze & golden sun aureole
+        float mie = miePhase(cosTheta, 0.76) * (0.45 + 0.55 * uTurbidity);
+        float horizonGlow = pow(1.0 - y, 3.2) * (0.35 + 0.45 * max(cosTheta, 0.0));
+        vec3 mieCol = uSunCol * (mie * 1.15 + horizonGlow * 0.55) * (1.0 - uNightFactor * 0.72);
+
+        // Crisp solar disk
+        float sunDisk = smoothstep(0.9992, 0.99985, cosTheta) * (1.0 - uNightFactor * 0.85);
+        vec3 col = rayleighCol + mieCol + uSunCol * sunDisk * 2.4;
+
+        // Subtle starfield glint at night near zenith
+        if (uNightFactor > 0.35 && y > 0.12) {
+          float star = fract(sin(dot(floor(dir * 420.0), vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+          col += vec3(0.85, 0.9, 1.0) * step(0.9965, star) * (uNightFactor - 0.35) * y * 1.3;
+        }
+
+        // Below-horizon atmospheric ground bounce
+        if (dir.y < 0.0) {
+          col = mix(uHorizon * 0.65, uHorizon * 0.28, clamp(-dir.y * 4.0, 0.0, 1.0));
+        }
+
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `
+  });
+
+  const skyDome = new THREE.Mesh(new THREE.SphereGeometry(1200, 32, 20), skyMat);
+  skyDome.renderOrder = -1000;
+  scene.add(skyDome);
+  return { skyDome, skyUniforms };
+}
+
+__exp.createAtmosphericSky = createAtmosphericSky;
+  },
   "./src/world/staticBatcher.js": function (__exp, __req) {
 // Zero-dependency static geometry batcher for Three.js r147+.
 // Merges compatible static meshes by canonical material & shadow signature while preserving
@@ -6252,6 +6521,198 @@ function batchObjectInPlace(root, { name = "lod_batch" } = {}) {
 __exp.batchStaticGroups = batchStaticGroups;
 __exp.batchObjectInPlace = batchObjectInPlace;
   },
+  "./src/world/terrainNoise.js": function (__exp, __req) {
+// Multi-scale Procedural Erosion Noise for Kutch / Gandhidham Terrain
+// Combines Domain Warping, Ridged Multifractal Noise, and Hydraulic/Thermal Erosion masks
+// while preserving flat playable zones (roads, buildings, ports, runways).
+
+function hash2(ix, iz) {
+  const n = Math.sin(ix * 127.1 + iz * 311.7) * 43758.5453123;
+  return n - Math.floor(n);
+}
+
+function smoothstep(t) {
+  return t * t * (3 - 2 * t);
+}
+
+function lerp(a, b, t) {
+  return a + (b - a) * t;
+}
+
+function valueNoise2D(x, z) {
+  const ix = Math.floor(x);
+  const iz = Math.floor(z);
+  const fx = smoothstep(x - ix);
+  const fz = smoothstep(z - iz);
+  const v00 = hash2(ix, iz);
+  const v10 = hash2(ix + 1, iz);
+  const v01 = hash2(ix, iz + 1);
+  const v11 = hash2(ix + 1, iz + 1);
+  return lerp(lerp(v00, v10, fx), lerp(v01, v11, fx), fz);
+}
+
+function fbm2D(x, z, octaves = 4) {
+  let sum = 0;
+  let amp = 0.5;
+  let freq = 1.0;
+  let norm = 0;
+  for (let i = 0; i < octaves; i++) {
+    sum += valueNoise2D(x * freq, z * freq) * amp;
+    norm += amp;
+    amp *= 0.5;
+    freq *= 2.03;
+  }
+  return sum / norm;
+}
+
+function ridgedMultifractal2D(x, z, octaves = 4) {
+  let sum = 0;
+  let amp = 0.55;
+  let freq = 1.0;
+  let weight = 1.0;
+  let norm = 0;
+  for (let i = 0; i < octaves; i++) {
+    let n = 1.0 - Math.abs(valueNoise2D(x * freq, z * freq) * 2.0 - 1.0);
+    n = n * n * weight;
+    weight = Math.max(0.15, Math.min(1.0, n * 1.8));
+    sum += n * amp;
+    norm += amp;
+    freq *= 2.12;
+    amp *= 0.48;
+  }
+  return sum / norm;
+}
+
+// Samples domain-warped elevation + hydraulic/thermal erosion masks in tile coordinates (c, r)
+function sampleTerrainField(c, r) {
+  const nx = c * 0.045;
+  const nz = r * 0.045;
+
+  // Domain warping breaks up grid-aligned repetition
+  const wx = (fbm2D(nx + 5.2, nz + 1.3, 3) - 0.5) * 1.65;
+  const wz = (fbm2D(nx + 1.7, nz + 9.4, 3) - 0.5) * 1.65;
+
+  const base = fbm2D(nx + wx, nz + wz, 4);
+  const ridge = ridgedMultifractal2D((nx + wx) * 1.4, (nz + wz) * 1.4, 4);
+
+  // Hydraulic gully / dry Kutch riverbed channel mask (narrow valleys where ridged flow concentrates)
+  const flowVal = Math.abs(fbm2D(nx * 1.8 + wx * 0.7, nz * 1.8 + wz * 0.7, 3) - 0.5) * 2.0;
+  const riverbedMask = Math.max(0, 1.0 - flowVal * 4.2);
+
+  // Thermal talus / rocky slope mask
+  const eps = 0.18;
+  const hR = ridgedMultifractal2D((nx + eps + wx) * 1.4, (nz + wz) * 1.4, 3);
+  const hU = ridgedMultifractal2D((nx + wx) * 1.4, (nz + eps + wz) * 1.4, 3);
+  const slope = Math.min(1.0, Math.hypot(hR - ridge, hU - ridge) * 3.8);
+
+  // Carve subtle gullies along dry riverbeds & raise rocky Kutch ridges
+  const elevation = Math.max(0, (base * 1.35 + ridge * 1.85 - riverbedMask * 0.55));
+  const erosionMask = Math.min(1.0, slope * 0.7 + riverbedMask * 0.5);
+
+  return { elevation, ridge, erosionMask, riverbedMask, slope };
+}
+
+__exp.valueNoise2D = valueNoise2D;
+__exp.fbm2D = fbm2D;
+__exp.ridgedMultifractal2D = ridgedMultifractal2D;
+__exp.sampleTerrainField = sampleTerrainField;
+  },
+  "./src/world/waterShader.js": function (__exp, __req) {
+// Advanced Multi-Layer Gerstner Wave, Fresnel & Shoreline Water Shader
+
+function createOceanWater(scene, world, p0) {
+  const waterUniforms = {
+    uTime: { value: 0 },
+    uSunDir: { value: new THREE.Vector3(...p0.sunDir).normalize() },
+    uSunCol: { value: new THREE.Color(p0.sunCol) },
+    uSkyCol: { value: new THREE.Color(p0.horizon) },
+    uWaveScale: { value: 1.0 },
+    uQuality: { value: 1.0 }
+  };
+
+  const oceanMat = new THREE.ShaderMaterial({
+    uniforms: waterUniforms,
+    transparent: true,
+    vertexShader: `
+      uniform float uTime;
+      uniform float uWaveScale;
+      varying vec3 vWorldPos;
+      varying float vWaveH;
+
+      vec3 gerstner(vec2 pos, vec2 dir, float steepness, float wavelength, float speed, float t) {
+        float k = 6.28318 / wavelength;
+        float c = sqrt(9.8 / k) * speed;
+        vec2 d = normalize(dir);
+        float f = k * (dot(d, pos) - c * t);
+        float a = (steepness / k) * uWaveScale;
+        return vec3(d.x * a * cos(f), a * sin(f), d.y * a * cos(f));
+      }
+
+      void main() {
+        vec4 wp = modelMatrix * vec4(position, 1.0);
+        vec2 xz = wp.xz;
+        vec3 disp = vec3(0.0);
+        disp += gerstner(xz, vec2(0.85, 0.52), 0.16, 46.0, 1.0, uTime);
+        disp += gerstner(xz, vec2(-0.45, 0.89), 0.12, 28.0, 1.15, uTime);
+        disp += gerstner(xz, vec2(0.32, -0.94), 0.08, 15.0, 1.35, uTime);
+        wp.xyz += disp;
+        vWorldPos = wp.xyz;
+        vWaveH = disp.y;
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      uniform vec3 uSunDir;
+      uniform vec3 uSunCol;
+      uniform vec3 uSkyCol;
+      uniform float uWaveScale;
+      varying vec3 vWorldPos;
+      varying float vWaveH;
+
+      void main() {
+        vec2 p = vWorldPos.xz * 0.065;
+        float w1 = sin(p.x * 1.9 + uTime * 1.45) * cos(p.y * 1.6 - uTime * 1.2);
+        float w2 = sin(p.x * 4.3 - uTime * 2.1 + p.y * 3.1) * 0.45;
+        float w3 = cos(p.x * 8.7 + uTime * 2.8 - p.y * 6.4) * 0.22;
+        vec3 n = normalize(vec3((w1 + w2 + w3) * 0.11 * uWaveScale, 1.0, (w1 - w2 + w3) * 0.11 * uWaveScale));
+
+        vec3 viewDir = normalize(cameraPosition - vWorldPos);
+        float fresnel = pow(1.0 - max(dot(viewDir, n), 0.0), 3.4);
+
+        // Depth-inspired Kutch coast color (shallow turquoise near island -> deep Arabian Sea)
+        vec3 deepCol = vec3(0.025, 0.21, 0.34);
+        vec3 shallowCol = vec3(0.07, 0.46, 0.56);
+        float crest = clamp(0.45 + vWaveH * 0.55 + w1 * 0.22, 0.0, 1.0);
+        vec3 waterCol = mix(deepCol, shallowCol, crest);
+
+        // Sky reflection + sun specular
+        vec3 col = mix(waterCol, uSkyCol * 0.9, clamp(fresnel * 0.72, 0.0, 0.88));
+        vec3 halfV = normalize(normalize(uSunDir) + viewDir);
+        float spec = pow(max(dot(n, halfV), 0.0), 110.0);
+        col += uSunCol * spec * 1.35;
+
+        // Subtle whitecap foam on steeper wave crests
+        float foam = smoothstep(0.32, 0.65, vWaveH + w2 * 0.25) * clamp(uWaveScale * 0.55, 0.0, 1.0);
+        col = mix(col, vec3(0.88, 0.93, 0.96), foam * 0.45);
+
+        gl_FragColor = vec4(col, 0.94);
+      }
+    `
+  });
+
+  const ocean = new THREE.Mesh(
+    new THREE.PlaneGeometry(world.WORLD_W * 2.4, world.WORLD_D * 2.4, 140, 90),
+    oceanMat
+  );
+  ocean.rotation.x = -Math.PI / 2;
+  ocean.position.set(world.WORLD_W / 2, 0.0, world.WORLD_D / 2);
+  scene.add(ocean);
+  return { ocean, waterUniforms };
+}
+
+__exp.createOceanWater = createOceanWater;
+  },
   "./src/world/builder.js": function (__exp, __req) {
 // World 3D Geometry Builder:
 // - Sky dome, animated ocean shader, heightmapped terrain with tiled bump detail
@@ -6261,7 +6722,11 @@ __exp.batchObjectInPlace = batchObjectInPlace;
 // - Wired props: thela carts, telecom towers, electric poles, sagging wires, POI beacons
 // - InstancedMesh foliage & rocks (cuts hundreds of draw calls down to ~7)
 const { ATMOSPHERE_PRESETS, TILE_M } = __req("./src/core/config.js");
+const { createVolumetricClouds } = __req("./src/world/cloudShader.js");
+const { createAtmosphericSky } = __req("./src/world/skyShader.js");
 const { batchObjectInPlace, batchStaticGroups } = __req("./src/world/staticBatcher.js");
+const { sampleTerrainField } = __req("./src/world/terrainNoise.js");
+const { createOceanWater } = __req("./src/world/waterShader.js");
 
 function buildSkyDome(scene, p0) {
   const skyUniforms = {
@@ -6372,6 +6837,18 @@ function buildTerrain(scene, world, matLib) {
   for (let r = 0; r < world.ROWS; r++) {
     for (let c = 0; c < world.COLS; c++) {
       const t = world.tiles[r][c];
+      if (t === 0 || t === 1 || t === 3 || t === 8) {
+        const f = sampleTerrainField(c + 0.5, r + 0.5);
+        if (t === 0) {
+          // Erosion-modulated arid Kutch soil, rocky ridge & dry riverbed tint
+          const rv = Math.round(201 - f.erosionMask * 34 - f.riverbedMask * 24 + f.ridge * 14);
+          const gv = Math.round(166 - f.erosionMask * 30 - f.riverbedMask * 18 + f.ridge * 10);
+          const bv = Math.round(121 - f.erosionMask * 24 - f.riverbedMask * 10 + f.ridge * 8);
+          tctx.fillStyle = `rgb(${rv},${gv},${bv})`;
+          tctx.fillRect(c * sx - 1, r * sy - 1, sx + 2, sy + 2);
+          continue;
+        }
+      }
       if (t === 0 || t === 4 || t === 5 || t === 7) continue;
       tctx.fillStyle = TILE_HEX[t];
       tctx.fillRect(c * sx - 1, r * sy - 1, sx + 2, sy + 2);
@@ -6766,8 +7243,9 @@ function buildPOIBeacons(scene, world, roadGraph, matLib) {
 
 function buildWorld3D({ scene, world, collision, roadGraph, models, matLib, trafficLights = null }) {
   const p0 = ATMOSPHERE_PRESETS[0];
-  const { skyDome, skyUniforms } = buildSkyDome(scene, p0);
-  const { waterUniforms } = buildOcean(scene, world, p0);
+  const { skyDome, skyUniforms } = createAtmosphericSky(scene, p0);
+  const { cloudDome, cloudUniforms } = createVolumetricClouds(scene, p0);
+  const { waterUniforms } = createOceanWater(scene, world, p0);
   buildTerrain(scene, world, matLib);
   buildTagoreRoad3D(scene, world, matLib);
   buildOsloCircleHQ(scene, world, collision, matLib, models.buildTree3D);
@@ -6910,7 +7388,7 @@ function buildWorld3D({ scene, world, collision, roadGraph, models, matLib, traf
     disposedMaterials: buildingBatch.disposedMaterials + propBatch.disposedMaterials
   };
 
-  return { skyDome, skyUniforms, waterUniforms, instancedCounts, poiBeacons, lodTargets, batchStats };
+  return { skyDome, skyUniforms, cloudDome, cloudUniforms, waterUniforms, instancedCounts, poiBeacons, lodTargets, batchStats };
 }
 
 __exp.buildWorld3D = buildWorld3D;
@@ -7228,7 +7706,7 @@ function formatClock(hour) {
   return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
 }
 
-function createEnvironmentController({ scene, sunLight, hemiLight, skyUniforms, waterUniforms, matLib, eventBus }) {
+function createEnvironmentController({ scene, sunLight, hemiLight, skyUniforms, cloudUniforms = null, waterUniforms, matLib, eventBus }) {
   let hour = 17.75; // Starts at iconic GTA 6 sunset
   let hoursPerSec = 0.04; // 1 full 24h cycle ≈ 10 real-time minutes (smooth ambient drift)
   let timePaused = false;
@@ -7320,9 +7798,22 @@ function createEnvironmentController({ scene, sunLight, hemiLight, skyUniforms, 
     skyUniforms.uHorizon.value.setHex(lerpHex(tod.horizon, w.skyTint, w.skyTint === 0xffffff ? 0 : 0.4));
     skyUniforms.uSunCol.value.setHex(tod.sunCol);
     skyUniforms.uSunDir.value.set(...tod.sunDir).normalize();
+    if (skyUniforms.uTurbidity) skyUniforms.uTurbidity.value = w.dustAmount > 0 ? 1.85 : w.rainAmount > 0 ? 1.45 : 1.0;
+    if (skyUniforms.uNightFactor) skyUniforms.uNightFactor.value = nightFactor;
+
+    if (cloudUniforms) {
+      cloudUniforms.uTime.value += dt;
+      cloudUniforms.uSunDir.value.set(...tod.sunDir).normalize();
+      cloudUniforms.uSunCol.value.setHex(tod.sunCol);
+      cloudUniforms.uSkyCol.value.setHex(lerpHex(tod.horizon, w.skyTint, w.skyTint === 0xffffff ? 0 : 0.4));
+      cloudUniforms.uNightFactor.value = nightFactor;
+      cloudUniforms.uCoverage.value = w.rainAmount > 0 ? 0.68 : w.dustAmount > 0 ? 0.36 : 0.44;
+    }
+
     waterUniforms.uSunDir.value.set(...tod.sunDir).normalize();
     waterUniforms.uSunCol.value.setHex(tod.sunCol);
     waterUniforms.uSkyCol.value.setHex(lerpHex(tod.horizon, w.skyTint, w.skyTint === 0xffffff ? 0 : 0.4));
+    if (waterUniforms.uWaveScale) waterUniforms.uWaveScale.value = w.rainAmount > 0 ? 1.45 : w.dustAmount > 0 ? 1.1 : 0.95;
 
     // Update road wetness & automatic dusk streetlamp emissives
     if (matLib && matLib.MAT) {
@@ -7451,6 +7942,211 @@ function createLODManager({ targets = [], hysteresis = 35 } = {}) {
 }
 
 __exp.createLODManager = createLODManager;
+  },
+  "./src/world/postProcess.js": function (__exp, __req) {
+// Unified Post-Processing Pipeline: Velocity Motion Blur + Filmic Color Grading + Soft Bloom
+// Renders into an offscreen WebGLRenderTarget BEFORE HTML HUD so all UI/minimap/text stays razor-sharp.
+
+function createPostProcessor(renderer, scene, camera) {
+  const gl = renderer.getContext();
+  const supportsDepthTex = Boolean(
+    renderer.capabilities.isWebGL2 ||
+    (gl && (gl.getExtension("WEBGL_depth_texture") || gl.getExtension("WEBKIT_WEBGL_depth_texture")))
+  );
+
+  let width = Math.max(2, window.innerWidth);
+  let height = Math.max(2, window.innerHeight);
+
+  const rtParams = {
+    minFilter: THREE.LinearFilter,
+    magFilter: THREE.LinearFilter,
+    format: THREE.RGBAFormat
+  };
+  let rt = new THREE.WebGLRenderTarget(width, height, rtParams);
+  if (supportsDepthTex) {
+    rt.depthTexture = new THREE.DepthTexture(width, height);
+    rt.depthTexture.type = THREE.UnsignedShortType;
+  }
+
+  const prevViewProj = new THREE.Matrix4();
+  const currViewProj = new THREE.Matrix4();
+  const invViewProj = new THREE.Matrix4();
+  let hasPrev = false;
+
+  const uniforms = {
+    tDiffuse: { value: rt.texture },
+    tDepth: { value: rt.depthTexture || null },
+    uHasDepth: { value: supportsDepthTex ? 1.0 : 0.0 },
+    uTexelSize: { value: new THREE.Vector2(1 / width, 1 / height) },
+    uPrevViewProj: { value: prevViewProj },
+    uInvViewProj: { value: invViewProj },
+    uBlurStrength: { value: 0.35 },
+    uBlurSamples: { value: 5 },
+    uMotionEnabled: { value: 1.0 },
+    uGradingEnabled: { value: 1.0 },
+    uBloomStrength: { value: 0.22 },
+    uExposure: { value: 1.04 },
+    uContrast: { value: 1.08 },
+    uSaturation: { value: 1.06 },
+    uWarmth: { value: 0.03 }
+  };
+
+  const quadScene = new THREE.Scene();
+  const quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const quadMat = new THREE.ShaderMaterial({
+    uniforms,
+    depthTest: false,
+    depthWrite: false,
+    vertexShader: `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = vec4(position.xy, 0.0, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform sampler2D tDiffuse;
+      uniform sampler2D tDepth;
+      uniform float uHasDepth;
+      uniform vec2 uTexelSize;
+      uniform mat4 uPrevViewProj;
+      uniform mat4 uInvViewProj;
+      uniform float uBlurStrength;
+      uniform float uBlurSamples;
+      uniform float uMotionEnabled;
+      uniform float uGradingEnabled;
+      uniform float uBloomStrength;
+      uniform float uExposure;
+      uniform float uContrast;
+      uniform float uSaturation;
+      uniform float uWarmth;
+      varying vec2 vUv;
+
+      vec3 acesFilmic(vec3 x) {
+        float a = 2.51;
+        float b = 0.03;
+        float c = 2.43;
+        float d = 0.59;
+        float e = 0.14;
+        return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);
+      }
+
+      void main() {
+        vec3 col = texture2D(tDiffuse, vUv).rgb;
+
+        // 1. Velocity-based Camera/Vehicle Motion Blur
+        if (uMotionEnabled > 0.5 && uHasDepth > 0.5 && uBlurStrength > 0.005) {
+          float z = texture2D(tDepth, vUv).r;
+          vec4 ndc = vec4(vUv * 2.0 - 1.0, z * 2.0 - 1.0, 1.0);
+          vec4 worldPos = uInvViewProj * ndc;
+          worldPos /= max(worldPos.w, 0.0001);
+          vec4 prevClip = uPrevViewProj * worldPos;
+          vec2 prevUv = (prevClip.xy / max(prevClip.w, 0.0001)) * 0.5 + 0.5;
+          vec2 vel = (vUv - prevUv) * uBlurStrength;
+          // Clamp max blur so high-speed driving stays readable
+          float maxVel = 0.018;
+          float len = length(vel);
+          if (len > maxVel) vel *= maxVel / len;
+          if (len > 0.0006) {
+            int samples = int(clamp(uBlurSamples, 2.0, 8.0));
+            vec3 acc = col;
+            for (int i = 1; i < 8; i++) {
+              if (i >= samples) break;
+              float f = (float(i) / float(samples - 1)) - 0.5;
+              acc += texture2D(tDiffuse, clamp(vUv + vel * f, 0.001, 0.999)).rgb;
+            }
+            col = acc / float(samples);
+          }
+        }
+
+        // 2. Subtle Highlight Bloom + Cinematic Color Grading
+        if (uGradingEnabled > 0.5) {
+          if (uBloomStrength > 0.01) {
+            vec2 off = uTexelSize * 3.0;
+            vec3 b = (
+              texture2D(tDiffuse, vUv + vec2(off.x, 0.0)).rgb +
+              texture2D(tDiffuse, vUv - vec2(off.x, 0.0)).rgb +
+              texture2D(tDiffuse, vUv + vec2(0.0, off.y)).rgb +
+              texture2D(tDiffuse, vUv - vec2(0.0, off.y)).rgb
+            ) * 0.25;
+            float lumB = dot(b, vec3(0.2126, 0.7152, 0.0722));
+            col += max(b - 0.72, 0.0) * smoothstep(0.65, 1.0, lumB) * uBloomStrength;
+          }
+
+          col *= uExposure;
+          // Warm/cool white balance shift
+          col.r *= (1.0 + uWarmth);
+          col.b *= (1.0 - uWarmth * 0.85);
+
+          // Filmic contrast + saturation
+          col = (col - 0.5) * uContrast + 0.5;
+          float luma = dot(max(col, 0.0), vec3(0.2126, 0.7152, 0.0722));
+          col = mix(vec3(luma), col, uSaturation);
+          col = acesFilmic(max(col, 0.0));
+
+          // Gentle cinematic vignette
+          vec2 d = vUv - 0.5;
+          col *= 1.0 - dot(d, d) * 0.18;
+        }
+
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `
+  });
+  const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), quadMat);
+  quadScene.add(quad);
+
+  function setSize(w, h) {
+    width = Math.max(2, Math.floor(w));
+    height = Math.max(2, Math.floor(h));
+    rt.setSize(width, height);
+    uniforms.uTexelSize.value.set(1 / width, 1 / height);
+  }
+
+  function render({ speedRatio = 0, motionBlur = true, colorGrading = true, blurSamples = 5, bloomStrength = 0.22, warmth = 0.03, exposure = 1.04 } = {}) {
+    if (!colorGrading && !motionBlur) {
+      renderer.setRenderTarget(null);
+      renderer.render(scene, camera);
+      hasPrev = false;
+      return;
+    }
+
+    camera.updateMatrixWorld();
+    currViewProj.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    invViewProj.copy(currViewProj).invert();
+    if (!hasPrev) {
+      prevViewProj.copy(currViewProj);
+      hasPrev = true;
+    }
+
+    uniforms.uMotionEnabled.value = motionBlur ? 1.0 : 0.0;
+    uniforms.uGradingEnabled.value = colorGrading ? 1.0 : 0.0;
+    uniforms.uBlurStrength.value = 0.12 + Math.min(1.0, speedRatio) * 0.42;
+    uniforms.uBlurSamples.value = blurSamples;
+    uniforms.uBloomStrength.value = bloomStrength;
+    uniforms.uWarmth.value = warmth;
+    uniforms.uExposure.value = exposure;
+
+    renderer.setRenderTarget(rt);
+    renderer.clear();
+    renderer.render(scene, camera);
+
+    renderer.setRenderTarget(null);
+    renderer.render(quadScene, quadCam);
+
+    prevViewProj.copy(currViewProj);
+  }
+
+  function dispose() {
+    rt.dispose();
+    quadMat.dispose();
+    quad.geometry.dispose();
+  }
+
+  return { setSize, render, dispose, uniforms };
+}
+
+__exp.createPostProcessor = createPostProcessor;
   },
   "./src/world/roadGraph.js": function (__exp, __req) {
 // Authoritative road network graph (meters) & unified POI catalog aligned with map-2d/map-data.js.
@@ -8108,6 +8804,7 @@ __exp.createTrafficLightSystem = createTrafficLightSystem;
 // Unified meter-scale adapter over window.GAME_WORLD (game-3d/world-data.js).
 // Standardizes all gameplay and rendering coordinates to 1 world unit = 1 meter (TILE_M = 16).
 const { TILE_M } = __req("./src/core/config.js");
+const { sampleTerrainField } = __req("./src/world/terrainNoise.js");
 
 function createWorldAdapter(rawWorld) {
   if (!rawWorld) throw new Error("window.GAME_WORLD is not defined");
@@ -8163,10 +8860,8 @@ function createWorldAdapter(rawWorld) {
       ci > 175 && ri > 20 && ri < 66
         ? 4.2 * Math.sin((ci - 175) * 0.08) * Math.sin((ri - 20) * 0.07)
         : 0;
-    const hill =
-      Math.sin(c * 0.12) * Math.cos(r * 0.14) * 1.6 +
-      Math.sin(c * 0.28 + r * 0.24) * 0.65;
-    return 0.58 + Math.max(0, hill + neHill);
+    const field = sampleTerrainField(c, r);
+    return 0.56 + Math.max(0, field.elevation * 0.95 + neHill);
   }
 
   function vertexHeight(vc, vr) {
@@ -8276,6 +8971,7 @@ const { buildWorld3D } = __req("./src/world/builder.js");
 const { createCollisionWorld } = __req("./src/world/collision.js");
 const { createEnvironmentController, TIME_PRESETS, WEATHER_MODES } = __req("./src/world/environment.js");
 const { createLODManager } = __req("./src/world/lod.js");
+const { createPostProcessor } = __req("./src/world/postProcess.js");
 const { createRoadGraph } = __req("./src/world/roadGraph.js");
 const { createTrafficLightSystem } = __req("./src/world/trafficLights.js");
 const { createWorldAdapter } = __req("./src/world/worldData.js");
@@ -8356,6 +9052,7 @@ function bootstrap() {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
+    postProc.setSize(window.innerWidth, window.innerHeight);
   });
 
   // --- Lights ---
@@ -8377,7 +9074,7 @@ function bootstrap() {
   scene.add(sunLight.target);
 
   // --- Build 3D World (terrain, roads, Oslo arch, flyover ramps, traffic signals, props, instanced foliage, POIs) ---
-  const { skyDome, skyUniforms, waterUniforms, instancedCounts, poiBeacons, lodTargets, batchStats } = buildWorld3D({
+  const { skyDome, skyUniforms, cloudDome, cloudUniforms, waterUniforms, instancedCounts, poiBeacons, lodTargets, batchStats } = buildWorld3D({
     scene,
     world,
     collision,
@@ -8453,11 +9150,13 @@ function bootstrap() {
   const perfOverlay = createPerfOverlay();
 
   // --- Dynamic Day/Night Clock, Weather & Procedural Web Audio ---
+  const postProc = createPostProcessor(renderer, scene, camera);
   const envCtrl = createEnvironmentController({
     scene,
     sunLight,
     hemiLight,
     skyUniforms,
+    cloudUniforms,
     waterUniforms,
     matLib,
     eventBus
@@ -8698,6 +9397,16 @@ function bootstrap() {
     renderer.shadowMap.enabled = q.shadows;
     camera.far = q.cameraFar;
     state.bloomEnabled = q.bloom;
+    state.bloomStrength = q.bloomStrength ?? 0.2;
+    state.motionBlurEnabled = Boolean(q.motionBlur);
+    state.colorGradingEnabled = Boolean(q.colorGrading);
+    state.blurSamples = q.blurSamples ?? 5;
+    if (cloudDome && cloudUniforms) {
+      cloudDome.visible = (q.cloudSteps || 0) > 0;
+      cloudUniforms.uSteps.value = q.cloudSteps || 0;
+    }
+    if (waterUniforms.uWaveScale) waterUniforms.uWaveScale.value = q.waterWaveScale ?? 1.0;
+    postProc.setSize(window.innerWidth, window.innerHeight);
     trafficAI.setActiveLimit(q.maxTraffic);
     pedAI.setActiveLimit(q.maxPeds);
     lodManager.setQuality(state.quality);
@@ -9028,6 +9737,7 @@ function bootstrap() {
     const sDir = envStatus.sunDir;
     sunLight.position.set(state.player.x + sDir[0] * 260, sDir[1] * 260, state.player.z + sDir[2] * 260);
     sunLight.target.position.set(state.player.x, 0, state.player.z);
+    if (cloudDome) cloudDome.position.copy(camera.position);
 
     const wInfo = WEATHER_MODES[envStatus.weatherKey] || WEATHER_MODES.clear;
     audio.update({
@@ -9038,7 +9748,21 @@ function bootstrap() {
       wantedLevel: state.player.wantedLevel || 0
     });
 
-    if (!contextLost) renderer.render(scene, camera);
+    if (!contextLost) {
+      const speedRatio = state.player.inCar && state.activeCar
+        ? Math.min(1, Math.abs(state.activeCar.speed || 0) / 36)
+        : Math.min(0.45, (playerAnim.speed || 0) / 16);
+      const warmth = envStatus.hour >= 16.5 && envStatus.hour <= 19.0 ? 0.045 : envStatus.nightFactor > 0.6 ? -0.025 : 0.015;
+      postProc.render({
+        speedRatio,
+        motionBlur: state.motionBlurEnabled,
+        colorGrading: state.colorGradingEnabled,
+        blurSamples: state.blurSamples || 5,
+        bloomStrength: state.bloomEnabled ? (state.bloomStrength || 0.22) : 0,
+        warmth,
+        exposure: envStatus.nightFactor > 0.6 ? 1.12 : 1.04
+      });
+    }
 
     const envLabel = `${envStatus.clockLabel} • ${envStatus.weatherLabel}`;
     hud.update({ state, world, presetName: envLabel, nowMs: now, combatInfo: combat.getHudInfo(), aiming: lastAiming, policeInfo: policeAI.getHudInfo(), missionInfo: missions.getHudInfo() });

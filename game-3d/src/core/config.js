@@ -82,9 +82,10 @@ export const ATMOSPHERE_PRESETS = [
 ];
 
 export const QUALITY_LEVELS = {
-  low: { pixelRatioMax: 1.0, shadows: false, shadowMapSize: 1024, cameraFar: 1400, bloom: false, maxTraffic: 10, maxPeds: 20 },
-  med: { pixelRatioMax: 1.4, shadows: true, shadowMapSize: 1024, cameraFar: 2000, bloom: true, maxTraffic: 18, maxPeds: 38 },
-  high: { pixelRatioMax: 2.0, shadows: true, shadowMapSize: 2048, cameraFar: 2600, bloom: true, maxTraffic: 26, maxPeds: 52 }
+  low: { pixelRatioMax: 1.0, shadows: false, shadowMapSize: 1024, cameraFar: 1400, bloom: false, cloudSteps: 0, motionBlur: false, colorGrading: false, blurSamples: 0, bloomStrength: 0.0, waterWaveScale: 0.45, maxTraffic: 10, maxPeds: 20 },
+  med: { pixelRatioMax: 1.4, shadows: true, shadowMapSize: 1024, cameraFar: 2000, bloom: true, cloudSteps: 6, motionBlur: false, colorGrading: true, blurSamples: 3, bloomStrength: 0.18, waterWaveScale: 0.85, maxTraffic: 18, maxPeds: 38 },
+  high: { pixelRatioMax: 1.8, shadows: true, shadowMapSize: 2048, cameraFar: 2600, bloom: true, cloudSteps: 12, motionBlur: true, colorGrading: true, blurSamples: 5, bloomStrength: 0.24, waterWaveScale: 1.0, maxTraffic: 26, maxPeds: 52 },
+  ultra: { pixelRatioMax: 2.0, shadows: true, shadowMapSize: 4096, cameraFar: 3000, bloom: true, cloudSteps: 20, motionBlur: true, colorGrading: true, blurSamples: 7, bloomStrength: 0.28, waterWaveScale: 1.2, maxTraffic: 30, maxPeds: 60 }
 };
 
 export const INITIAL_PLAYER_TILE = { c: 136, r: 68, angle: 0 };

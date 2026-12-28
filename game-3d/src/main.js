@@ -36,6 +36,7 @@ import { buildWorld3D } from "./world/builder.js";
 import { createCollisionWorld } from "./world/collision.js";
 import { createEnvironmentController, TIME_PRESETS, WEATHER_MODES } from "./world/environment.js";
 import { createLODManager } from "./world/lod.js";
+import { createPostProcessor } from "./world/postProcess.js";
 import { createRoadGraph } from "./world/roadGraph.js";
 import { createTrafficLightSystem } from "./world/trafficLights.js";
 import { createWorldAdapter } from "./world/worldData.js";
@@ -116,6 +117,7 @@ function bootstrap() {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
+    postProc.setSize(window.innerWidth, window.innerHeight);
   });
 
   // --- Lights ---
@@ -137,7 +139,7 @@ function bootstrap() {
   scene.add(sunLight.target);
 
   // --- Build 3D World (terrain, roads, Oslo arch, flyover ramps, traffic signals, props, instanced foliage, POIs) ---
-  const { skyDome, skyUniforms, waterUniforms, instancedCounts, poiBeacons, lodTargets, batchStats } = buildWorld3D({
+  const { skyDome, skyUniforms, cloudDome, cloudUniforms, waterUniforms, instancedCounts, poiBeacons, lodTargets, batchStats } = buildWorld3D({
     scene,
     world,
     collision,
@@ -213,11 +215,13 @@ function bootstrap() {
   const perfOverlay = createPerfOverlay();
 
   // --- Dynamic Day/Night Clock, Weather & Procedural Web Audio ---
+  const postProc = createPostProcessor(renderer, scene, camera);
   const envCtrl = createEnvironmentController({
     scene,
     sunLight,
     hemiLight,
     skyUniforms,
+    cloudUniforms,
     waterUniforms,
     matLib,
     eventBus
@@ -458,6 +462,16 @@ function bootstrap() {
     renderer.shadowMap.enabled = q.shadows;
     camera.far = q.cameraFar;
     state.bloomEnabled = q.bloom;
+    state.bloomStrength = q.bloomStrength ?? 0.2;
+    state.motionBlurEnabled = Boolean(q.motionBlur);
+    state.colorGradingEnabled = Boolean(q.colorGrading);
+    state.blurSamples = q.blurSamples ?? 5;
+    if (cloudDome && cloudUniforms) {
+      cloudDome.visible = (q.cloudSteps || 0) > 0;
+      cloudUniforms.uSteps.value = q.cloudSteps || 0;
+    }
+    if (waterUniforms.uWaveScale) waterUniforms.uWaveScale.value = q.waterWaveScale ?? 1.0;
+    postProc.setSize(window.innerWidth, window.innerHeight);
     trafficAI.setActiveLimit(q.maxTraffic);
     pedAI.setActiveLimit(q.maxPeds);
     lodManager.setQuality(state.quality);
@@ -788,6 +802,7 @@ function bootstrap() {
     const sDir = envStatus.sunDir;
     sunLight.position.set(state.player.x + sDir[0] * 260, sDir[1] * 260, state.player.z + sDir[2] * 260);
     sunLight.target.position.set(state.player.x, 0, state.player.z);
+    if (cloudDome) cloudDome.position.copy(camera.position);
 
     const wInfo = WEATHER_MODES[envStatus.weatherKey] || WEATHER_MODES.clear;
     audio.update({
@@ -798,7 +813,21 @@ function bootstrap() {
       wantedLevel: state.player.wantedLevel || 0
     });
 
-    if (!contextLost) renderer.render(scene, camera);
+    if (!contextLost) {
+      const speedRatio = state.player.inCar && state.activeCar
+        ? Math.min(1, Math.abs(state.activeCar.speed || 0) / 36)
+        : Math.min(0.45, (playerAnim.speed || 0) / 16);
+      const warmth = envStatus.hour >= 16.5 && envStatus.hour <= 19.0 ? 0.045 : envStatus.nightFactor > 0.6 ? -0.025 : 0.015;
+      postProc.render({
+        speedRatio,
+        motionBlur: state.motionBlurEnabled,
+        colorGrading: state.colorGradingEnabled,
+        blurSamples: state.blurSamples || 5,
+        bloomStrength: state.bloomEnabled ? (state.bloomStrength || 0.22) : 0,
+        warmth,
+        exposure: envStatus.nightFactor > 0.6 ? 1.12 : 1.04
+      });
+    }
 
     const envLabel = `${envStatus.clockLabel} • ${envStatus.weatherLabel}`;
     hud.update({ state, world, presetName: envLabel, nowMs: now, combatInfo: combat.getHudInfo(), aiming: lastAiming, policeInfo: policeAI.getHudInfo(), missionInfo: missions.getHudInfo() });

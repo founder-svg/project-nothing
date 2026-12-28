@@ -77,8 +77,58 @@ export function createMaterialLibrary() {
 
     return {
       map: makeTex(albC, 1, 1, true),
-      bumpMap: makeTex(bmpC, 1, 1, false)
+      bumpMap: makeTex(bmpC, 1, 1, false),
+      normalMap: createNormalFromHeight(bmpC, 2.2, 1, 1),
+      roughnessMap: createRoughnessFromHeight(bmpC, 0.72, 0.95, 1, 1)
     };
+  }
+
+  function createNormalFromHeight(heightCanvas, strength = 2.0, rx = 1, ry = 1) {
+    const w = heightCanvas.width;
+    const h = heightCanvas.height;
+    const src = heightCanvas.getContext("2d").getImageData(0, 0, w, h).data;
+    const [nc, nctx] = makeCanvas(w, h);
+    const out = nctx.createImageData(w, h);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const xm = (x - 1 + w) % w;
+        const xp = (x + 1) % w;
+        const ym = (y - 1 + h) % h;
+        const yp = (y + 1) % h;
+        const hL = src[(y * w + xm) * 4] / 255;
+        const hR = src[(y * w + xp) * 4] / 255;
+        const hU = src[(ym * w + x) * 4] / 255;
+        const hD = src[(yp * w + x) * 4] / 255;
+        const dx = (hL - hR) * strength;
+        const dy = (hU - hD) * strength;
+        const len = Math.hypot(dx, dy, 1.0) || 1;
+        const idx = (y * w + x) * 4;
+        out.data[idx] = Math.round(((dx / len) * 0.5 + 0.5) * 255);
+        out.data[idx + 1] = Math.round(((dy / len) * 0.5 + 0.5) * 255);
+        out.data[idx + 2] = Math.round(((1.0 / len) * 0.5 + 0.5) * 255);
+        out.data[idx + 3] = 255;
+      }
+    }
+    nctx.putImageData(out, 0, 0);
+    return makeTex(nc, rx, ry, false);
+  }
+
+  function createRoughnessFromHeight(heightCanvas, minR = 0.65, maxR = 0.95, rx = 1, ry = 1) {
+    const w = heightCanvas.width;
+    const h = heightCanvas.height;
+    const src = heightCanvas.getContext("2d").getImageData(0, 0, w, h).data;
+    const [rc, rctx] = makeCanvas(w, h);
+    const out = rctx.createImageData(w, h);
+    for (let i = 0; i < w * h; i++) {
+      const t = src[i * 4] / 255;
+      const v = Math.round((minR + (maxR - minR) * (1 - t)) * 255);
+      out.data[i * 4] = v;
+      out.data[i * 4 + 1] = v;
+      out.data[i * 4 + 2] = v;
+      out.data[i * 4 + 3] = 255;
+    }
+    rctx.putImageData(out, 0, 0);
+    return makeTex(rc, rx, ry, false);
   }
 
   function createConcreteTextures() {
@@ -142,10 +192,11 @@ export function createMaterialLibrary() {
   const MAT = {
     asphalt: trackMat(new THREE.MeshStandardMaterial({
       map: asphaltTex.map,
-      bumpMap: asphaltTex.bumpMap,
-      bumpScale: 0.14,
-      roughness: 0.86,
-      metalness: 0.05
+      normalMap: asphaltTex.normalMap,
+      normalScale: new THREE.Vector2(0.75, 0.75),
+      roughnessMap: asphaltTex.roughnessMap,
+      roughness: 0.88,
+      metalness: 0.04
     })),
     concrete: trackMat(new THREE.MeshStandardMaterial({
       map: concreteTex.map,

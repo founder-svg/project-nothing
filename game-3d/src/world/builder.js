@@ -6,7 +6,11 @@
 // - Wired props: thela carts, telecom towers, electric poles, sagging wires, POI beacons
 // - InstancedMesh foliage & rocks (cuts hundreds of draw calls down to ~7)
 import { ATMOSPHERE_PRESETS, TILE_M } from "../core/config.js";
+import { createVolumetricClouds } from "./cloudShader.js";
+import { createAtmosphericSky } from "./skyShader.js";
 import { batchObjectInPlace, batchStaticGroups } from "./staticBatcher.js";
+import { sampleTerrainField } from "./terrainNoise.js";
+import { createOceanWater } from "./waterShader.js";
 
 function buildSkyDome(scene, p0) {
   const skyUniforms = {
@@ -117,6 +121,18 @@ function buildTerrain(scene, world, matLib) {
   for (let r = 0; r < world.ROWS; r++) {
     for (let c = 0; c < world.COLS; c++) {
       const t = world.tiles[r][c];
+      if (t === 0 || t === 1 || t === 3 || t === 8) {
+        const f = sampleTerrainField(c + 0.5, r + 0.5);
+        if (t === 0) {
+          // Erosion-modulated arid Kutch soil, rocky ridge & dry riverbed tint
+          const rv = Math.round(201 - f.erosionMask * 34 - f.riverbedMask * 24 + f.ridge * 14);
+          const gv = Math.round(166 - f.erosionMask * 30 - f.riverbedMask * 18 + f.ridge * 10);
+          const bv = Math.round(121 - f.erosionMask * 24 - f.riverbedMask * 10 + f.ridge * 8);
+          tctx.fillStyle = `rgb(${rv},${gv},${bv})`;
+          tctx.fillRect(c * sx - 1, r * sy - 1, sx + 2, sy + 2);
+          continue;
+        }
+      }
       if (t === 0 || t === 4 || t === 5 || t === 7) continue;
       tctx.fillStyle = TILE_HEX[t];
       tctx.fillRect(c * sx - 1, r * sy - 1, sx + 2, sy + 2);
@@ -511,8 +527,9 @@ function buildPOIBeacons(scene, world, roadGraph, matLib) {
 
 export function buildWorld3D({ scene, world, collision, roadGraph, models, matLib, trafficLights = null }) {
   const p0 = ATMOSPHERE_PRESETS[0];
-  const { skyDome, skyUniforms } = buildSkyDome(scene, p0);
-  const { waterUniforms } = buildOcean(scene, world, p0);
+  const { skyDome, skyUniforms } = createAtmosphericSky(scene, p0);
+  const { cloudDome, cloudUniforms } = createVolumetricClouds(scene, p0);
+  const { waterUniforms } = createOceanWater(scene, world, p0);
   buildTerrain(scene, world, matLib);
   buildTagoreRoad3D(scene, world, matLib);
   buildOsloCircleHQ(scene, world, collision, matLib, models.buildTree3D);
@@ -655,5 +672,5 @@ export function buildWorld3D({ scene, world, collision, roadGraph, models, matLi
     disposedMaterials: buildingBatch.disposedMaterials + propBatch.disposedMaterials
   };
 
-  return { skyDome, skyUniforms, waterUniforms, instancedCounts, poiBeacons, lodTargets, batchStats };
+  return { skyDome, skyUniforms, cloudDome, cloudUniforms, waterUniforms, instancedCounts, poiBeacons, lodTargets, batchStats };
 }
